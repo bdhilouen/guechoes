@@ -1,0 +1,29 @@
+{
+  "appName": "Guechoes",
+  "tagline": "Wuthering Waves Echo Quiz",
+  "subtitle": "Lightweight, accessible, and straight to the quiz. Pick a mode to start.",
+  "badgeComingSoon": "Setup Ready",
+  "modes": {
+    "wordle": {
+      "title": "Echo Wordle",
+      "meta": "Daily Challenge",
+      "description": "Deduce today's Echo by comparing Cost, Class, Element, Sonata Set, and patch."
+    },
+    "multipleChoice": {
+      "title": "Multiple Choice",
+      "meta": "Endless Streak",
+      "description": "Pick the correct Echo name from four choices based on its image."
+    },
+    "autocomplete": {
+      "title": "Guess by Image",
+      "meta": "Endless Streak",
+      "description": "Type the Echo name with typo-tolerant auto-correct suggestions."
+    },
+    "sonata": {
+      "title": "Guess Sonata Set",
+      "meta": "Endless Streak · Easy / Hard",
+      "description": "Select up to 3 Sonata Sets matching the Echo. Boss-only or all Echoes."
+    }
+  },
+  "footer": "Fan-made non-commercial project. Wuthering Waves assets belong to Kuro Games."
+}

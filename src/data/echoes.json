@@ -1,0 +1,3229 @@
+[
+  {
+    "id": "aero-drake",
+    "name": {
+      "en": "Aero Drake",
+      "id": "Aero Drake"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "tidebreaking-courage",
+      "flaming-clawprint"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/aero-drake.webp"
+  },
+  {
+    "id": "aero-predator",
+    "name": {
+      "en": "Aero Predator",
+      "id": "Aero Predator"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Aero",
+    "sonataSets": [
+      "void-thunder",
+      "sierra-gale"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/aero-predator.webp"
+  },
+  {
+    "id": "aero-prism",
+    "name": {
+      "en": "Aero Prism",
+      "id": "Aero Prism"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Aero",
+    "sonataSets": [
+      "eternal-radiance",
+      "tidebreaking-courage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/aero-prism.webp"
+  },
+  {
+    "id": "aureate-picket",
+    "name": {
+      "en": "Aureate Picket",
+      "id": "Aureate Picket"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-evils-purge",
+      "flash-of-electric-reflection"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/aureate-picket.webp"
+  },
+  {
+    "id": "baby-roseshroom",
+    "name": {
+      "en": "Baby Roseshroom",
+      "id": "Baby Roseshroom"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Havoc",
+    "sonataSets": [
+      "sierra-gale",
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/baby-roseshroom.webp"
+  },
+  {
+    "id": "baby-viridblaze-saurian",
+    "name": {
+      "en": "Baby Viridblaze Saurian",
+      "id": "Baby Viridblaze Saurian"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Fusion",
+    "sonataSets": [
+      "lingering-tunes",
+      "void-thunder",
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/baby-viridblaze-saurian.webp"
+  },
+  {
+    "id": "bloomburst-puppet",
+    "name": {
+      "en": "Bloomburst Puppet",
+      "id": "Bloomburst Puppet"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-sworn-vigil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/bloomburst-puppet.webp"
+  },
+  {
+    "id": "calcified-junrock",
+    "name": {
+      "en": "Calcified Junrock",
+      "id": "Calcified Junrock"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Glacio",
+    "sonataSets": [
+      "tidebreaking-courage",
+      "empyrean-anthem",
+      "crown-of-valor"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/calcified-junrock.webp"
+  },
+  {
+    "id": "chest-mimic",
+    "name": {
+      "en": "Chest Mimic",
+      "id": "Chest Mimic"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "midnight-veil",
+      "empyrean-anthem",
+      "frosty-resolve"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/chest-mimic.webp"
+  },
+  {
+    "id": "chirpuff",
+    "name": {
+      "en": "Chirpuff",
+      "id": "Chirpuff"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Aero",
+    "sonataSets": [
+      "havoc-eclipse",
+      "sierra-gale"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/chirpuff.webp"
+  },
+  {
+    "id": "chop-chop-headless",
+    "name": {
+      "en": "Chop Chop: Headless",
+      "id": "Chop Chop: Headless"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "eternal-radiance",
+      "tidebreaking-courage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/chop-chop-headless.webp"
+  },
+  {
+    "id": "chop-chop-leftless",
+    "name": {
+      "en": "Chop Chop: Leftless",
+      "id": "Chop Chop: Leftless"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "frosty-resolve",
+      "tidebreaking-courage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/chop-chop-leftless.webp"
+  },
+  {
+    "id": "chop-chop-rightless",
+    "name": {
+      "en": "Chop Chop: Rightless",
+      "id": "Chop Chop: Rightless"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "tidebreaking-courage",
+      "frosty-resolve"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/chop-chop-rightless.webp"
+  },
+  {
+    "id": "clang-bang",
+    "name": {
+      "en": "Clang Bang",
+      "id": "Clang Bang"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Glacio",
+    "sonataSets": [
+      "celestial-light",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/clang-bang.webp"
+  },
+  {
+    "id": "cruisewing",
+    "name": {
+      "en": "Cruisewing",
+      "id": "Cruisewing"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "rejuvenating-glow",
+      "moonlit-clouds",
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/cruisewing.webp"
+  },
+  {
+    "id": "devotees-flesh",
+    "name": {
+      "en": "Devotee's Flesh",
+      "id": "Devotee's Flesh"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "windward-pilgrimage",
+      "flaming-clawprint"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/devotees-flesh.webp"
+  },
+  {
+    "id": "diamondclaw",
+    "name": {
+      "en": "Diamondclaw",
+      "id": "Diamondclaw"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Physical",
+    "sonataSets": [
+      "moonlit-clouds",
+      "lingering-tunes"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/diamondclaw.webp"
+  },
+  {
+    "id": "diggy-duggy",
+    "name": {
+      "en": "Diggy Duggy",
+      "id": "Diggy Duggy"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "eternal-radiance",
+      "tidebreaking-courage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/diggy-duggy.webp"
+  },
+  {
+    "id": "dwarf-cassowary",
+    "name": {
+      "en": "Dwarf Cassowary",
+      "id": "Dwarf Cassowary"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Physical",
+    "sonataSets": [
+      "sierra-gale",
+      "rejuvenating-glow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/dwarf-cassowary.webp"
+  },
+  {
+    "id": "electro-drake",
+    "name": {
+      "en": "Electro Drake",
+      "id": "Electro Drake"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "midnight-veil",
+      "flaming-clawprint"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/electro-drake.webp"
+  },
+  {
+    "id": "electro-predator",
+    "name": {
+      "en": "Electro Predator",
+      "id": "Electro Predator"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Electro",
+    "sonataSets": [
+      "molten-rift",
+      "void-thunder"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/electro-predator.webp"
+  },
+  {
+    "id": "excarat",
+    "name": {
+      "en": "Excarat",
+      "id": "Excarat"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Havoc",
+    "sonataSets": [
+      "freezing-frost",
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/excarat.webp"
+  },
+  {
+    "id": "fae-ignis",
+    "name": {
+      "en": "Fae Ignis",
+      "id": "Fae Ignis"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "midnight-veil",
+      "eternal-radiance",
+      "dream-of-the-lost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fae-ignis.webp"
+  },
+  {
+    "id": "fission-junrock",
+    "name": {
+      "en": "Fission Junrock",
+      "id": "Fission Junrock"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Physical",
+    "sonataSets": [
+      "moonlit-clouds",
+      "void-thunder",
+      "rejuvenating-glow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fission-junrock.webp"
+  },
+  {
+    "id": "flora-drone",
+    "name": {
+      "en": "Flora Drone",
+      "id": "Flora Drone"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "pact-of-neonlight-leap",
+      "rite-of-gilded-revelation",
+      "sound-of-true-name",
+      "reel-of-spliced-memories"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/flora-drone.webp"
+  },
+  {
+    "id": "fog-lionarch-body",
+    "name": {
+      "en": "Fog Lionarch: Body",
+      "id": "Fog Lionarch: Body"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "song-of-feathered-trace",
+      "heart-of-sworn-vigil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fog-lionarch-body.webp"
+  },
+  {
+    "id": "fog-lionarch-head",
+    "name": {
+      "en": "Fog Lionarch: Head",
+      "id": "Fog Lionarch: Head"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "song-of-feathered-trace",
+      "heart-of-sworn-vigil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fog-lionarch-head.webp"
+  },
+  {
+    "id": "frostscourge-stalker",
+    "name": {
+      "en": "Frostscourge Stalker",
+      "id": "Frostscourge Stalker"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "midnight-veil",
+      "eternal-radiance"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/frostscourge-stalker.webp"
+  },
+  {
+    "id": "fusion-drake",
+    "name": {
+      "en": "Fusion Drake",
+      "id": "Fusion Drake"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "flaming-clawprint",
+      "windward-pilgrimage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fusion-drake.webp"
+  },
+  {
+    "id": "fusion-dreadmane",
+    "name": {
+      "en": "Fusion Dreadmane",
+      "id": "Fusion Dreadmane"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Fusion",
+    "sonataSets": [
+      "rejuvenating-glow",
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fusion-dreadmane.webp"
+  },
+  {
+    "id": "fusion-prism",
+    "name": {
+      "en": "Fusion Prism",
+      "id": "Fusion Prism"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Fusion",
+    "sonataSets": [
+      "freezing-frost",
+      "lingering-tunes",
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fusion-prism.webp"
+  },
+  {
+    "id": "fusion-warrior",
+    "name": {
+      "en": "Fusion Warrior",
+      "id": "Fusion Warrior"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Fusion",
+    "sonataSets": [
+      "sierra-gale",
+      "void-thunder",
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fusion-warrior.webp"
+  },
+  {
+    "id": "galescourge-stalker",
+    "name": {
+      "en": "Galescourge Stalker",
+      "id": "Galescourge Stalker"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "frosty-resolve",
+      "empyrean-anthem"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/galescourge-stalker.webp"
+  },
+  {
+    "id": "geospider-s4",
+    "name": {
+      "en": "Geospider S4",
+      "id": "Geospider S4"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "pact-of-neonlight-leap",
+      "halo-of-starry-radiance",
+      "trailblazing-star"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/geospider-s4.webp"
+  },
+  {
+    "id": "glacio-drake",
+    "name": {
+      "en": "Glacio Drake",
+      "id": "Glacio Drake"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "windward-pilgrimage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/glacio-drake.webp"
+  },
+  {
+    "id": "glacio-predator",
+    "name": {
+      "en": "Glacio Predator",
+      "id": "Glacio Predator"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Glacio",
+    "sonataSets": [
+      "celestial-light",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/glacio-predator.webp"
+  },
+  {
+    "id": "glacio-prism",
+    "name": {
+      "en": "Glacio Prism",
+      "id": "Glacio Prism"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Glacio",
+    "sonataSets": [
+      "havoc-eclipse",
+      "moonlit-clouds",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/glacio-prism.webp"
+  },
+  {
+    "id": "golden-junrock",
+    "name": {
+      "en": "Golden Junrock",
+      "id": "Golden Junrock"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "eternal-radiance",
+      "frosty-resolve",
+      "law-of-harmony"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/golden-junrock.webp"
+  },
+  {
+    "id": "gulpuff",
+    "name": {
+      "en": "Gulpuff",
+      "id": "Gulpuff"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Glacio",
+    "sonataSets": [
+      "celestial-light",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/gulpuff.webp"
+  },
+  {
+    "id": "havoc-drake",
+    "name": {
+      "en": "Havoc Drake",
+      "id": "Havoc Drake"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "flaming-clawprint",
+      "windward-pilgrimage",
+      "thread-of-severed-fate"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/havoc-drake.webp"
+  },
+  {
+    "id": "havoc-prism",
+    "name": {
+      "en": "Havoc Prism",
+      "id": "Havoc Prism"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Havoc",
+    "sonataSets": [
+      "void-thunder",
+      "celestial-light",
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/havoc-prism.webp"
+  },
+  {
+    "id": "havoc-warrior",
+    "name": {
+      "en": "Havoc Warrior",
+      "id": "Havoc Warrior"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Havoc",
+    "sonataSets": [
+      "celestial-light",
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/havoc-warrior.webp"
+  },
+  {
+    "id": "hoartoise",
+    "name": {
+      "en": "Hoartoise",
+      "id": "Hoartoise"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Glacio",
+    "sonataSets": [
+      "celestial-light",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/hoartoise.webp"
+  },
+  {
+    "id": "hocus-pocus",
+    "name": {
+      "en": "Hocus Pocus",
+      "id": "Hocus Pocus"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "frosty-resolve",
+      "empyrean-anthem"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/hocus-pocus.webp"
+  },
+  {
+    "id": "hooscamp",
+    "name": {
+      "en": "Hooscamp",
+      "id": "Hooscamp"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Aero",
+    "sonataSets": [
+      "lingering-tunes",
+      "sierra-gale"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/hooscamp.webp"
+  },
+  {
+    "id": "iceglint-dancer",
+    "name": {
+      "en": "Iceglint Dancer",
+      "id": "Iceglint Dancer"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "trailblazing-star",
+      "wishes-of-quiet-snowfall",
+      "reel-of-spliced-memories"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/iceglint-dancer.webp"
+  },
+  {
+    "id": "jade-nether-serpent",
+    "name": {
+      "en": "Jade Nether Serpent",
+      "id": "Jade Nether Serpent"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-sworn-vigil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/jade-nether-serpent.webp"
+  },
+  {
+    "id": "kernel-puppet-anger",
+    "name": {
+      "en": "Kernel Puppet: Anger",
+      "id": "Kernel Puppet: Anger"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-evils-purge",
+      "flower-of-tinged-yearning"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/kernel-puppet-anger.webp"
+  },
+  {
+    "id": "kernel-puppet-fright",
+    "name": {
+      "en": "Kernel Puppet: Fright",
+      "id": "Kernel Puppet: Fright"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "lamp-of-nether-road",
+      "flower-of-tinged-yearning"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/kernel-puppet-fright.webp"
+  },
+  {
+    "id": "kernel-puppet-grief",
+    "name": {
+      "en": "Kernel Puppet: Grief",
+      "id": "Kernel Puppet: Grief"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "lamp-of-nether-road",
+      "flower-of-tinged-yearning"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/kernel-puppet-grief.webp"
+  },
+  {
+    "id": "kernel-puppet-joy",
+    "name": {
+      "en": "Kernel Puppet: Joy",
+      "id": "Kernel Puppet: Joy"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "song-of-feathered-trace",
+      "heart-of-sworn-vigil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/kernel-puppet-joy.webp"
+  },
+  {
+    "id": "kernel-puppet-reflection",
+    "name": {
+      "en": "Kernel Puppet: Reflection",
+      "id": "Kernel Puppet: Reflection"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-evils-purge",
+      "flower-of-tinged-yearning"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/kernel-puppet-reflection.webp"
+  },
+  {
+    "id": "kernel-puppet-worry",
+    "name": {
+      "en": "Kernel Puppet: Worry",
+      "id": "Kernel Puppet: Worry"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-evils-purge",
+      "flash-of-electric-reflection"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/kernel-puppet-worry.webp"
+  },
+  {
+    "id": "la-guardia",
+    "name": {
+      "en": "La Guardia",
+      "id": "La Guardia"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "midnight-veil",
+      "flaming-clawprint"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/la-guardia.webp"
+  },
+  {
+    "id": "lava-larva",
+    "name": {
+      "en": "Lava Larva",
+      "id": "Lava Larva"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Fusion",
+    "sonataSets": [
+      "lingering-tunes",
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/lava-larva.webp"
+  },
+  {
+    "id": "lottie-lost",
+    "name": {
+      "en": "Lottie Lost",
+      "id": "Lottie Lost"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "moonlit-clouds",
+      "lingering-tunes",
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/lottie-lost.webp"
+  },
+  {
+    "id": "mining-drone",
+    "name": {
+      "en": "Mining Drone",
+      "id": "Mining Drone"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "halo-of-starry-radiance",
+      "rite-of-gilded-revelation",
+      "sound-of-true-name",
+      "reel-of-spliced-memories"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/mining-drone.webp"
+  },
+  {
+    "id": "nightmare-aero-predator",
+    "name": {
+      "en": "Nightmare: Aero Predator",
+      "id": "Nightmare: Aero Predator"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "crown-of-valor"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-aero-predator.webp",
+    "isNightmare": true,
+    "variantOf": "aero-predator"
+  },
+  {
+    "id": "nightmare-baby-roseshroom",
+    "name": {
+      "en": "Nightmare: Baby Roseshroom",
+      "id": "Nightmare: Baby Roseshroom"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "flamewings-shadow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-baby-roseshroom.webp",
+    "isNightmare": true,
+    "variantOf": "baby-roseshroom"
+  },
+  {
+    "id": "nightmare-baby-viridblaze-saurian",
+    "name": {
+      "en": "Nightmare: Baby Viridblaze Saurian",
+      "id": "Nightmare: Baby Viridblaze Saurian"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "flamewings-shadow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-baby-viridblaze-saurian.webp",
+    "isNightmare": true,
+    "variantOf": "baby-viridblaze-saurian"
+  },
+  {
+    "id": "nightmare-chirpuff",
+    "name": {
+      "en": "Nightmare: Chirpuff",
+      "id": "Nightmare: Chirpuff"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "law-of-harmony"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-chirpuff.webp",
+    "isNightmare": true,
+    "variantOf": "chirpuff"
+  },
+  {
+    "id": "nightmare-dwarf-cassowary",
+    "name": {
+      "en": "Nightmare: Dwarf Cassowary",
+      "id": "Nightmare: Dwarf Cassowary"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "thread-of-severed-fate"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-dwarf-cassowary.webp",
+    "isNightmare": true,
+    "variantOf": "dwarf-cassowary"
+  },
+  {
+    "id": "nightmare-electro-predator",
+    "name": {
+      "en": "Nightmare: Electro Predator",
+      "id": "Nightmare: Electro Predator"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "crown-of-valor"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-electro-predator.webp",
+    "isNightmare": true,
+    "variantOf": "electro-predator"
+  },
+  {
+    "id": "nightmare-glacio-predator",
+    "name": {
+      "en": "Nightmare: Glacio Predator",
+      "id": "Nightmare: Glacio Predator"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "dream-of-the-lost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-glacio-predator.webp",
+    "isNightmare": true,
+    "variantOf": "glacio-predator"
+  },
+  {
+    "id": "nightmare-gulpuff",
+    "name": {
+      "en": "Nightmare: Gulpuff",
+      "id": "Nightmare: Gulpuff"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "law-of-harmony"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-gulpuff.webp",
+    "isNightmare": true,
+    "variantOf": "gulpuff"
+  },
+  {
+    "id": "nightmare-havoc-warrior",
+    "name": {
+      "en": "Nightmare: Havoc Warrior",
+      "id": "Nightmare: Havoc Warrior"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "dream-of-the-lost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-havoc-warrior.webp",
+    "isNightmare": true,
+    "variantOf": "havoc-warrior"
+  },
+  {
+    "id": "nightmare-tick-tack",
+    "name": {
+      "en": "Nightmare: Tick Tack",
+      "id": "Nightmare: Tick Tack"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "thread-of-severed-fate"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-tick-tack.webp",
+    "isNightmare": true,
+    "variantOf": "tick-tack"
+  },
+  {
+    "id": "nimbus-wraith",
+    "name": {
+      "en": "Nimbus Wraith",
+      "id": "Nimbus Wraith"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "empyrean-anthem",
+      "midnight-veil",
+      "flamewings-shadow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nimbus-wraith.webp"
+  },
+  {
+    "id": "porcelain-picket",
+    "name": {
+      "en": "Porcelain Picket",
+      "id": "Porcelain Picket"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "lamp-of-nether-road",
+      "flash-of-electric-reflection"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/porcelain-picket.webp"
+  },
+  {
+    "id": "sabyr-boar",
+    "name": {
+      "en": "Sabyr Boar",
+      "id": "Sabyr Boar"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Physical",
+    "sonataSets": [
+      "moonlit-clouds",
+      "sierra-gale",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/sabyr-boar.webp"
+  },
+  {
+    "id": "sacerdos",
+    "name": {
+      "en": "Sacerdos",
+      "id": "Sacerdos"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "windward-pilgrimage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/sacerdos.webp"
+  },
+  {
+    "id": "sagittario",
+    "name": {
+      "en": "Sagittario",
+      "id": "Sagittario"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "eternal-radiance",
+      "flaming-clawprint"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/sagittario.webp"
+  },
+  {
+    "id": "shadow-stepper",
+    "name": {
+      "en": "Shadow Stepper",
+      "id": "Shadow Stepper"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "trailblazing-star",
+      "chromatic-foam",
+      "wishes-of-quiet-snowfall"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/shadow-stepper.webp"
+  },
+  {
+    "id": "smiter",
+    "name": {
+      "en": "Smiter",
+      "id": "Smiter"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "song-of-feathered-trace"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/smiter.webp"
+  },
+  {
+    "id": "smolder",
+    "name": {
+      "en": "Smolder",
+      "id": "Smolder"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "song-of-feathered-trace"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/smolder.webp"
+  },
+  {
+    "id": "snip-snap",
+    "name": {
+      "en": "Snip Snap",
+      "id": "Snip Snap"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Fusion",
+    "sonataSets": [
+      "lingering-tunes",
+      "rejuvenating-glow",
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/snip-snap.webp"
+  },
+  {
+    "id": "spectro-drake",
+    "name": {
+      "en": "Spectro Drake",
+      "id": "Spectro Drake"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "flaming-clawprint",
+      "windward-pilgrimage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/spectro-drake.webp"
+  },
+  {
+    "id": "spectro-prism",
+    "name": {
+      "en": "Spectro Prism",
+      "id": "Spectro Prism"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "molten-rift",
+      "void-thunder",
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/spectro-prism.webp"
+  },
+  {
+    "id": "stone-picket",
+    "name": {
+      "en": "Stone Picket",
+      "id": "Stone Picket"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "lamp-of-nether-road",
+      "flash-of-electric-reflection"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/stone-picket.webp"
+  },
+  {
+    "id": "tick-tack",
+    "name": {
+      "en": "Tick Tack",
+      "id": "Tick Tack"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Havoc",
+    "sonataSets": [
+      "lingering-tunes",
+      "rejuvenating-glow",
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/tick-tack.webp"
+  },
+  {
+    "id": "traffic-illuminator",
+    "name": {
+      "en": "Traffic Illuminator",
+      "id": "Traffic Illuminator"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Physical",
+    "sonataSets": [
+      "void-thunder",
+      "sierra-gale",
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/traffic-illuminator.webp"
+  },
+  {
+    "id": "tremor-warrior",
+    "name": {
+      "en": "Tremor Warrior",
+      "id": "Tremor Warrior"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "halo-of-starry-radiance",
+      "chromatic-foam",
+      "wishes-of-quiet-snowfall"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/tremor-warrior.webp"
+  },
+  {
+    "id": "vanguard-junrock",
+    "name": {
+      "en": "Vanguard Junrock",
+      "id": "Vanguard Junrock"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Physical",
+    "sonataSets": [
+      "rejuvenating-glow",
+      "void-thunder",
+      "lingering-tunes"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/vanguard-junrock.webp"
+  },
+  {
+    "id": "voltscourge-stalker",
+    "name": {
+      "en": "Voltscourge Stalker",
+      "id": "Voltscourge Stalker"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "empyrean-anthem",
+      "midnight-veil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/voltscourge-stalker.webp"
+  },
+  {
+    "id": "whiff-whaff",
+    "name": {
+      "en": "Whiff Whaff",
+      "id": "Whiff Whaff"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Aero",
+    "sonataSets": [
+      "rejuvenating-glow",
+      "moonlit-clouds",
+      "sierra-gale"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/whiff-whaff.webp"
+  },
+  {
+    "id": "zig-zag",
+    "name": {
+      "en": "Zig Zag",
+      "id": "Zig Zag"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "moonlit-clouds",
+      "lingering-tunes",
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/zig-zag.webp"
+  },
+  {
+    "id": "zip-zap",
+    "name": {
+      "en": "Zip Zap",
+      "id": "Zip Zap"
+    },
+    "cost": 1,
+    "class": "Common",
+    "element": "Spectro",
+    "sonataSets": [
+      "pact-of-neonlight-leap",
+      "rite-of-gilded-revelation",
+      "chromatic-foam",
+      "sound-of-true-name"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/zip-zap.webp"
+  },
+  {
+    "id": "abyssal-gladius",
+    "name": {
+      "en": "Abyssal Gladius",
+      "id": "Abyssal Gladius"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "tidebreaking-courage",
+      "midnight-veil",
+      "thread-of-severed-fate"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/abyssal-gladius.webp"
+  },
+  {
+    "id": "abyssal-mercator",
+    "name": {
+      "en": "Abyssal Mercator",
+      "id": "Abyssal Mercator"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "frosty-resolve",
+      "eternal-radiance"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/abyssal-mercator.webp"
+  },
+  {
+    "id": "abyssal-patricius",
+    "name": {
+      "en": "Abyssal Patricius",
+      "id": "Abyssal Patricius"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "empyrean-anthem",
+      "frosty-resolve"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/abyssal-patricius.webp"
+  },
+  {
+    "id": "autopuppet-scout",
+    "name": {
+      "en": "Autopuppet Scout",
+      "id": "Autopuppet Scout"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Glacio",
+    "sonataSets": [
+      "celestial-light",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/autopuppet-scout.webp"
+  },
+  {
+    "id": "capitaneus",
+    "name": {
+      "en": "Capitaneus",
+      "id": "Capitaneus"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Aero",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "eternal-radiance",
+      "windward-pilgrimage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/capitaneus.webp"
+  },
+  {
+    "id": "carapace",
+    "name": {
+      "en": "Carapace",
+      "id": "Carapace"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Aero",
+    "sonataSets": [
+      "moonlit-clouds",
+      "sierra-gale"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/carapace.webp"
+  },
+  {
+    "id": "chasm-guardian",
+    "name": {
+      "en": "Chasm Guardian",
+      "id": "Chasm Guardian"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Havoc",
+    "sonataSets": [
+      "lingering-tunes",
+      "rejuvenating-glow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/chasm-guardian.webp"
+  },
+  {
+    "id": "chop-chop",
+    "name": {
+      "en": "Chop Chop",
+      "id": "Chop Chop"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "tidebreaking-courage",
+      "empyrean-anthem",
+      "dream-of-the-lost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/chop-chop.webp"
+  },
+  {
+    "id": "corrosaurus",
+    "name": {
+      "en": "Corrosaurus",
+      "id": "Corrosaurus"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "flaming-clawprint",
+      "flamewings-shadow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/corrosaurus.webp"
+  },
+  {
+    "id": "cuddle-wuddle",
+    "name": {
+      "en": "Cuddle Wuddle",
+      "id": "Cuddle Wuddle"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "molten-rift",
+      "void-thunder"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/cuddle-wuddle.webp"
+  },
+  {
+    "id": "cyan-feathered-heron",
+    "name": {
+      "en": "Cyan-Feathered Heron",
+      "id": "Cyan-Feathered Heron"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Aero",
+    "sonataSets": [
+      "sierra-gale",
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/cyan-feathered-heron.webp"
+  },
+  {
+    "id": "diurnus-knight",
+    "name": {
+      "en": "Diurnus Knight",
+      "id": "Diurnus Knight"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "eternal-radiance",
+      "tidebreaking-courage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/diurnus-knight.webp"
+  },
+  {
+    "id": "flautist",
+    "name": {
+      "en": "Flautist",
+      "id": "Flautist"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "lingering-tunes",
+      "void-thunder"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/flautist.webp"
+  },
+  {
+    "id": "flora-reindeer",
+    "name": {
+      "en": "Flora Reindeer",
+      "id": "Flora Reindeer"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "rite-of-gilded-revelation",
+      "reel-of-spliced-memories"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/flora-reindeer.webp"
+  },
+  {
+    "id": "fog-lionarch",
+    "name": {
+      "en": "Fog Lionarch",
+      "id": "Fog Lionarch"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "song-of-feathered-trace",
+      "heart-of-evils-purge",
+      "lamp-of-nether-road"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fog-lionarch.webp"
+  },
+  {
+    "id": "forbidden-bastion",
+    "name": {
+      "en": "Forbidden Bastion",
+      "id": "Forbidden Bastion"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "song-of-feathered-trace",
+      "heart-of-evils-purge",
+      "lamp-of-nether-road"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/forbidden-bastion.webp"
+  },
+  {
+    "id": "formrender",
+    "name": {
+      "en": "Formrender",
+      "id": "Formrender"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-sworn-vigil",
+      "flower-of-tinged-yearning"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/formrender.webp"
+  },
+  {
+    "id": "frostbite-coleoid",
+    "name": {
+      "en": "Frostbite Coleoid",
+      "id": "Frostbite Coleoid"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "halo-of-starry-radiance",
+      "wishes-of-quiet-snowfall"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/frostbite-coleoid.webp"
+  },
+  {
+    "id": "glacio-dreadmane",
+    "name": {
+      "en": "Glacio Dreadmane",
+      "id": "Glacio Dreadmane"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Glacio",
+    "sonataSets": [
+      "moonlit-clouds",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/glacio-dreadmane.webp"
+  },
+  {
+    "id": "glommoth",
+    "name": {
+      "en": "Glommoth",
+      "id": "Glommoth"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "trailblazing-star",
+      "wishes-of-quiet-snowfall"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/glommoth.webp"
+  },
+  {
+    "id": "havoc-dreadmane",
+    "name": {
+      "en": "Havoc Dreadmane",
+      "id": "Havoc Dreadmane"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Havoc",
+    "sonataSets": [
+      "molten-rift",
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/havoc-dreadmane.webp"
+  },
+  {
+    "id": "hoochief",
+    "name": {
+      "en": "Hoochief",
+      "id": "Hoochief"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Aero",
+    "sonataSets": [
+      "rejuvenating-glow",
+      "sierra-gale"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/hoochief.webp"
+  },
+  {
+    "id": "hurriclaw",
+    "name": {
+      "en": "Hurriclaw",
+      "id": "Hurriclaw"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Aero",
+    "sonataSets": [
+      "tidebreaking-courage",
+      "gusts-of-welkin",
+      "crown-of-valor"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/hurriclaw.webp"
+  },
+  {
+    "id": "ironhoof",
+    "name": {
+      "en": "Ironhoof",
+      "id": "Ironhoof"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "pact-of-neonlight-leap",
+      "wishes-of-quiet-snowfall",
+      "reel-of-spliced-memories"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/ironhoof.webp"
+  },
+  {
+    "id": "kerasaur",
+    "name": {
+      "en": "Kerasaur",
+      "id": "Kerasaur"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "windward-pilgrimage",
+      "flaming-clawprint",
+      "flamewings-shadow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/kerasaur.webp"
+  },
+  {
+    "id": "kronablight",
+    "name": {
+      "en": "Kronablight",
+      "id": "Kronablight"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "trailblazing-star",
+      "chromatic-foam"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/kronablight.webp"
+  },
+  {
+    "id": "lightcrusher",
+    "name": {
+      "en": "Lightcrusher",
+      "id": "Lightcrusher"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/lightcrusher.webp"
+  },
+  {
+    "id": "lumiscale-construct",
+    "name": {
+      "en": "Lumiscale Construct",
+      "id": "Lumiscale Construct"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Glacio",
+    "sonataSets": [
+      "void-thunder",
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/lumiscale-construct.webp"
+  },
+  {
+    "id": "mining-reindeer",
+    "name": {
+      "en": "Mining Reindeer",
+      "id": "Mining Reindeer"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "pact-of-neonlight-leap",
+      "reel-of-spliced-memories"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/mining-reindeer.webp"
+  },
+  {
+    "id": "nightmare-cyan-feathered-heron",
+    "name": {
+      "en": "Nightmare: Cyan-Feathered Heron",
+      "id": "Nightmare: Cyan-Feathered Heron"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "law-of-harmony"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-cyan-feathered-heron.webp",
+    "isNightmare": true,
+    "variantOf": "cyan-feathered-heron"
+  },
+  {
+    "id": "nightmare-roseshroom",
+    "name": {
+      "en": "Nightmare: Roseshroom",
+      "id": "Nightmare: Roseshroom"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "thread-of-severed-fate"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-roseshroom.webp",
+    "isNightmare": true,
+    "variantOf": "roseshroom"
+  },
+  {
+    "id": "nightmare-tambourinist",
+    "name": {
+      "en": "Nightmare: Tambourinist",
+      "id": "Nightmare: Tambourinist"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "dream-of-the-lost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-tambourinist.webp",
+    "isNightmare": true,
+    "variantOf": "tambourinist"
+  },
+  {
+    "id": "nightmare-violet-feathered-heron",
+    "name": {
+      "en": "Nightmare: Violet-Feathered Heron",
+      "id": "Nightmare: Violet-Feathered Heron"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "crown-of-valor"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-violet-feathered-heron.webp",
+    "isNightmare": true,
+    "variantOf": "violet-feathered-heron"
+  },
+  {
+    "id": "nightmare-viridblaze-saurian",
+    "name": {
+      "en": "Nightmare: Viridblaze Saurian",
+      "id": "Nightmare: Viridblaze Saurian"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "flamewings-shadow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-viridblaze-saurian.webp",
+    "isNightmare": true,
+    "variantOf": "viridblaze-saurian"
+  },
+  {
+    "id": "nocturnus-knight",
+    "name": {
+      "en": "Nocturnus Knight",
+      "id": "Nocturnus Knight"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "midnight-veil",
+      "empyrean-anthem"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nocturnus-knight.webp"
+  },
+  {
+    "id": "pilgrims-shell",
+    "name": {
+      "en": "Pilgrim's Shell",
+      "id": "Pilgrim's Shell"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "windward-pilgrimage",
+      "flaming-clawprint"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/pilgrims-shell.webp"
+  },
+  {
+    "id": "questless-knight",
+    "name": {
+      "en": "Questless Knight",
+      "id": "Questless Knight"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "frosty-resolve",
+      "midnight-veil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/questless-knight.webp"
+  },
+  {
+    "id": "rage-against-the-statue",
+    "name": {
+      "en": "Rage Against the Statue",
+      "id": "Rage Against the Statue"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "eternal-radiance",
+      "gusts-of-welkin",
+      "law-of-harmony"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/rage-against-the-statue.webp"
+  },
+  {
+    "id": "reminiscence-kronaclaw",
+    "name": {
+      "en": "Reminiscence: Kronaclaw",
+      "id": "Reminiscence: Kronaclaw"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "trailblazing-star",
+      "chromatic-foam"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reminiscence-kronaclaw.webp"
+  },
+  {
+    "id": "rocksteady-guardian",
+    "name": {
+      "en": "Rocksteady Guardian",
+      "id": "Rocksteady Guardian"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "rejuvenating-glow",
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/rocksteady-guardian.webp"
+  },
+  {
+    "id": "roseshroom",
+    "name": {
+      "en": "Roseshroom",
+      "id": "Roseshroom"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Havoc",
+    "sonataSets": [
+      "freezing-frost",
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/roseshroom.webp"
+  },
+  {
+    "id": "sabercat-prowler",
+    "name": {
+      "en": "Sabercat Prowler",
+      "id": "Sabercat Prowler"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "pact-of-neonlight-leap",
+      "halo-of-starry-radiance",
+      "sound-of-true-name"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/sabercat-prowler.webp"
+  },
+  {
+    "id": "sabercat-reaver",
+    "name": {
+      "en": "Sabercat Reaver",
+      "id": "Sabercat Reaver"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "pact-of-neonlight-leap",
+      "halo-of-starry-radiance",
+      "sound-of-true-name"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/sabercat-reaver.webp"
+  },
+  {
+    "id": "skywatch-lancer",
+    "name": {
+      "en": "Skywatch Lancer",
+      "id": "Skywatch Lancer"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "flash-of-electric-reflection",
+      "flower-of-tinged-yearning"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/skywatch-lancer.webp"
+  },
+  {
+    "id": "soulfrayer",
+    "name": {
+      "en": "Soulfrayer",
+      "id": "Soulfrayer"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-sworn-vigil",
+      "flash-of-electric-reflection"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/soulfrayer.webp"
+  },
+  {
+    "id": "spacetrek-explorer",
+    "name": {
+      "en": "Spacetrek Explorer",
+      "id": "Spacetrek Explorer"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "halo-of-starry-radiance",
+      "chromatic-foam",
+      "sound-of-true-name"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/spacetrek-explorer.webp"
+  },
+  {
+    "id": "spearback",
+    "name": {
+      "en": "Spearback",
+      "id": "Spearback"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Physical",
+    "sonataSets": [
+      "lingering-tunes",
+      "moonlit-clouds"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/spearback.webp"
+  },
+  {
+    "id": "stonewall-bracer",
+    "name": {
+      "en": "Stonewall Bracer",
+      "id": "Stonewall Bracer"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Physical",
+    "sonataSets": [
+      "rejuvenating-glow",
+      "moonlit-clouds"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/stonewall-bracer.webp"
+  },
+  {
+    "id": "tambourinist",
+    "name": {
+      "en": "Tambourinist",
+      "id": "Tambourinist"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Havoc",
+    "sonataSets": [
+      "freezing-frost",
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/tambourinist.webp"
+  },
+  {
+    "id": "twin-nova-collapsar-blade",
+    "name": {
+      "en": "Twin Nova: Collapsar Blade",
+      "id": "Twin Nova: Collapsar Blade"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "rite-of-gilded-revelation",
+      "trailblazing-star",
+      "sound-of-true-name"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/twin-nova-collapsar-blade.webp"
+  },
+  {
+    "id": "twin-nova-nebulous-cannon",
+    "name": {
+      "en": "Twin Nova: Nebulous Cannon",
+      "id": "Twin Nova: Nebulous Cannon"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "rite-of-gilded-revelation",
+      "chromatic-foam"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/twin-nova-nebulous-cannon.webp"
+  },
+  {
+    "id": "violet-feathered-heron",
+    "name": {
+      "en": "Violet-Feathered Heron",
+      "id": "Violet-Feathered Heron"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "molten-rift",
+      "void-thunder"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/violet-feathered-heron.webp"
+  },
+  {
+    "id": "viridblaze-saurian",
+    "name": {
+      "en": "Viridblaze Saurian",
+      "id": "Viridblaze Saurian"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Fusion",
+    "sonataSets": [
+      "moonlit-clouds",
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/viridblaze-saurian.webp"
+  },
+  {
+    "id": "vitreum-dancer",
+    "name": {
+      "en": "Vitreum Dancer",
+      "id": "Vitreum Dancer"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Electro",
+    "sonataSets": [
+      "empyrean-anthem",
+      "eternal-radiance"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/vitreum-dancer.webp"
+  },
+  {
+    "id": "voidwing-moth",
+    "name": {
+      "en": "Voidwing Moth",
+      "id": "Voidwing Moth"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "reel-of-spliced-memories"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/voidwing-moth.webp"
+  },
+  {
+    "id": "windlash-coleoid",
+    "name": {
+      "en": "Windlash Coleoid",
+      "id": "Windlash Coleoid"
+    },
+    "cost": 3,
+    "class": "Elite",
+    "element": "Spectro",
+    "sonataSets": [
+      "rite-of-gilded-revelation",
+      "wishes-of-quiet-snowfall"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/windlash-coleoid.webp"
+  },
+  {
+    "id": "bell-borne-geochelone",
+    "name": {
+      "en": "Bell-Borne Geochelone",
+      "id": "Bell-Borne Geochelone"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Glacio",
+    "sonataSets": [
+      "moonlit-clouds",
+      "rejuvenating-glow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/bell-borne-geochelone.webp"
+  },
+  {
+    "id": "calamity-effigy",
+    "name": {
+      "en": "Calamity Effigy",
+      "id": "Calamity Effigy"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-evils-purge",
+      "lamp-of-nether-road"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/calamity-effigy.webp"
+  },
+  {
+    "id": "crownless",
+    "name": {
+      "en": "Crownless",
+      "id": "Crownless"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Havoc",
+    "sonataSets": [
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/crownless.webp"
+  },
+  {
+    "id": "dragon-of-dirge",
+    "name": {
+      "en": "Dragon of Dirge",
+      "id": "Dragon of Dirge"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "tidebreaking-courage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/dragon-of-dirge.webp"
+  },
+  {
+    "id": "dreamless",
+    "name": {
+      "en": "Dreamless",
+      "id": "Dreamless"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Havoc",
+    "sonataSets": [
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/dreamless.webp"
+  },
+  {
+    "id": "fallacy-of-no-return",
+    "name": {
+      "en": "Fallacy of No Return",
+      "id": "Fallacy of No Return"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "rejuvenating-glow"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/fallacy-of-no-return.webp"
+  },
+  {
+    "id": "feilian-beringal",
+    "name": {
+      "en": "Feilian Beringal",
+      "id": "Feilian Beringal"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Aero",
+    "sonataSets": [
+      "sierra-gale"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/feilian-beringal.webp"
+  },
+  {
+    "id": "hecate",
+    "name": {
+      "en": "Hecate",
+      "id": "Hecate"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "empyrean-anthem"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/hecate.webp"
+  },
+  {
+    "id": "hyvatia",
+    "name": {
+      "en": "Hyvatia",
+      "id": "Hyvatia"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "pact-of-neonlight-leap",
+      "rite-of-gilded-revelation"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/hyvatia.webp"
+  },
+  {
+    "id": "impermanence-heron",
+    "name": {
+      "en": "Impermanence Heron",
+      "id": "Impermanence Heron"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Havoc",
+    "sonataSets": [
+      "moonlit-clouds"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/impermanence-heron.webp"
+  },
+  {
+    "id": "inferno-rider",
+    "name": {
+      "en": "Inferno Rider",
+      "id": "Inferno Rider"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Fusion",
+    "sonataSets": [
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/inferno-rider.webp"
+  },
+  {
+    "id": "jue",
+    "name": {
+      "en": "Jué",
+      "id": "Jué"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/jue.webp"
+  },
+  {
+    "id": "lady-of-the-sea",
+    "name": {
+      "en": "Lady of the Sea",
+      "id": "Lady of the Sea"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "crown-of-valor"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/lady-of-the-sea.webp"
+  },
+  {
+    "id": "lampylumen-myriad",
+    "name": {
+      "en": "Lampylumen Myriad",
+      "id": "Lampylumen Myriad"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Glacio",
+    "sonataSets": [
+      "freezing-frost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/lampylumen-myriad.webp"
+  },
+  {
+    "id": "lioness-of-glory",
+    "name": {
+      "en": "Lioness of Glory",
+      "id": "Lioness of Glory"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "flaming-clawprint"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/lioness-of-glory.webp"
+  },
+  {
+    "id": "lorelei",
+    "name": {
+      "en": "Lorelei",
+      "id": "Lorelei"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "midnight-veil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/lorelei.webp"
+  },
+  {
+    "id": "mech-abomination",
+    "name": {
+      "en": "Mech Abomination",
+      "id": "Mech Abomination"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "lingering-tunes"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/mech-abomination.webp"
+  },
+  {
+    "id": "mourning-aix",
+    "name": {
+      "en": "Mourning Aix",
+      "id": "Mourning Aix"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "celestial-light"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/mourning-aix.webp"
+  },
+  {
+    "id": "myriad-snare-rustfire-chassis",
+    "name": {
+      "en": "Myriad Snare: Rustfire Chassis",
+      "id": "Myriad Snare: Rustfire Chassis"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-evils-purge",
+      "lamp-of-nether-road"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/myriad-snare-rustfire-chassis.webp"
+  },
+  {
+    "id": "nameless-explorer",
+    "name": {
+      "en": "Nameless Explorer",
+      "id": "Nameless Explorer"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "sound-of-true-name",
+      "reel-of-spliced-memories"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nameless-explorer.webp"
+  },
+  {
+    "id": "nightmare-crownless",
+    "name": {
+      "en": "Nightmare: Crownless",
+      "id": "Nightmare: Crownless"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "havoc-eclipse"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-crownless.webp",
+    "isNightmare": true,
+    "variantOf": "crownless"
+  },
+  {
+    "id": "nightmare-feilian-beringal",
+    "name": {
+      "en": "Nightmare: Feilian Beringal",
+      "id": "Nightmare: Feilian Beringal"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "sierra-gale"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-feilian-beringal.webp",
+    "isNightmare": true,
+    "variantOf": "feilian-beringal"
+  },
+  {
+    "id": "nightmare-hecate",
+    "name": {
+      "en": "Nightmare: Hecate",
+      "id": "Nightmare: Hecate"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "dream-of-the-lost"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-hecate.webp",
+    "isNightmare": true,
+    "variantOf": "hecate"
+  },
+  {
+    "id": "nightmare-impermanence-heron",
+    "name": {
+      "en": "Nightmare: Impermanence Heron",
+      "id": "Nightmare: Impermanence Heron"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "midnight-veil"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-impermanence-heron.webp",
+    "isNightmare": true,
+    "variantOf": "impermanence-heron"
+  },
+  {
+    "id": "nightmare-inferno-rider",
+    "name": {
+      "en": "Nightmare: Inferno Rider",
+      "id": "Nightmare: Inferno Rider"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "molten-rift"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-inferno-rider.webp",
+    "isNightmare": true,
+    "variantOf": "inferno-rider"
+  },
+  {
+    "id": "nightmare-kelpie",
+    "name": {
+      "en": "Nightmare: Kelpie",
+      "id": "Nightmare: Kelpie"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "windward-pilgrimage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-kelpie.webp",
+    "isNightmare": true
+  },
+  {
+    "id": "nightmare-lampylumen-myriad",
+    "name": {
+      "en": "Nightmare: Lampylumen Myriad",
+      "id": "Nightmare: Lampylumen Myriad"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Glacio",
+    "sonataSets": [
+      "frosty-resolve",
+      "empyrean-anthem"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-lampylumen-myriad.webp",
+    "isNightmare": true,
+    "variantOf": "lampylumen-myriad"
+  },
+  {
+    "id": "nightmare-mourning-aix",
+    "name": {
+      "en": "Nightmare: Mourning Aix",
+      "id": "Nightmare: Mourning Aix"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "eternal-radiance"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-mourning-aix.webp",
+    "isNightmare": true,
+    "variantOf": "mourning-aix"
+  },
+  {
+    "id": "nightmare-tempest-mephis",
+    "name": {
+      "en": "Nightmare: Tempest Mephis",
+      "id": "Nightmare: Tempest Mephis"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "void-thunder",
+      "empyrean-anthem"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-tempest-mephis.webp",
+    "isNightmare": true,
+    "variantOf": "tempest-mephis"
+  },
+  {
+    "id": "nightmare-thundering-mephis",
+    "name": {
+      "en": "Nightmare: Thundering Mephis",
+      "id": "Nightmare: Thundering Mephis"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "void-thunder"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/nightmare-thundering-mephis.webp",
+    "isNightmare": true,
+    "variantOf": "thundering-mephis"
+  },
+  {
+    "id": "reactor-husk",
+    "name": {
+      "en": "Reactor Husk",
+      "id": "Reactor Husk"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "halo-of-starry-radiance",
+      "chromatic-foam"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reactor-husk.webp"
+  },
+  {
+    "id": "reminiscence-nightmare-adam-smasher",
+    "name": {
+      "en": "Reminiscence - Nightmare: Adam Smasher",
+      "id": "Reminiscence - Nightmare: Adam Smasher"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "shadow-of-shattered-dreams"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reminiscence-nightmare-adam-smasher.webp"
+  },
+  {
+    "id": "reminiscence-denia",
+    "name": {
+      "en": "Reminiscence: Denia",
+      "id": "Reminiscence: Denia"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "chromatic-foam"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reminiscence-denia.webp"
+  },
+  {
+    "id": "reminiscence-fenrico",
+    "name": {
+      "en": "Reminiscence: Fenrico",
+      "id": "Reminiscence: Fenrico"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "dream-of-the-lost",
+      "law-of-harmony"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reminiscence-fenrico.webp"
+  },
+  {
+    "id": "reminiscence-fleurdelys",
+    "name": {
+      "en": "Reminiscence: Fleurdelys",
+      "id": "Reminiscence: Fleurdelys"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Electro",
+    "sonataSets": [
+      "gusts-of-welkin",
+      "windward-pilgrimage"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reminiscence-fleurdelys.webp"
+  },
+  {
+    "id": "reminiscence-suhsin-the-inevitable",
+    "name": {
+      "en": "Reminiscence: Suhsin the Inevitable",
+      "id": "Reminiscence: Suhsin the Inevitable"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "heart-of-sworn-vigil",
+      "flash-of-electric-reflection"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reminiscence-suhsin-the-inevitable.webp"
+  },
+  {
+    "id": "reminiscence-threnodian-leviathan",
+    "name": {
+      "en": "Reminiscence: Threnodian - Leviathan",
+      "id": "Reminiscence: Threnodian - Leviathan"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "flamewings-shadow",
+      "thread-of-severed-fate"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reminiscence-threnodian-leviathan.webp"
+  },
+  {
+    "id": "reminiscence-threnodian-voidborne-construct",
+    "name": {
+      "en": "Reminiscence: Threnodian - Voidborne Construct",
+      "id": "Reminiscence: Threnodian - Voidborne Construct"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "wishes-of-quiet-snowfall"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/reminiscence-threnodian-voidborne-construct.webp"
+  },
+  {
+    "id": "sentry-construct",
+    "name": {
+      "en": "Sentry Construct",
+      "id": "Sentry Construct"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "frosty-resolve"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/sentry-construct.webp"
+  },
+  {
+    "id": "sigillum",
+    "name": {
+      "en": "Sigillum",
+      "id": "Sigillum"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "trailblazing-star"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/sigillum.webp"
+  },
+  {
+    "id": "tempest-mephis",
+    "name": {
+      "en": "Tempest Mephis",
+      "id": "Tempest Mephis"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "void-thunder"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/tempest-mephis.webp"
+  },
+  {
+    "id": "the-false-sovereign",
+    "name": {
+      "en": "The False Sovereign",
+      "id": "The False Sovereign"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Spectro",
+    "sonataSets": [
+      "crown-of-valor"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/the-false-sovereign.webp"
+  },
+  {
+    "id": "thousand-puppet-pavilion",
+    "name": {
+      "en": "Thousand-Puppet Pavilion",
+      "id": "Thousand-Puppet Pavilion"
+    },
+    "cost": 4,
+    "class": "Calamity",
+    "element": "Spectro",
+    "sonataSets": [
+      "song-of-feathered-trace",
+      "flower-of-tinged-yearning"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/thousand-puppet-pavilion.webp"
+  },
+  {
+    "id": "thundering-mephis",
+    "name": {
+      "en": "Thundering Mephis",
+      "id": "Thundering Mephis"
+    },
+    "cost": 4,
+    "class": "Overlord",
+    "element": "Electro",
+    "sonataSets": [
+      "void-thunder"
+    ],
+    "region": "",
+    "version": "",
+    "image": "/images/echoes/thundering-mephis.webp"
+  }
+]

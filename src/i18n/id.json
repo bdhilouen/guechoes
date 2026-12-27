@@ -1,0 +1,29 @@
+{
+  "appName": "Guechoes",
+  "tagline": "Kuis Echo Wuthering Waves",
+  "subtitle": "Ringan, aksesibel, dan langsung main. Pilih mode untuk mulai.",
+  "badgeComingSoon": "Siap Dibangun",
+  "modes": {
+    "wordle": {
+      "title": "Echo Wordle",
+      "meta": "Tantangan Harian",
+      "description": "Tebak Echo hari ini dari perbandingan Cost, Class, Element, Sonata Set, dan patch."
+    },
+    "multipleChoice": {
+      "title": "Pilihan Ganda",
+      "meta": "Endless Streak",
+      "description": "Pilih nama Echo yang benar dari empat opsi berdasarkan gambarnya."
+    },
+    "autocomplete": {
+      "title": "Tebak Gambar",
+      "meta": "Endless Streak",
+      "description": "Ketik nama Echo dengan saran auto-correct yang toleran typo."
+    },
+    "sonata": {
+      "title": "Tebak Sonata Set",
+      "meta": "Endless Streak · Easy / Hard",
+      "description": "Pilih hingga 3 Sonata Set sesuai Echo. Mode Boss atau semua Echo."
+    }
+  },
+  "footer": "Proyek fan-made non-komersial. Aset Wuthering Waves milik Kuro Games."
+}

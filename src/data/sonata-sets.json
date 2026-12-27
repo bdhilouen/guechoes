@@ -1,0 +1,409 @@
+[
+  {
+    "id": "freezing-frost",
+    "name": {
+      "en": "Freezing Frost",
+      "id": "Freezing Frost"
+    },
+    "icon": "/images/sonata/freezing-frost.webp",
+    "accentColor": "#60a5fa",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "molten-rift",
+    "name": {
+      "en": "Molten Rift",
+      "id": "Molten Rift"
+    },
+    "icon": "/images/sonata/molten-rift.webp",
+    "accentColor": "#f97316",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "void-thunder",
+    "name": {
+      "en": "Void Thunder",
+      "id": "Void Thunder"
+    },
+    "icon": "/images/sonata/void-thunder.webp",
+    "accentColor": "#a855f7",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "sierra-gale",
+    "name": {
+      "en": "Sierra Gale",
+      "id": "Sierra Gale"
+    },
+    "icon": "/images/sonata/sierra-gale.webp",
+    "accentColor": "#2dd4bf",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "celestial-light",
+    "name": {
+      "en": "Celestial Light",
+      "id": "Celestial Light"
+    },
+    "icon": "/images/sonata/celestial-light.webp",
+    "accentColor": "#eab308",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "havoc-eclipse",
+    "name": {
+      "en": "Havoc Eclipse",
+      "id": "Havoc Eclipse"
+    },
+    "icon": "/images/sonata/havoc-eclipse.webp",
+    "accentColor": "#ec4899",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "rejuvenating-glow",
+    "name": {
+      "en": "Rejuvenating Glow",
+      "id": "Rejuvenating Glow"
+    },
+    "icon": "/images/sonata/rejuvenating-glow.webp",
+    "accentColor": "#4ade80",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "moonlit-clouds",
+    "name": {
+      "en": "Moonlit Clouds",
+      "id": "Moonlit Clouds"
+    },
+    "icon": "/images/sonata/moonlit-clouds.webp",
+    "accentColor": "#94a3b8",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "lingering-tunes",
+    "name": {
+      "en": "Lingering Tunes",
+      "id": "Lingering Tunes"
+    },
+    "icon": "/images/sonata/lingering-tunes.webp",
+    "accentColor": "#cbd5e1",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "frosty-resolve",
+    "name": {
+      "en": "Frosty Resolve",
+      "id": "Frosty Resolve"
+    },
+    "icon": "/images/sonata/frosty-resolve.webp",
+    "accentColor": "#60a5fa",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "eternal-radiance",
+    "name": {
+      "en": "Eternal Radiance",
+      "id": "Eternal Radiance"
+    },
+    "icon": "/images/sonata/eternal-radiance.webp",
+    "accentColor": "#eab308",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "midnight-veil",
+    "name": {
+      "en": "Midnight Veil",
+      "id": "Midnight Veil"
+    },
+    "icon": "/images/sonata/midnight-veil.webp",
+    "accentColor": "#ec4899",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "empyrean-anthem",
+    "name": {
+      "en": "Empyrean Anthem",
+      "id": "Empyrean Anthem"
+    },
+    "icon": "/images/sonata/empyrean-anthem.webp",
+    "accentColor": "#818cf8",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "tidebreaking-courage",
+    "name": {
+      "en": "Tidebreaking Courage",
+      "id": "Tidebreaking Courage"
+    },
+    "icon": "/images/sonata/tidebreaking-courage.webp",
+    "accentColor": "#38bdf8",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "gusts-of-welkin",
+    "name": {
+      "en": "Gusts of Welkin",
+      "id": "Gusts of Welkin"
+    },
+    "icon": "/images/sonata/gusts-of-welkin.webp",
+    "accentColor": "#2dd4bf",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "windward-pilgrimage",
+    "name": {
+      "en": "Windward Pilgrimage",
+      "id": "Windward Pilgrimage"
+    },
+    "icon": "/images/sonata/windward-pilgrimage.webp",
+    "accentColor": "#2dd4bf",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "flaming-clawprint",
+    "name": {
+      "en": "Flaming Clawprint",
+      "id": "Flaming Clawprint"
+    },
+    "icon": "/images/sonata/flaming-clawprint.webp",
+    "accentColor": "#f97316",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "dream-of-the-lost",
+    "name": {
+      "en": "Dream of the Lost",
+      "id": "Dream of the Lost"
+    },
+    "icon": "/images/sonata/dream-of-the-lost.webp",
+    "accentColor": "#ec4899",
+    "version": "",
+    "pieceBonus": 3
+  },
+  {
+    "id": "crown-of-valor",
+    "name": {
+      "en": "Crown of Valor",
+      "id": "Crown of Valor"
+    },
+    "icon": "/images/sonata/crown-of-valor.webp",
+    "accentColor": "#fbbf24",
+    "version": "",
+    "pieceBonus": 3
+  },
+  {
+    "id": "law-of-harmony",
+    "name": {
+      "en": "Law of Harmony",
+      "id": "Law of Harmony"
+    },
+    "icon": "/images/sonata/law-of-harmony.webp",
+    "accentColor": "#a3e635",
+    "version": "",
+    "pieceBonus": 3
+  },
+  {
+    "id": "flamewings-shadow",
+    "name": {
+      "en": "Flamewing's Shadow",
+      "id": "Flamewing's Shadow"
+    },
+    "icon": "/images/sonata/flamewings-shadow.webp",
+    "accentColor": "#f97316",
+    "version": "",
+    "pieceBonus": 3
+  },
+  {
+    "id": "thread-of-severed-fate",
+    "name": {
+      "en": "Thread of Severed Fate",
+      "id": "Thread of Severed Fate"
+    },
+    "icon": "/images/sonata/thread-of-severed-fate.webp",
+    "accentColor": "#94a3b8",
+    "version": "",
+    "pieceBonus": 3
+  },
+  {
+    "id": "pact-of-neonlight-leap",
+    "name": {
+      "en": "Pact of Neonlight Leap",
+      "id": "Pact of Neonlight Leap"
+    },
+    "icon": "/images/sonata/pact-of-neonlight-leap.webp",
+    "accentColor": "#eab308",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "halo-of-starry-radiance",
+    "name": {
+      "en": "Halo of Starry Radiance",
+      "id": "Halo of Starry Radiance"
+    },
+    "icon": "/images/sonata/halo-of-starry-radiance.webp",
+    "accentColor": "#4ade80",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "rite-of-gilded-revelation",
+    "name": {
+      "en": "Rite of Gilded Revelation",
+      "id": "Rite of Gilded Revelation"
+    },
+    "icon": "/images/sonata/rite-of-gilded-revelation.webp",
+    "accentColor": "#cbd5e1",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "trailblazing-star",
+    "name": {
+      "en": "Trailblazing Star",
+      "id": "Trailblazing Star"
+    },
+    "icon": "/images/sonata/trailblazing-star.webp",
+    "accentColor": "#f97316",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "chromatic-foam",
+    "name": {
+      "en": "Chromatic Foam",
+      "id": "Chromatic Foam"
+    },
+    "icon": "/images/sonata/chromatic-foam.webp",
+    "accentColor": "#f97316",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "sound-of-true-name",
+    "name": {
+      "en": "Sound of True Name",
+      "id": "Sound of True Name"
+    },
+    "icon": "/images/sonata/sound-of-true-name.webp",
+    "accentColor": "#2dd4bf",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "wishes-of-quiet-snowfall",
+    "name": {
+      "en": "Wishes of Quiet Snowfall",
+      "id": "Wishes of Quiet Snowfall"
+    },
+    "icon": "/images/sonata/wishes-of-quiet-snowfall.webp",
+    "accentColor": "#60a5fa",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "reel-of-spliced-memories",
+    "name": {
+      "en": "Reel of Spliced Memories",
+      "id": "Reel of Spliced Memories"
+    },
+    "icon": "/images/sonata/reel-of-spliced-memories.webp",
+    "accentColor": "#a3e635",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "shadow-of-shattered-dreams",
+    "name": {
+      "en": "Shadow of Shattered Dreams",
+      "id": "Shadow of Shattered Dreams"
+    },
+    "icon": "/images/sonata/shadow-of-shattered-dreams.webp",
+    "accentColor": "#ef4444",
+    "version": "",
+    "pieceBonus": 1
+  },
+  {
+    "id": "song-of-feathered-trace",
+    "name": {
+      "en": "Song of Feathered Trace",
+      "id": "Song of Feathered Trace"
+    },
+    "icon": "/images/sonata/song-of-feathered-trace.webp",
+    "accentColor": "#34d399",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "heart-of-evils-purge",
+    "name": {
+      "en": "Heart of Evil's Purge",
+      "id": "Heart of Evil's Purge"
+    },
+    "icon": "/images/sonata/heart-of-evils-purge.webp",
+    "accentColor": "#f43f5e",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "lamp-of-nether-road",
+    "name": {
+      "en": "Lamp of Nether Road",
+      "id": "Lamp of Nether Road"
+    },
+    "icon": "/images/sonata/lamp-of-nether-road.webp",
+    "accentColor": "#fb923c",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "heart-of-sworn-vigil",
+    "name": {
+      "en": "Heart of Sworn Vigil",
+      "id": "Heart of Sworn Vigil"
+    },
+    "icon": "/images/sonata/heart-of-sworn-vigil.webp",
+    "accentColor": "#c084fc",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "flash-of-electric-reflection",
+    "name": {
+      "en": "Flash of Electric Reflection",
+      "id": "Flash of Electric Reflection"
+    },
+    "icon": "/images/sonata/flash-of-electric-reflection.webp",
+    "accentColor": "#a855f7",
+    "version": "",
+    "pieceBonus": 5
+  },
+  {
+    "id": "flower-of-tinged-yearning",
+    "name": {
+      "en": "Flower of Tinged Yearning",
+      "id": "Flower of Tinged Yearning"
+    },
+    "icon": "/images/sonata/flower-of-tinged-yearning.webp",
+    "accentColor": "#4ade80",
+    "version": "",
+    "pieceBonus": 5
+  }
+]
