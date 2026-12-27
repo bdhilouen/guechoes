@@ -26,7 +26,13 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const ENCORE_ECHO_URL = 'https://api-v2.encore.moe/api/en/echo';
+const ENCORE_ECHO_DETAIL_URL = 'https://api-v2.encore.moe/api/en/echo/';
 const WUTHERING_ECHO_URL = 'https://wuthering.gg/echos';
+const WUTHERING_DETAIL_URL = 'https://wuthering.gg/echos/';
+
+const CACHE_DIR = path.join(__dirname, '.cache');
+const WUTHERING_DETAIL_CACHE = path.join(CACHE_DIR, 'wuthering-details');
+const ENCORE_DETAIL_CACHE = path.join(CACHE_DIR, 'encore-details');
 
 const ECHOES_JSON_PATH = path.join(ROOT, 'src', 'data', 'echoes.json');
 const SONATA_JSON_PATH = path.join(ROOT, 'src', 'data', 'sonata-sets.json');
@@ -37,15 +43,9 @@ const CONCURRENCY = 6;
 const RETRY_LIMIT = 3;
 const RETRY_BASE_MS = 400;
 
-const VALID_ELEMENTS = new Set([
-  'Glacio',
-  'Fusion',
-  'Electro',
-  'Aero',
-  'Spectro',
-  'Havoc',
-  'Physical',
-]);
+const ELEMENT_LIST = ['Glacio', 'Fusion', 'Electro', 'Aero', 'Spectro', 'Havoc', 'Physical'];
+const VALID_ELEMENTS = new Set(ELEMENT_LIST);
+const ELEMENT_ALT = ELEMENT_LIST.join('|');
 
 const RARITY_MAP = {
   0: { cost: 1, class: 'Common' },
@@ -114,15 +114,109 @@ function decodeHtml(str) {
     .trim();
 }
 
-function normalizeElement(rawElement) {
-  const name = rawElement?.Name?.trim();
-  if (!name || /non-?elemental|kinetic/i.test(name)) {
-    return { element: 'Physical', fellBack: true };
+function normalizeElementName(raw) {
+  const cap = String(raw || '').trim();
+  const match = ELEMENT_LIST.find((e) => e.toLowerCase() === cap.toLowerCase());
+  return match || null;
+}
+
+/**
+ * Extract the dealt damage attribute(s) from Echo Ability text.
+ * We intentionally ignore "X DMG Bonus" / "increases X DMG" buff clauses first,
+ * and prefer explicit numeric damage hits like "129.60% Aero DMG".
+ */
+function extractElementsFromAbilityText(rawText) {
+  const text = decodeHtml(String(rawText || '').replace(/<br\s*\/?>/gi, ' ')).replace(/\s+/g, ' ').trim();
+  if (!text) return { elements: [], method: 'none', text: '' };
+
+  // 1) Most reliable: percentage damage hit, not followed by "Bonus"
+  const dmgNumRegex = new RegExp(`\\d+(?:\\.\\d+)?%\\s*(?:of\\s+[\\w'’]+\\s+)?(${ELEMENT_ALT})\\s+DMG\\b(?!\\s*Bonus)`, 'gi');
+  const dmgMatches = new Set();
+  for (const m of text.matchAll(dmgNumRegex)) {
+    const el = normalizeElementName(m[1]);
+    if (el) dmgMatches.add(el);
   }
-  if (VALID_ELEMENTS.has(name)) {
-    return { element: name, fellBack: false };
+  if (dmgMatches.size > 0) {
+    return { elements: [...dmgMatches], method: 'percent-dmg', text };
   }
-  return { element: 'Physical', fellBack: true };
+
+  // 2) Next: "deal(s/ing) ... <Element> DMG" (excluding DMG Bonus)
+  const dealRegex = new RegExp(`(?:deal(?:s|ing)?|inflict(?:s|ing)?)[^.]{0,100}?\\b(${ELEMENT_ALT})\\s+DMG\\b(?!\\s*Bonus)`, 'gi');
+  const dealMatches = new Set();
+  for (const m of text.matchAll(dealRegex)) {
+    const el = normalizeElementName(m[1]);
+    if (el) dealMatches.add(el);
+  }
+  if (dealMatches.size > 0) {
+    return { elements: [...dealMatches], method: 'deal-dmg', text };
+  }
+
+  // 3) Next: any "<Element> DMG" not followed by Bonus / RES / Taken (or fallback to Bonus)
+  const anyDmgRegex = new RegExp(`\\b(${ELEMENT_ALT})\\s+DMG\\b(?!\\s*(?:Bonus|RES|reduction))`, 'gi');
+  const anyMatches = new Set();
+  for (const m of text.matchAll(anyDmgRegex)) {
+    const el = normalizeElementName(m[1]);
+    if (el) anyMatches.add(el);
+  }
+  if (anyMatches.size > 0) {
+    return { elements: [...anyMatches], method: 'any-dmg', text };
+  }
+
+  // 4) Pure buff/utility Echo: look for "<Element> DMG Bonus"
+  const bonusRegex = new RegExp(`\\b(${ELEMENT_ALT})\\s+DMG\\s+Bonus\\b`, 'gi');
+  const bonusMatches = new Set();
+  for (const m of text.matchAll(bonusRegex)) {
+    const el = normalizeElementName(m[1]);
+    if (el) bonusMatches.add(el);
+  }
+  if (bonusMatches.size > 0) {
+    return { elements: [...bonusMatches], method: 'buff-bonus', text };
+  }
+
+  // 5) Fallback: mention of element keyword
+  const bareRegex = new RegExp(`\\b(${ELEMENT_ALT})\\b`, 'gi');
+  const bareMatches = new Set();
+  for (const m of text.matchAll(bareRegex)) {
+    const el = normalizeElementName(m[1]);
+    if (el) bareMatches.add(el);
+  }
+  if (bareMatches.size > 0) {
+    return { elements: [...bareMatches], method: 'bare-keyword', text };
+  }
+
+  return { elements: [], method: 'none', text };
+}
+
+function isNightmareEcho(name) {
+  return /\bnightmare\b/i.test(String(name || ''));
+}
+
+async function fetchCachedText(url, cachePath, label, force = false) {
+  if (!force) {
+    try {
+      return await fs.readFile(cachePath, 'utf8');
+    } catch {
+      // Cache miss
+    }
+  }
+  const res = await fetchWithRetry(url, label);
+  const text = await res.text();
+  await fs.writeFile(cachePath, text, 'utf8');
+  return text;
+}
+
+function parseWutheringDetail(html) {
+  const clsMatch = html.match(/(Common|Elite|Overlord|Calamity)\s+Class/i);
+  const abilMatch = html.match(/Echo Ability[\s\S]*?(?:Possible Sonata Effect|<\/section>)/i);
+  const abilityText = abilMatch
+    ? decodeHtml(abilMatch[0].replace(/^[\s\S]*?Echo Ability/i, '').replace(/Possible Sonata Effect[\s\S]*$/i, ''))
+        .replace(/\s+/g, ' ')
+        .trim()
+    : '';
+  return {
+    class: clsMatch ? clsMatch[1][0].toUpperCase() + clsMatch[1].slice(1).toLowerCase() : null,
+    abilityText,
+  };
 }
 
 function inferPieceBonus(fetterGroup) {
@@ -163,25 +257,36 @@ async function fetchWithRetry(url, label) {
   throw new Error(`Failed to fetch ${label} (${url}): ${lastErr?.message || lastErr}`);
 }
 
-async function fetchWutheringNames() {
+async function fetchWutheringCatalog() {
   try {
     const res = await fetchWithRetry(WUTHERING_ECHO_URL, 'wuthering.gg/echos');
     const html = await res.text();
-    const matches = [
-      ...html.matchAll(/href="\/echos\/([^"]+)"[\s\S]*?<div class="name"[^>]*>([\s\S]*?)<\/div>/g),
+    const cardMatches = [
+      ...html.matchAll(/<a[^>]+href="\/echos\/([^"]+)"[^>]*>([\s\S]*?)<\/a>/g),
     ];
-    const entries = matches.map((m) => ({
-      slug: m[1].trim(),
-      name: decodeHtml(m[2]),
-    }));
+    const entries = cardMatches.map((m) => {
+      const slug = m[1].trim();
+      const inner = m[2];
+      const nameMatch = inner.match(/<div class="name"[^>]*>([\s\S]*?)<\/div>/i);
+      const costMatch = inner.match(/<div class="cost"[^>]*>\s*(\d+)\s*<\/div>/i);
+      const sonataMatches = [...inner.matchAll(/class="fet\s+f\d+"[\s\S]*?alt="([^"]+)"/gi)];
+      return {
+        slug,
+        name: decodeHtml(nameMatch?.[1] || ''),
+        cost: costMatch ? Number(costMatch[1]) : null,
+        sonataNames: sonataMatches.map((s) => decodeHtml(s[1])),
+      };
+    });
+    const byName = new Map(entries.map((e) => [e.name.toLowerCase(), e]));
     return {
       ok: true,
       entries,
-      nameSet: new Set(entries.map((e) => e.name.toLowerCase())),
+      byName,
+      nameSet: new Set(byName.keys()),
     };
   } catch (err) {
     console.warn(`[warn] Could not fetch wuthering.gg cross-check: ${err.message}`);
-    return { ok: false, entries: [], nameSet: new Set() };
+    return { ok: false, entries: [], byName: new Map(), nameSet: new Set() };
   }
 }
 
@@ -232,13 +337,14 @@ async function runPool(items, concurrency, worker) {
   return results;
 }
 
-function selectPlayableEchoes(rawEchoes, wutheringNameSet) {
+function selectPlayableEchoes(rawEchoes, wutheringNameSet, includeNightmare = false) {
   const stats = {
     rawTotal: rawEchoes.length,
     excludedPhantomTypeOrName: 0,
     excludedRawPlaceholder: 0,
     excludedEventOrResonatorRange: 0,
     excludedNonPlayablePhantomType2: 0,
+    excludedNightmare: 0,
     restoredFromWuthering: [],
     deduplicatedCount: 0,
   };
@@ -256,6 +362,11 @@ function selectPlayableEchoes(rawEchoes, wutheringNameSet) {
 
     if (item.Type === 'Phantom Appearance' || /^Phantom:/i.test(name)) {
       stats.excludedPhantomTypeOrName++;
+      continue;
+    }
+
+    if (!includeNightmare && isNightmareEcho(name)) {
+      stats.excludedNightmare++;
       continue;
     }
 
@@ -307,11 +418,21 @@ function selectPlayableEchoes(rawEchoes, wutheringNameSet) {
 
 async function main() {
   const forceImages = process.argv.includes('--force-images');
+  const forceDetails = process.argv.includes('--force-details');
+  const excludeNightmare = process.argv.includes('--exclude-nightmare');
+  const includeNightmare = !excludeNightmare;
 
-  console.log('[scrape] Fetching encore.moe echo API and wuthering.gg/echos...');
+  await Promise.all([
+    fs.mkdir(WUTHERING_DETAIL_CACHE, { recursive: true }),
+    fs.mkdir(ENCORE_DETAIL_CACHE, { recursive: true }),
+  ]);
+
+  console.log(
+    `[scrape] Fetching encore.moe echo API and wuthering.gg/echos (includeNightmare=${includeNightmare})...`
+  );
   const [encoreRes, wuthering] = await Promise.all([
     fetchWithRetry(ENCORE_ECHO_URL, 'api-v2.encore.moe/api/en/echo'),
-    fetchWutheringNames(),
+    fetchWutheringCatalog(),
   ]);
 
   const encoreJson = await encoreRes.json();
@@ -320,7 +441,11 @@ async function main() {
     throw new Error('encore.moe response did not contain a non-empty Echo array.');
   }
 
-  const { echoes: keptRaw, stats } = selectPlayableEchoes(rawEchoes, wuthering.nameSet);
+  const { echoes: keptRaw, stats } = selectPlayableEchoes(
+    rawEchoes,
+    wuthering.nameSet,
+    includeNightmare
+  );
 
   // Build unique Sonata sets strictly from kept Echoes
   const sonataById = new Map();
@@ -351,13 +476,28 @@ async function main() {
 
   // Sort sonata sets deterministically by encore.moe FetterGroup Id ascending
   const sonataRecords = [...sonataById.values()].sort((a, b) => a.sourceId - b.sourceId);
-  const sonataSets = sonataRecords.map((r) => r.data);
 
   // Build echo slug lookup for Nightmare variantOf linking
   const allSlugs = new Set(keptRaw.map((e) => slugify(e.Name)));
 
-  let elementFallbackCount = 0;
-  const echoesRecords = keptRaw.map((item) => {
+  // Fetch wuthering.gg detail pages & encore.moe detail JSON to extract real Echo Ability damage element
+  console.log(
+    `[scrape] Fetching Echo Ability details for ${keptRaw.length} Echoes (cached under scripts/.cache/)...`
+  );
+  const detailAudit = {
+    sourceWg: 0,
+    sourceEncore: 0,
+    sourceListFallback: 0,
+    multiElement: [],
+    noDamageElement: [],
+    wgVsEncoreMismatch: [],
+    costMismatch: [],
+    classMismatch: [],
+    sonataMismatch: [],
+    changedFromEncoreList: 0,
+  };
+
+  const echoesRecords = await runPool(keptRaw, CONCURRENCY, async (item) => {
     const nameEn = String(item.Name).trim();
     const id = slugify(nameEn);
     const rarityInfo = RARITY_MAP[item.Rarity];
@@ -365,10 +505,88 @@ async function main() {
       throw new Error(`Unknown Rarity=${item.Rarity} for Echo "${nameEn}" (Id=${item.Id})`);
     }
 
-    const { element, fellBack } = normalizeElement(item.Element);
-    if (fellBack) elementFallbackCount++;
+    const wgEntry = wuthering.byName.get(nameEn.toLowerCase());
+    let wgDetail = null;
+    let wgParsed = { elements: [], method: 'none', text: '' };
+    if (wgEntry) {
+      try {
+        const html = await fetchCachedText(
+          `${WUTHERING_DETAIL_URL}${wgEntry.slug}`,
+          path.join(WUTHERING_DETAIL_CACHE, `${wgEntry.slug}.html`),
+          `wuthering.gg/echos/${wgEntry.slug}`,
+          forceDetails
+        );
+        wgDetail = parseWutheringDetail(html);
+        wgParsed = extractElementsFromAbilityText(wgDetail.abilityText);
+      } catch (err) {
+        console.warn(`[warn] Could not fetch wuthering.gg detail for ${nameEn}: ${err.message}`);
+      }
+    }
 
-    const sonataSetIds = [
+    let encParsed = { elements: [], method: 'none', text: '' };
+    try {
+      const encText = await fetchCachedText(
+        `${ENCORE_ECHO_DETAIL_URL}${item.Id}`,
+        path.join(ENCORE_DETAIL_CACHE, `${item.Id}.json`),
+        `encore.moe/api/en/echo/${item.Id}`,
+        forceDetails
+      );
+      const encDetail = JSON.parse(encText);
+      const skillText = [encDetail?.Skill?.DescriptionEx, encDetail?.Skill?.SimplyDescription]
+        .filter(Boolean)
+        .join(' ');
+      encParsed = extractElementsFromAbilityText(skillText);
+    } catch (err) {
+      console.warn(`[warn] Could not fetch encore.moe detail for ${nameEn}: ${err.message}`);
+    }
+
+    // Determine real element: prefer wuthering.gg Echo Ability text, then encore.moe Skill text, else raw list
+    let element;
+    let chosenParsed;
+    if (wgParsed.elements.length > 0) {
+      element = wgParsed.elements[0];
+      chosenParsed = wgParsed;
+      detailAudit.sourceWg++;
+    } else if (encParsed.elements.length > 0) {
+      element = encParsed.elements[0];
+      chosenParsed = encParsed;
+      detailAudit.sourceEncore++;
+    } else {
+      const rawName = normalizeElementName(item.Element?.Name);
+      element = rawName || 'Physical';
+      chosenParsed = { elements: [], method: 'list-fallback', text: wgDetail?.abilityText || encParsed.text };
+      detailAudit.sourceListFallback++;
+      detailAudit.noDamageElement.push({ name: nameEn, fallback: element, snippet: (chosenParsed.text || '').slice(0, 140) });
+    }
+
+    if (chosenParsed.elements.length > 1) {
+      detailAudit.multiElement.push({
+        name: nameEn,
+        picked: element,
+        all: chosenParsed.elements,
+        method: chosenParsed.method,
+      });
+    }
+
+    if (
+      wgParsed.elements.length > 0 &&
+      encParsed.elements.length > 0 &&
+      wgParsed.elements[0] !== encParsed.elements[0]
+    ) {
+      detailAudit.wgVsEncoreMismatch.push({
+        name: nameEn,
+        wg: wgParsed.elements,
+        encore: encParsed.elements,
+      });
+    }
+
+    const rawListElement = normalizeElementName(item.Element?.Name);
+    if (rawListElement && rawListElement !== element) {
+      detailAudit.changedFromEncoreList++;
+    }
+
+    // Cross-check Cost, Class, Sonata Sets against wuthering.gg
+    let sonataSetIds = [
       ...new Set(
         (item.FetterGroups || [])
           .map((fg) => fgIdToSlug.get(fg.Id))
@@ -376,9 +594,32 @@ async function main() {
       ),
     ];
 
-    const isNightmare = /^Nightmare:/i.test(nameEn);
+    if (wgEntry) {
+      if (wgEntry.cost !== null && wgEntry.cost !== rarityInfo.cost) {
+        detailAudit.costMismatch.push({ name: nameEn, encore: rarityInfo.cost, wg: wgEntry.cost });
+      }
+      if (wgDetail?.class && wgDetail.class !== rarityInfo.class) {
+        detailAudit.classMismatch.push({ name: nameEn, encore: rarityInfo.class, wg: wgDetail.class });
+      }
+      const wgSonataSlugs = [...new Set(wgEntry.sonataNames.map((n) => slugify(n)).filter(Boolean))].sort();
+      const encSonataSlugs = [...sonataSetIds].sort();
+      if (wgSonataSlugs.join(',') !== encSonataSlugs.join(',')) {
+        detailAudit.sonataMismatch.push({
+          name: nameEn,
+          encore: encSonataSlugs,
+          wg: wgSonataSlugs,
+          resolution: 'used wuthering.gg',
+        });
+        // Prefer wuthering.gg's verified live Sonata pool when encore.moe has stale placeholder sets
+        if (wgSonataSlugs.every((slug) => sonataById.has(slug))) {
+          sonataSetIds = [...new Set(wgEntry.sonataNames.map((n) => slugify(n)).filter(Boolean))];
+        }
+      }
+    }
+
+    const isNightmare = isNightmareEcho(nameEn);
     let variantOf;
-    if (isNightmare) {
+    if (/^Nightmare:\s*/i.test(nameEn)) {
       const baseSlug = slugify(nameEn.replace(/^Nightmare:\s*/i, ''));
       if (allSlugs.has(baseSlug)) {
         variantOf = baseSlug;
@@ -497,29 +738,35 @@ async function main() {
   const echoFallbacks = validEchoDl.filter((r) => r.status === 'fallback');
 
   // Reconciliation stats
+  const wgComparable = wuthering.ok
+    ? wuthering.entries.filter((w) => includeNightmare || !isNightmareEcho(w.name))
+    : [];
   const matchedWuthering = wuthering.ok
-    ? finalEchoes.filter((e) => wuthering.nameSet.has(e.name.en.toLowerCase()))
+    ? finalEchoes.filter((e) => wgComparable.some((w) => w.name.toLowerCase() === e.name.en.toLowerCase()))
     : [];
   const missingFromEncore = wuthering.ok
-    ? wuthering.entries.filter((w) => !finalEchoes.some((e) => e.name.en.toLowerCase() === w.name.toLowerCase()))
+    ? wgComparable.filter((w) => !finalEchoes.some((e) => e.name.en.toLowerCase() === w.name.toLowerCase()))
     : [];
   const extraInEncore = wuthering.ok
-    ? finalEchoes.filter((e) => !wuthering.nameSet.has(e.name.en.toLowerCase()))
+    ? finalEchoes.filter((e) => !wgComparable.some((w) => w.name.toLowerCase() === e.name.en.toLowerCase()))
     : [];
 
   // Distributions
   const byCost = {};
   const byClass = {};
   const byElement = {};
+  const bySonataCount = {};
   for (const e of finalEchoes) {
     byCost[e.cost] = (byCost[e.cost] || 0) + 1;
     byClass[e.class] = (byClass[e.class] || 0) + 1;
     byElement[e.element] = (byElement[e.element] || 0) + 1;
+    bySonataCount[e.sonataSets.length] = (bySonataCount[e.sonataSets.length] || 0) + 1;
   }
 
   console.log('\n=== Guechoes Scrape Reconciliation Summary ===');
   console.log(`Raw encore.moe entries:               ${stats.rawTotal}`);
   console.log(`  - Excluded Phantom skins/type:      ${stats.excludedPhantomTypeOrName}`);
+  console.log(`  - Excluded Nightmare variants:      ${stats.excludedNightmare} (includeNightmare=${includeNightmare})`);
   console.log(`  - Excluded raw MonsterInfo_* keys:  ${stats.excludedRawPlaceholder}`);
   console.log(`  - Excluded 6020xxx-6030xxx dupes:   ${stats.excludedEventOrResonatorRange}`);
   console.log(`  - Excluded other PhantomType===2:   ${stats.excludedNonPlayablePhantomType2}`);
@@ -527,18 +774,35 @@ async function main() {
   console.log(`  - Excluded unreleased (404 icon):   ${missingEchoIcons.length}`);
   console.log(`  - Restored via wuthering.gg check:  ${stats.restoredFromWuthering.length} (${stats.restoredFromWuthering.map((x) => x.name).join(', ')})`);
   console.log(`Final kept playable Echoes:           ${finalEchoes.length}`);
-  console.log(`Final unique Sonata Sets:             ${finalSonataSets.length} (dropped ${sonataRecords.length - finalSonataSets.length} unreleased-only sets)`);
+  console.log(`Final unique Sonata Sets:             ${finalSonataSets.length} (dropped ${sonataRecords.length - finalSonataSets.length} unused sets)`);
   if (wuthering.ok) {
-    console.log(`wuthering.gg playable Echoes:         ${wuthering.entries.length}`);
-    console.log(`  - Matched between both sources:     ${matchedWuthering.length} / ${wuthering.entries.length}`);
-    console.log(`  - Missing from encore.moe:          ${missingFromEncore.length}`);
+    console.log(`wuthering.gg comparable Echoes:       ${wgComparable.length} (of ${wuthering.entries.length} total)`);
+    console.log(`  - Matched between both sources:     ${matchedWuthering.length} / ${wgComparable.length}`);
+    console.log(`  - Missing from encore.moe:          ${missingFromEncore.length}${missingFromEncore.length ? ' (' + missingFromEncore.map((x) => x.name).join(', ') + ')' : ''}`);
     console.log(`  - Newer in encore.moe (with icon):  ${extraInEncore.length}`);
   }
   console.log(`Cost distribution:                    ${JSON.stringify(byCost)}`);
   console.log(`Class distribution:                   ${JSON.stringify(byClass)}`);
-  console.log(`Element distribution:                 ${JSON.stringify(byElement)}`);
-  console.log(`Element fallback to Physical:         ${elementFallbackCount}`);
-  console.log(`Nightmare variants:                   ${finalEchoes.filter((e) => e.isNightmare).length}`);
+  console.log(`Element distribution (from ability):  ${JSON.stringify(byElement)}`);
+  console.log(`Sonata count per Echo:                ${JSON.stringify(bySonataCount)}`);
+  console.log('\n--- Element & Cross-Check Audit ---');
+  console.log(`  - Element from wuthering.gg text:   ${detailAudit.sourceWg}`);
+  console.log(`  - Element from encore.moe text:     ${detailAudit.sourceEncore}`);
+  console.log(`  - Element fallback to list API:     ${detailAudit.sourceListFallback}`);
+  console.log(`  - Corrected vs encore list Element: ${detailAudit.changedFromEncoreList}`);
+  console.log(`  - Cost mismatches (encore vs wg):   ${detailAudit.costMismatch.length}`);
+  if (detailAudit.costMismatch.length) console.log('   ', JSON.stringify(detailAudit.costMismatch));
+  console.log(`  - Class mismatches (encore vs wg):  ${detailAudit.classMismatch.length}`);
+  if (detailAudit.classMismatch.length) console.log('   ', JSON.stringify(detailAudit.classMismatch));
+  console.log(`  - Sonata mismatches (encore vs wg): ${detailAudit.sonataMismatch.length}`);
+  if (detailAudit.sonataMismatch.length) console.log('   ', JSON.stringify(detailAudit.sonataMismatch));
+  console.log(`  - Element mismatches (wg vs enc):   ${detailAudit.wgVsEncoreMismatch.length}`);
+  if (detailAudit.wgVsEncoreMismatch.length) console.log('   ', JSON.stringify(detailAudit.wgVsEncoreMismatch));
+  console.log(`  - Multi-element Echo abilities:     ${detailAudit.multiElement.length}`);
+  if (detailAudit.multiElement.length) console.log('   ', JSON.stringify(detailAudit.multiElement));
+  console.log(`  - No-damage-text fallback Echoes:   ${detailAudit.noDamageElement.length}`);
+  if (detailAudit.noDamageElement.length) console.log('   ', JSON.stringify(detailAudit.noDamageElement));
+  console.log(`Nightmare variants in output:         ${finalEchoes.filter((e) => e.isNightmare).length}`);
   console.log(`Sonata icons:                         ${sonataDlResults.length} (${sonataDownloaded} downloaded, ${missingSonataIcons.length} missing, ${(sonataBytes / 1024).toFixed(1)} KB total)`);
   console.log(`Echo icons:                           ${validEchoDl.length} (${echoDownloaded} downloaded, ${echoFallbacks.length} fallback, 0 broken in output, ${(echoBytes / 1024 / 1024).toFixed(2)} MB total)`);
   if (echoFallbacks.length > 0) {

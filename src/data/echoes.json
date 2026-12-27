@@ -7,7 +7,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "gusts-of-welkin",
       "tidebreaking-courage",
@@ -59,7 +59,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "heart-of-evils-purge",
       "flash-of-electric-reflection"
@@ -111,7 +111,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "heart-of-sworn-vigil"
     ],
@@ -180,7 +180,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "eternal-radiance",
       "tidebreaking-courage"
@@ -214,7 +214,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "tidebreaking-courage",
       "frosty-resolve"
@@ -266,7 +266,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "gusts-of-welkin",
       "windward-pilgrimage",
@@ -301,7 +301,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Physical",
     "sonataSets": [
       "eternal-radiance",
       "tidebreaking-courage"
@@ -335,7 +335,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "gusts-of-welkin",
       "midnight-veil",
@@ -387,7 +387,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "midnight-veil",
       "eternal-radiance",
@@ -423,7 +423,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "pact-of-neonlight-leap",
       "rite-of-gilded-revelation",
@@ -442,7 +442,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "song-of-feathered-trace",
       "heart-of-sworn-vigil"
@@ -459,7 +459,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "song-of-feathered-trace",
       "heart-of-sworn-vigil"
@@ -476,7 +476,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "midnight-veil",
       "eternal-radiance"
@@ -493,7 +493,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "flaming-clawprint",
       "windward-pilgrimage"
@@ -598,7 +598,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "gusts-of-welkin",
       "windward-pilgrimage"
@@ -685,7 +685,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "flaming-clawprint",
       "windward-pilgrimage",
@@ -755,7 +755,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "frosty-resolve",
       "empyrean-anthem"
@@ -789,7 +789,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "trailblazing-star",
       "wishes-of-quiet-snowfall",
@@ -807,7 +807,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "heart-of-sworn-vigil"
     ],
@@ -823,7 +823,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "heart-of-evils-purge",
       "flower-of-tinged-yearning"
@@ -840,7 +840,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "lamp-of-nether-road",
       "flower-of-tinged-yearning"
@@ -874,7 +874,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Physical",
     "sonataSets": [
       "song-of-feathered-trace",
       "heart-of-sworn-vigil"
@@ -891,7 +891,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "heart-of-evils-purge",
       "flower-of-tinged-yearning"
@@ -908,7 +908,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "heart-of-evils-purge",
       "flash-of-electric-reflection"
@@ -925,7 +925,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Physical",
     "sonataSets": [
       "gusts-of-welkin",
       "midnight-veil",
@@ -962,9 +962,8 @@
     "class": "Common",
     "element": "Spectro",
     "sonataSets": [
-      "moonlit-clouds",
-      "lingering-tunes",
-      "celestial-light"
+      "tidebreaking-courage",
+      "frosty-resolve"
     ],
     "region": "",
     "version": "",
@@ -978,7 +977,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "halo-of-starry-radiance",
       "rite-of-gilded-revelation",
@@ -997,7 +996,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "crown-of-valor"
     ],
@@ -1015,7 +1014,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "flamewings-shadow"
     ],
@@ -1051,7 +1050,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "law-of-harmony"
     ],
@@ -1069,7 +1068,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Physical",
     "sonataSets": [
       "thread-of-severed-fate"
     ],
@@ -1087,7 +1086,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "crown-of-valor"
     ],
@@ -1105,7 +1104,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "dream-of-the-lost"
     ],
@@ -1123,7 +1122,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "law-of-harmony"
     ],
@@ -1141,7 +1140,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "dream-of-the-lost"
     ],
@@ -1159,7 +1158,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "thread-of-severed-fate"
     ],
@@ -1195,7 +1194,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "lamp-of-nether-road",
       "flash-of-electric-reflection"
@@ -1230,7 +1229,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "gusts-of-welkin",
       "windward-pilgrimage"
@@ -1265,7 +1264,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "trailblazing-star",
       "chromatic-foam",
@@ -1299,7 +1298,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "song-of-feathered-trace"
     ],
@@ -1368,7 +1367,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "lamp-of-nether-road",
       "flash-of-electric-reflection"
@@ -1421,7 +1420,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "halo-of-starry-radiance",
       "chromatic-foam",
@@ -1457,7 +1456,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "empyrean-anthem",
       "midnight-veil"
@@ -1510,7 +1509,7 @@
     },
     "cost": 1,
     "class": "Common",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "pact-of-neonlight-leap",
       "rite-of-gilded-revelation",
@@ -1529,7 +1528,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Electro",
+    "element": "Glacio",
     "sonataSets": [
       "tidebreaking-courage",
       "midnight-veil",
@@ -1547,7 +1546,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Electro",
+    "element": "Glacio",
     "sonataSets": [
       "frosty-resolve",
       "eternal-radiance"
@@ -1564,7 +1563,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Electro",
+    "element": "Glacio",
     "sonataSets": [
       "empyrean-anthem",
       "frosty-resolve"
@@ -1598,7 +1597,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Aero",
+    "element": "Spectro",
     "sonataSets": [
       "gusts-of-welkin",
       "eternal-radiance",
@@ -1650,7 +1649,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Electro",
+    "element": "Fusion",
     "sonataSets": [
       "tidebreaking-courage",
       "empyrean-anthem",
@@ -1668,7 +1667,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "flaming-clawprint",
       "flamewings-shadow"
@@ -1685,10 +1684,10 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Electro",
+    "element": "Physical",
     "sonataSets": [
-      "molten-rift",
-      "void-thunder"
+      "midnight-veil",
+      "frosty-resolve"
     ],
     "region": "",
     "version": "",
@@ -1719,7 +1718,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Electro",
+    "element": "Spectro",
     "sonataSets": [
       "eternal-radiance",
       "tidebreaking-courage"
@@ -1753,7 +1752,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "rite-of-gilded-revelation",
       "reel-of-spliced-memories"
@@ -1770,7 +1769,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "song-of-feathered-trace",
       "heart-of-evils-purge",
@@ -1788,7 +1787,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "song-of-feathered-trace",
       "heart-of-evils-purge",
@@ -1806,7 +1805,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "heart-of-sworn-vigil",
       "flower-of-tinged-yearning"
@@ -1823,7 +1822,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "halo-of-starry-radiance",
       "wishes-of-quiet-snowfall"
@@ -1857,7 +1856,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "trailblazing-star",
       "wishes-of-quiet-snowfall"
@@ -1926,7 +1925,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "pact-of-neonlight-leap",
       "wishes-of-quiet-snowfall",
@@ -1944,7 +1943,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "windward-pilgrimage",
       "flaming-clawprint",
@@ -1962,7 +1961,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "trailblazing-star",
       "chromatic-foam"
@@ -2012,7 +2011,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "pact-of-neonlight-leap",
       "reel-of-spliced-memories"
@@ -2029,7 +2028,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "law-of-harmony"
     ],
@@ -2047,7 +2046,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "thread-of-severed-fate"
     ],
@@ -2065,7 +2064,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "dream-of-the-lost"
     ],
@@ -2083,7 +2082,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "crown-of-valor"
     ],
@@ -2101,7 +2100,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "flamewings-shadow"
     ],
@@ -2119,7 +2118,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Electro",
+    "element": "Havoc",
     "sonataSets": [
       "midnight-veil",
       "empyrean-anthem"
@@ -2136,7 +2135,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "windward-pilgrimage",
       "flaming-clawprint"
@@ -2188,7 +2187,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "trailblazing-star",
       "chromatic-foam"
@@ -2239,7 +2238,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "pact-of-neonlight-leap",
       "halo-of-starry-radiance",
@@ -2257,7 +2256,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "pact-of-neonlight-leap",
       "halo-of-starry-radiance",
@@ -2275,7 +2274,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "flash-of-electric-reflection",
       "flower-of-tinged-yearning"
@@ -2292,7 +2291,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "heart-of-sworn-vigil",
       "flash-of-electric-reflection"
@@ -2378,7 +2377,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "rite-of-gilded-revelation",
       "trailblazing-star",
@@ -2480,7 +2479,7 @@
     },
     "cost": 3,
     "class": "Elite",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "rite-of-gilded-revelation",
       "wishes-of-quiet-snowfall"
@@ -2514,7 +2513,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "heart-of-evils-purge",
       "lamp-of-nether-road"
@@ -2547,7 +2546,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Electro",
+    "element": "Fusion",
     "sonataSets": [
       "tidebreaking-courage"
     ],
@@ -2611,7 +2610,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "empyrean-anthem"
     ],
@@ -2692,7 +2691,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "crown-of-valor"
     ],
@@ -2724,7 +2723,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "flaming-clawprint"
     ],
@@ -2740,7 +2739,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Electro",
+    "element": "Havoc",
     "sonataSets": [
       "midnight-veil"
     ],
@@ -2788,7 +2787,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "heart-of-evils-purge",
       "lamp-of-nether-road"
@@ -2805,7 +2804,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "sound-of-true-name",
       "reel-of-spliced-memories"
@@ -2822,7 +2821,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Electro",
+    "element": "Havoc",
     "sonataSets": [
       "havoc-eclipse"
     ],
@@ -2840,7 +2839,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Electro",
+    "element": "Aero",
     "sonataSets": [
       "sierra-gale"
     ],
@@ -2858,7 +2857,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "dream-of-the-lost"
     ],
@@ -2876,7 +2875,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Electro",
+    "element": "Havoc",
     "sonataSets": [
       "midnight-veil"
     ],
@@ -2894,7 +2893,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Electro",
+    "element": "Fusion",
     "sonataSets": [
       "molten-rift"
     ],
@@ -2912,7 +2911,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "gusts-of-welkin",
       "windward-pilgrimage"
@@ -2949,7 +2948,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Electro",
+    "element": "Spectro",
     "sonataSets": [
       "eternal-radiance"
     ],
@@ -3004,7 +3003,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "halo-of-starry-radiance",
       "chromatic-foam"
@@ -3021,13 +3020,14 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Physical",
     "sonataSets": [
       "shadow-of-shattered-dreams"
     ],
     "region": "",
     "version": "",
-    "image": "/images/echoes/reminiscence-nightmare-adam-smasher.webp"
+    "image": "/images/echoes/reminiscence-nightmare-adam-smasher.webp",
+    "isNightmare": true
   },
   {
     "id": "reminiscence-denia",
@@ -3037,7 +3037,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "chromatic-foam"
     ],
@@ -3053,7 +3053,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Aero",
     "sonataSets": [
       "dream-of-the-lost",
       "law-of-harmony"
@@ -3070,7 +3070,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Electro",
+    "element": "Aero",
     "sonataSets": [
       "gusts-of-welkin",
       "windward-pilgrimage"
@@ -3087,7 +3087,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "heart-of-sworn-vigil",
       "flash-of-electric-reflection"
@@ -3104,7 +3104,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "flamewings-shadow",
       "thread-of-severed-fate"
@@ -3121,7 +3121,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Spectro",
+    "element": "Glacio",
     "sonataSets": [
       "wishes-of-quiet-snowfall"
     ],
@@ -3137,7 +3137,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Electro",
+    "element": "Glacio",
     "sonataSets": [
       "frosty-resolve"
     ],
@@ -3153,7 +3153,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Spectro",
+    "element": "Fusion",
     "sonataSets": [
       "trailblazing-star"
     ],
@@ -3185,7 +3185,7 @@
     },
     "cost": 4,
     "class": "Overlord",
-    "element": "Spectro",
+    "element": "Electro",
     "sonataSets": [
       "crown-of-valor"
     ],
@@ -3201,7 +3201,7 @@
     },
     "cost": 4,
     "class": "Calamity",
-    "element": "Spectro",
+    "element": "Havoc",
     "sonataSets": [
       "song-of-feathered-trace",
       "flower-of-tinged-yearning"
