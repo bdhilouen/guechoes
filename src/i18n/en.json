@@ -2,12 +2,18 @@
   "appName": "Guechoes",
   "tagline": "Wuthering Waves Echo Quiz",
   "subtitle": "Lightweight, accessible, and straight to the quiz. Pick a mode to start.",
-  "badgeComingSoon": "Setup Ready",
+  "badgeReady": "Playable Now",
+  "status": {
+    "play": "Play",
+    "comingSoon": "Coming Soon",
+    "loading": "Loading mode...",
+    "bestStreak": "Best Streak"
+  },
   "modes": {
     "wordle": {
       "title": "Echo Wordle",
       "meta": "Daily Challenge",
-      "description": "Deduce today's Echo by comparing Cost, Class, Element, Sonata Set, and patch."
+      "description": "Deduce today's Echo by comparing Cost, Class, Element, and Sonata Set."
     },
     "multipleChoice": {
       "title": "Multiple Choice",
@@ -24,6 +30,25 @@
       "meta": "Endless Streak · Easy / Hard",
       "description": "Select up to 3 Sonata Sets matching the Echo. Boss-only or all Echoes."
     }
+  },
+  "mc": {
+    "back": "Back",
+    "streak": "Streak",
+    "best": "Best",
+    "mysteryAlt": "Mystery Echo to identify",
+    "prompt": "Which Echo is this?",
+    "keyboardHint": "Shortcuts: keys 1–4 to answer, Enter to retry.",
+    "correctFeedback": "Correct!",
+    "wrongFeedback": "Wrong! Run ended.",
+    "newBest": "New Best Streak!",
+    "correctAnswer": "Correct answer",
+    "cost": "Cost",
+    "class": "Class",
+    "element": "Element",
+    "sonataSets": "Sonata Sets",
+    "finalStreak": "Final Streak",
+    "playAgain": "Play Again",
+    "backToMenu": "Menu"
   },
   "footer": "Fan-made non-commercial project. Wuthering Waves assets belong to Kuro Games."
 }

@@ -2,12 +2,18 @@
   "appName": "Guechoes",
   "tagline": "Kuis Echo Wuthering Waves",
   "subtitle": "Ringan, aksesibel, dan langsung main. Pilih mode untuk mulai.",
-  "badgeComingSoon": "Siap Dibangun",
+  "badgeReady": "Siap Dimainkan",
+  "status": {
+    "play": "Main",
+    "comingSoon": "Segera Hadir",
+    "loading": "Memuat mode...",
+    "bestStreak": "Best Streak"
+  },
   "modes": {
     "wordle": {
       "title": "Echo Wordle",
       "meta": "Tantangan Harian",
-      "description": "Tebak Echo hari ini dari perbandingan Cost, Class, Element, Sonata Set, dan patch."
+      "description": "Tebak Echo hari ini dari perbandingan Cost, Class, Element, dan Sonata Set."
     },
     "multipleChoice": {
       "title": "Pilihan Ganda",
@@ -24,6 +30,25 @@
       "meta": "Endless Streak · Easy / Hard",
       "description": "Pilih hingga 3 Sonata Set sesuai Echo. Mode Boss atau semua Echo."
     }
+  },
+  "mc": {
+    "back": "Kembali",
+    "streak": "Streak",
+    "best": "Terbaik",
+    "mysteryAlt": "Gambar Echo misterius untuk ditebak",
+    "prompt": "Echo apakah ini?",
+    "keyboardHint": "Pintasan: tombol 1–4 untuk memilih, Enter untuk main lagi.",
+    "correctFeedback": "Benar!",
+    "wrongFeedback": "Salah! Streak berakhir.",
+    "newBest": "Rekor Baru!",
+    "correctAnswer": "Jawaban benar",
+    "cost": "Cost",
+    "class": "Class",
+    "element": "Element",
+    "sonataSets": "Sonata Set",
+    "finalStreak": "Streak Akhir",
+    "playAgain": "Main Lagi",
+    "backToMenu": "Menu"
   },
   "footer": "Proyek fan-made non-komersial. Aset Wuthering Waves milik Kuro Games."
 }
