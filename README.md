@@ -1,38 +1,77 @@
 # Guechoes
 
-Lightweight, accessible **Wuthering Waves Echo Quiz** web app built with **Vite + React + TypeScript + Tailwind CSS + Fuse.js**.
+A fan-made Wuthering Waves Echo quiz. Open the page, pick a mode, and play—no login, no backend, everything runs as a static site.
 
-See [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) for full product requirements and roadmap.
+UI copy supports English (default) and Indonesian.
 
-## Structure
+## Modes
+
+- **Multiple choice** — Playable. Endless streak with smart distractors, keyboard shortcuts (`1–4`, `Enter`), and local best streak tracking.
+- **Guess by image** — Planned. Free-text input with typo-tolerant autocomplete.
+- **Guess Sonata set** — Planned. Easy (bosses) and Hard (all Echoes).
+- **Echo Wordle** — Planned. Daily attribute-deduction challenge.
+
+## Stack
+
+- **Frontend:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS v4 with CSS variables from `DESIGN.md`
+- **Fonts:** Barlow & Barlow Condensed (`@fontsource`, self-hosted)
+- **Search (upcoming modes):** Fuse.js
+- **Data & state:** Static JSON + `localStorage`
+
+## Project Structure
 
 ```text
 guechoes/
-├── docs/                 # Product specification & notes
+├── DESIGN.md              # Visual tokens, layout rules, and copy guide
+├── docs/                  # Product spec & quiz design notes
 ├── public/images/
-│   ├── echoes/           # Echo WebP images
-│   └── sonata/           # Sonata Set WebP icons
-├── scripts/              # Data scraper & asset optimization scripts
+│   ├── echoes/            # 187 Echo icons (WebP)
+│   └── sonata/            # 37 Sonata set icons (WebP)
+├── scripts/
+│   └── scrape-echoes.mjs  # Data scraper & WebP downloader
 └── src/
-    ├── components/       # Shared UI components
-    ├── data/             # echoes.json & sonata-sets.json
-    ├── i18n/             # EN / ID dictionaries
-    ├── lib/              # Helpers (localStorage, search, daily seed)
-    ├── modes/            # 4 quiz modes (wordle, multiple-choice, autocomplete, sonata)
-    └── types/            # Shared TypeScript interfaces
+    ├── data/              # echoes.json & sonata-sets.json
+    ├── i18n/              # EN / ID UI dictionaries
+    ├── lib/               # Data indexes, quiz logic, preload, storage
+    ├── modes/             # Quiz mode components (lazy-loaded)
+    └── types/             # Shared TypeScript types
 ```
 
-## Development
+## Getting Started
+
+Requires Node.js and `pnpm` (or `npm`).
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-## Build & Typecheck
+## Commands
 
-```bash
-pnpm typecheck
-pnpm build
-pnpm preview
-```
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start local dev server |
+| `pnpm typecheck` | Run TypeScript check |
+| `pnpm build` | Typecheck and build static output to `dist/` |
+| `pnpm preview` | Preview the production build locally |
+| `pnpm scrape` | Refresh Echo/Sonata JSON and WebP icons |
+
+## Data
+
+Dataset is generated once via `scripts/scrape-echoes.mjs` by reconciling:
+
+- [encore.moe](https://encore.moe/) API for Echo catalog, Sonata groups, and WebP icons
+- [wuthering.gg](https://wuthering.gg/echos) for playable Echo reconciliation, Echo Ability damage attributes (elements), and live Sonata sets
+
+Currently stored: **187** Echoes (161 regular in the active pool + 26 Nightmare variants kept with `isNightmare: true`) and **37** Sonata sets. Indonesian Echo/Sonata names currently fall back to English because neither source provides usable ID translations.
+
+## Docs
+
+- [DESIGN.md](DESIGN.md) — UI tokens, typography, layout, and tone
+- [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) — Full product specification and roadmap
+- [docs/QUIZ_DESIGN.md](docs/QUIZ_DESIGN.md) — Mechanics and balancing notes for all four modes
+
+## Disclaimer
+
+Fan-made non-commercial project. Wuthering Waves assets and names belong to Kuro Games.

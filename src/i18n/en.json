@@ -1,60 +1,53 @@
 {
   "appName": "Guechoes",
-  "tagline": "Wuthering Waves Echo Quiz",
-  "subtitle": "Lightweight, accessible, and straight to the quiz. Pick a mode to start.",
-  "badgeReady": "Playable Now · 161 Echoes",
+  "languageSwitcherLabel": "Language",
   "status": {
+    "loading": "Loading quiz..."
+  },
+  "home": {
+    "introTemplate": "{count} Echoes. How long can you keep a streak?",
+    "modesLabel": "Quiz modes",
     "play": "Play",
-    "comingSoon": "Coming Soon",
-    "loading": "Loading mode...",
-    "bestStreak": "Best Streak"
+    "bestStreak": "Best streak",
+    "upcomingHeading": "Coming next",
+    "soon": "Soon"
   },
   "modes": {
-    "wordle": {
-      "title": "Echo Wordle",
-      "meta": "Daily Challenge",
-      "description": "Deduce today's Echo by comparing Cost, Class, Element, and Sonata Set."
-    },
     "multipleChoice": {
-      "title": "Multiple Choice",
-      "meta": "Endless Streak",
-      "description": "Pick the correct Echo name from four choices based on its image."
+      "title": "Multiple choice",
+      "description": "Identify each Echo from four names. One miss ends the run."
     },
     "autocomplete": {
-      "title": "Guess by Image",
-      "meta": "Endless Streak",
-      "description": "Type the Echo name with typo-tolerant auto-correct suggestions."
+      "title": "Guess by image"
     },
     "sonata": {
-      "title": "Guess Sonata Set",
-      "meta": "Endless Streak · Easy / Hard",
-      "description": "Select up to 3 Sonata Sets matching the Echo. Boss-only or all Echoes."
+      "title": "Guess Sonata set"
+    },
+    "wordle": {
+      "title": "Echo Wordle"
     }
   },
   "mc": {
     "back": "Back",
     "streak": "Streak",
     "best": "Best",
-    "round": "Round",
     "tiers": {
       "warmup": "Warm-up",
       "standard": "Standard",
       "master": "Master"
     },
-    "mysteryAlt": "Mystery Echo to identify",
-    "prompt": "Identify this Echo",
-    "keyboardHint": "Press 1–4 to answer · Enter to play again",
-    "correctFeedback": "Correct! Next Echo incoming…",
-    "wrongFeedback": "Incorrect — streak ended",
-    "newBest": "New Record",
-    "correctAnswer": "Correct answer",
+    "prompt": "Which Echo is this?",
+    "mysteryAlt": "Echo to identify",
+    "loadingImage": "Loading Echo image",
+    "imageError": "Image didn't load",
+    "retry": "Retry",
+    "correct": "Correct",
+    "wrong": "Wrong",
+    "keyboardHintPlay": "Press 1-4",
+    "keyboardHintRetry": "Press Enter to play again",
+    "newBest": "New best",
     "cost": "Cost",
-    "class": "Class",
-    "element": "Element",
-    "sonataSets": "Sonata Sets",
-    "finalStreak": "Final Streak",
-    "playAgain": "Play Again",
-    "backToMenu": "Menu"
+    "playAgain": "Play again"
   },
   "footer": "Fan-made non-commercial project. Wuthering Waves assets belong to Kuro Games."
 }

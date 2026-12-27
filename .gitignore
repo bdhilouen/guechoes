@@ -25,3 +25,6 @@ Thumbs.db
 
 # Temporary scraper cache
 scripts/.cache/
+
+# Local agent config
+.agents/

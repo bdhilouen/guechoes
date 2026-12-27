@@ -4,7 +4,7 @@ import { createShuffleBag, regularEchoes, sonataById } from '../lib/echo-data';
 import { preloadImage } from '../lib/image-preload';
 import { buildMcRound, getDifficultyTier } from '../lib/quiz-mc';
 import { loadMcStats, saveMcStats, type StreakStats } from '../lib/storage';
-import type { EchoElement, EchoItem, Locale } from '../types/echo';
+import type { EchoItem, Locale } from '../types/echo';
 
 interface MultipleChoiceModeProps {
   locale: Locale;
@@ -12,24 +12,80 @@ interface MultipleChoiceModeProps {
   onStatsChange: (stats: StreakStats) => void;
 }
 
-const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
 const ADVANCE_DELAY_MS = 650;
 
-const ELEMENT_BADGE_STYLE: Record<EchoElement, string> = {
-  Aero: 'border-teal-400/35 bg-teal-400/10 text-teal-200',
-  Electro: 'border-purple-400/35 bg-purple-400/10 text-purple-200',
-  Fusion: 'border-orange-400/35 bg-orange-400/10 text-orange-200',
-  Glacio: 'border-sky-400/35 bg-sky-400/10 text-sky-200',
-  Havoc: 'border-pink-400/35 bg-pink-400/10 text-pink-200',
-  Spectro: 'border-yellow-400/35 bg-yellow-400/10 text-yellow-200',
-  Physical: 'border-slate-300/35 bg-slate-300/10 text-slate-200',
-};
+interface EchoArtworkProps {
+  src: string;
+  alt: string;
+  loadingLabel: string;
+  errorLabel: string;
+  retryLabel: string;
+}
 
-const TIER_BADGE_STYLE = {
-  warmup: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
-  standard: 'border-wuwa-cyan/35 bg-wuwa-cyan/10 text-wuwa-cyan',
-  master: 'border-wuwa-gold/45 bg-wuwa-gold/15 text-wuwa-gold-light',
-} as const;
+function EchoArtwork({
+  src,
+  alt,
+  loadingLabel,
+  errorLabel,
+  retryLabel,
+}: EchoArtworkProps) {
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const [retryCount, setRetryCount] = useState(0);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  const resolvedSrc = retryCount > 0 ? `${src}?retry=${retryCount}` : src;
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img) return;
+    if (img.complete) {
+      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
+    }
+  }, [resolvedSrc]);
+
+  const handleRetry = () => {
+    setStatus('loading');
+    setRetryCount((prev) => prev + 1);
+  };
+
+  return (
+    <div className="echo-image-frame">
+      {status === 'loading' && (
+        <div
+          role="status"
+          aria-label={loadingLabel}
+          className="echo-image-skeleton"
+        />
+      )}
+
+      {status === 'error' ? (
+        <div role="alert" className="echo-image-error">
+          <p className="type-body" style={{ margin: 0 }}>
+            {errorLabel}
+          </p>
+          <button
+            type="button"
+            onClick={handleRetry}
+            className="btn-surface type-label focus-ring"
+          >
+            {retryLabel}
+          </button>
+        </div>
+      ) : (
+        <img
+          ref={imgRef}
+          src={resolvedSrc}
+          alt={alt}
+          width={440}
+          height={440}
+          onLoad={() => setStatus('loaded')}
+          onError={() => setStatus('error')}
+          className={`echo-image-img ${status === 'loaded' ? 'is-loaded' : ''}`}
+        />
+      )}
+    </div>
+  );
+}
 
 export default function MultipleChoiceMode({
   locale,
@@ -141,7 +197,7 @@ export default function MultipleChoiceMode({
     setPhase('playing');
   }, [pool, target?.id]);
 
-  // Keyboard shortcuts: 1–4 to pick an option, Enter to restart after game over
+  // Keyboard shortcuts: 1-4 to pick an option, Enter to restart after game over
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -169,137 +225,79 @@ export default function MultipleChoiceMode({
   const imgAlt =
     phase === 'playing' ? copy.mysteryAlt : getLocalizedText(target.name, locale);
 
+  const statsLine = (
+    <p className="quiz-stats-line type-label tabular-nums-strict">
+      <span className="quiz-stat-streak">
+        {copy.streak} <span className="quiz-stat-num">{streak}</span>
+      </span>
+      <span aria-hidden="true">·</span>
+      <span>
+        {copy.best} <span className="quiz-stat-num">{stats.bestStreak}</span>
+      </span>
+      <span aria-hidden="true">·</span>
+      <span>{copy.tiers[tier]}</span>
+    </p>
+  );
+
   return (
-    <section
-      aria-label={t.modes.multipleChoice.title}
-      className="mx-auto w-full max-w-2xl animate-fade-up"
-    >
-      {/* Top HUD Bar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <section aria-label={t.modes.multipleChoice.title} className="quiz-page">
+      <div className="quiz-top-nav">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-wuwa-border bg-wuwa-card px-3.5 text-sm font-medium text-wuwa-text transition-colors hover:border-wuwa-gold/60 hover:bg-wuwa-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuwa-gold"
+          className="btn-text-link type-label focus-ring"
         >
-          <span aria-hidden="true" className="text-wuwa-gold">←</span>
-          {copy.back}
+          <span aria-hidden="true">←</span>
+          <span>{copy.back}</span>
         </button>
-
-        <div className="flex items-center gap-2 text-xs sm:text-sm">
-          <span
-            className={`hidden rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider sm:inline-flex ${TIER_BADGE_STYLE[tier]}`}
-          >
-            {copy.tiers[tier]}
-          </span>
-          <div className="flex items-center gap-1.5 rounded-lg border border-wuwa-border bg-wuwa-card px-3 py-1.5">
-            <span className="text-[11px] uppercase tracking-wider text-wuwa-muted">
-              {copy.streak}
-            </span>
-            <span className="font-bold tabular-nums text-wuwa-gold-light">
-              {streak}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5 rounded-lg border border-wuwa-border bg-wuwa-card px-3 py-1.5">
-            <span className="text-[11px] uppercase tracking-wider text-wuwa-muted">
-              {copy.best}
-            </span>
-            <span className="font-bold tabular-nums text-wuwa-cyan">
-              {stats.bestStreak}
-            </span>
-          </div>
-        </div>
       </div>
 
-      {/* Main Quiz Card */}
-      <div className="relative overflow-hidden rounded-2xl border border-wuwa-border bg-wuwa-card/95 shadow-xl shadow-black/30">
-        {/* Subtle gold hairline top accent */}
-        <div
-          aria-hidden="true"
-          className="h-[2px] w-full bg-gradient-to-r from-transparent via-wuwa-gold/65 to-transparent"
+      {/* Below 900px: stats sit above the image */}
+      <div className="quiz-stats-mobile">{statsLine}</div>
+
+      <div className="quiz-layout">
+        {/* Left column (or top on mobile): Echo artwork */}
+        <EchoArtwork
+          key={target.id}
+          src={target.image}
+          alt={imgAlt}
+          loadingLabel={copy.loadingImage}
+          errorLabel={copy.imageError}
+          retryLabel={copy.retry}
         />
 
-        <div className="p-5 sm:p-8">
-          <div className="flex items-center justify-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-wuwa-gold/90">
-            <span aria-hidden="true" className="h-[1px] w-6 bg-wuwa-gold/40" />
-            <span>{copy.prompt}</span>
-            <span aria-hidden="true" className="h-[1px] w-6 bg-wuwa-gold/40" />
+        {/* Right column: stats (desktop), heading, stacked answers, hint, game over */}
+        <div className="quiz-right-col">
+          <div className="quiz-stats-desktop">{statsLine}</div>
+
+          <h2 className="quiz-heading type-title">{copy.prompt}</h2>
+
+          <div aria-live="polite" className="sr-only">
+            {phase === 'correct' && copy.correct}
+            {phase === 'gameover' &&
+              `${copy.wrong}. ${getLocalizedText(target.name, locale)}`}
           </div>
 
-          {/* Portrait Stage with WuWa Corner Brackets & Spotlight */}
-          <div
-            className={`wuwa-portrait-stage relative mx-auto mt-5 flex aspect-square w-52 items-center justify-center rounded-xl border p-4 transition-colors duration-200 sm:w-64 ${
-              phase === 'correct'
-                ? 'border-status-correct/70 animate-pop'
-                : phase === 'gameover'
-                  ? 'border-status-wrong/60'
-                  : 'border-wuwa-border'
-            }`}
-          >
-            {/* 4 Minimal Corner Brackets */}
-            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t-2 border-l-2 border-wuwa-gold/50" />
-            <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 h-3 w-3 border-t-2 border-r-2 border-wuwa-gold/50" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b-2 border-l-2 border-wuwa-gold/50" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-3 w-3 border-b-2 border-r-2 border-wuwa-gold/50" />
-
-            <img
-              key={target.id}
-              src={target.image}
-              alt={imgAlt}
-              width={256}
-              height={256}
-              className="h-full w-full object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.6)] select-none"
-            />
-          </div>
-
-          {/* Live Feedback Pill */}
-          <div
-            aria-live="polite"
-            className="mt-4 flex min-h-[28px] items-center justify-center text-sm font-medium"
-          >
-            {phase === 'correct' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-status-correct/40 bg-status-correct/15 px-3 py-0.5 text-xs font-semibold text-status-correct">
-                <span aria-hidden="true">✓</span> {copy.correctFeedback}
-              </span>
-            )}
-            {phase === 'gameover' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-status-wrong/40 bg-status-wrong/15 px-3 py-0.5 text-xs font-semibold text-status-wrong">
-                <span aria-hidden="true">✗</span> {copy.wrongFeedback}
-              </span>
-            )}
-            {phase === 'playing' && (
-              <span className="text-[11px] uppercase tracking-wider text-wuwa-muted/80">
-                {copy.round} {streak + 1}
-              </span>
-            )}
-          </div>
-
-          {/* 4 Answer Options */}
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="answer-list">
             {options.map((option, index) => {
               const isSelected = selectedId === option.id;
               const isCorrect = option.id === target.id;
               const showResult = phase !== 'playing';
 
-              let buttonStyle =
-                'border-wuwa-border bg-wuwa-surface/90 text-wuwa-text hover:border-wuwa-gold/65 hover:bg-[#1a2232] active:scale-[0.99]';
-              let badgeStyle =
-                'border-wuwa-border bg-wuwa-bg text-wuwa-gold-light group-hover:border-wuwa-gold/50';
-              let statusSymbol: string | null = null;
+              let stateClass = '';
+              let statusText: string | null = null;
+              let statusClass = '';
 
               if (showResult && isCorrect) {
-                buttonStyle =
-                  'border-status-correct/80 bg-status-correct/15 text-wuwa-text shadow-[0_0_0_1px_rgba(34,197,94,0.25)]';
-                badgeStyle = 'border-status-correct/60 bg-status-correct/20 text-status-correct';
-                statusSymbol = '✓';
+                stateClass = 'is-correct';
+                statusText = copy.correct;
+                statusClass = 'answer-status-correct';
               } else if (showResult && isSelected && !isCorrect) {
-                buttonStyle =
-                  'border-status-wrong/80 bg-status-wrong/15 text-wuwa-text';
-                badgeStyle = 'border-status-wrong/60 bg-status-wrong/20 text-status-wrong';
-                statusSymbol = '✗';
+                stateClass = 'is-wrong';
+                statusText = copy.wrong;
+                statusClass = 'answer-status-wrong';
               } else if (showResult) {
-                buttonStyle =
-                  'border-wuwa-border/60 bg-wuwa-surface/40 text-wuwa-muted opacity-55';
-                badgeStyle = 'border-wuwa-border/60 bg-wuwa-bg/60 text-wuwa-muted';
+                stateClass = 'is-dimmed';
               }
 
               return (
@@ -308,142 +306,83 @@ export default function MultipleChoiceMode({
                   type="button"
                   disabled={phase !== 'playing'}
                   onClick={() => handleSelect(option.id)}
-                  className={`group flex min-h-[58px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuwa-gold disabled:cursor-default ${buttonStyle}`}
+                  className={`answer-row type-title focus-ring ${stateClass}`}
                 >
-                  <span className="flex min-w-0 items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-bold transition-colors ${badgeStyle}`}
-                    >
-                      {OPTION_LABELS[index]}
-                    </span>
-                    <span className="leading-snug">
-                      {getLocalizedText(option.name, locale)}
-                    </span>
+                  <span className="answer-name">
+                    {getLocalizedText(option.name, locale)}
                   </span>
-                  {statusSymbol ? (
-                    <span aria-hidden="true" className="shrink-0 text-base font-bold">
-                      {statusSymbol}
-                    </span>
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="hidden shrink-0 rounded border border-wuwa-border/70 px-1.5 py-0.5 text-[10px] font-mono text-wuwa-muted/70 sm:inline-block"
-                    >
-                      {index + 1}
-                    </span>
-                  )}
+                  <span className="answer-right">
+                    {statusText ? (
+                      <span className={`type-label ${statusClass}`}>
+                        {statusText}
+                      </span>
+                    ) : phase === 'playing' ? (
+                      <span
+                        aria-hidden="true"
+                        className="answer-key-hint type-label tabular-nums-strict keyboard-only"
+                      >
+                        {index + 1}
+                      </span>
+                    ) : null}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <p className="mt-5 hidden text-center text-[11px] tracking-wide text-wuwa-muted/80 sm:block">
-            {copy.keyboardHint}
-          </p>
+          {phase === 'playing' && (
+            <p className="keyboard-hint type-label keyboard-only-block">
+              {copy.keyboardHintPlay}
+            </p>
+          )}
+
+          {phase === 'gameover' && (
+            <div className="gameover-panel">
+              <div className="gameover-meta">
+                <p className="gameover-echo-meta type-label">
+                  {copy.cost} {target.cost} · {target.class} · {target.element}
+                  {isNewBest && (
+                    <>
+                      {' · '}
+                      <span className="gameover-new-best">{copy.newBest}</span>
+                    </>
+                  )}
+                </p>
+
+                {targetSonatas.length > 0 && (
+                  <div className="gameover-sonatas">
+                    {targetSonatas.map((s) => (
+                      <span key={s.id} className="gameover-sonata-item type-label">
+                        <img
+                          src={s.icon}
+                          alt=""
+                          width={18}
+                          height={18}
+                          style={{ width: 18, height: 18, objectFit: 'contain' }}
+                        />
+                        <span>{getLocalizedText(s.name, locale)}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="gameover-actions">
+                <button
+                  type="button"
+                  onClick={handleRestart}
+                  className="btn-primary type-title focus-ring"
+                >
+                  {copy.playAgain}
+                </button>
+                <p className="keyboard-hint type-label keyboard-only-block">
+                  {copy.keyboardHintRetry}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Game Over Reveal Card */}
-      {phase === 'gameover' && (
-        <div className="mt-5 overflow-hidden rounded-2xl border border-wuwa-gold/35 bg-wuwa-card shadow-lg shadow-black/30 animate-fade-up">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-wuwa-border bg-wuwa-surface/60 px-5 py-4">
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-wuwa-gold/30 bg-wuwa-bg p-1">
-                <img
-                  src={target.image}
-                  alt={getLocalizedText(target.name, locale)}
-                  width={56}
-                  height={56}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-wuwa-muted">
-                  {copy.correctAnswer}
-                </p>
-                <h3 className="truncate text-lg font-semibold text-wuwa-gold-light">
-                  {getLocalizedText(target.name, locale)}
-                </h3>
-              </div>
-            </div>
-
-            <div className="text-right">
-              <p className="text-[11px] uppercase tracking-wider text-wuwa-muted">
-                {copy.finalStreak}
-              </p>
-              <div className="flex items-center justify-end gap-2">
-                {isNewBest && (
-                  <span className="rounded-full border border-wuwa-gold/50 bg-wuwa-gold/15 px-2.5 py-0.5 text-[11px] font-semibold text-wuwa-gold-light">
-                    ★ {copy.newBest}
-                  </span>
-                )}
-                <p className="text-2xl font-bold tabular-nums text-wuwa-text">
-                  {streak}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-5">
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full border border-wuwa-gold/35 bg-wuwa-gold/10 px-3 py-1 font-medium text-wuwa-gold-light">
-                {copy.cost} {target.cost}
-              </span>
-              <span className="rounded-full border border-wuwa-border bg-wuwa-surface px-3 py-1 font-medium text-wuwa-text">
-                {target.class}
-              </span>
-              <span
-                className={`rounded-full border px-3 py-1 font-medium ${ELEMENT_BADGE_STYLE[target.element]}`}
-              >
-                {target.element}
-              </span>
-            </div>
-
-            {targetSonatas.length > 0 && (
-              <div className="mt-4">
-                <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-wuwa-muted">
-                  {copy.sonataSets}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {targetSonatas.map((s) => (
-                    <span
-                      key={s.id}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-wuwa-border bg-wuwa-surface px-3 py-1 text-xs text-wuwa-text"
-                    >
-                      <img
-                        src={s.icon}
-                        alt=""
-                        width={18}
-                        height={18}
-                        className="h-4.5 w-4.5 object-contain"
-                      />
-                      {getLocalizedText(s.name, locale)}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={handleRestart}
-                className="min-h-[46px] flex-1 rounded-xl bg-wuwa-gold px-5 text-sm font-semibold text-wuwa-bg transition-colors hover:bg-wuwa-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuwa-gold"
-              >
-                {copy.playAgain}
-              </button>
-              <button
-                type="button"
-                onClick={onBack}
-                className="min-h-[46px] rounded-xl border border-wuwa-border bg-wuwa-surface px-5 text-sm font-medium text-wuwa-text transition-colors hover:border-wuwa-gold/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuwa-gold"
-              >
-                {copy.backToMenu}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

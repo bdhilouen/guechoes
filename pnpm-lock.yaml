@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/barlow':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/barlow-condensed':
+        specifier: ^6.0.0
+        version: 6.0.0
       fuse.js:
         specifier: ^7.1.0
         version: 7.5.0
@@ -280,6 +286,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/barlow-condensed@6.0.0':
+    resolution: {integrity: sha512-NucIFqcGv/PlTiar2nwvhGGPMdoNPsucsU51uOLLDkGQlDgm1phvKq7x0HXb36MOOIxbSL6mh1HVppSk4vCvaA==}
+
+  '@fontsource/barlow@6.0.0':
+    resolution: {integrity: sha512-0zU7Q9otRAMJXmXuCzHE76c5kQwQGXW/NGvJYt85t4t7hWj9W3DP19/o+bILyAhe3NJWmh+fxY54YNBWGDPUnA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1043,6 +1055,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.12':
     optional: true
+
+  '@fontsource/barlow-condensed@6.0.0': {}
+
+  '@fontsource/barlow@6.0.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
