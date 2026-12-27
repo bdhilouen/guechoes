@@ -47,6 +47,19 @@ const ELEMENT_LIST = ['Glacio', 'Fusion', 'Electro', 'Aero', 'Spectro', 'Havoc',
 const VALID_ELEMENTS = new Set(ELEMENT_LIST);
 const ELEMENT_ALT = ELEMENT_LIST.join('|');
 
+// Confirmed upstream icon mismatches on encore.moe (e.g., IconMonsterGoods_121 points to Violet-Feathered Heron,
+// IconMonsterGoods_071 points to Zig Zag). Override with the verified 256×256 WebP IconMonsterHead URLs.
+const ICON_OVERRIDES = {
+  'cuddle-wuddle': [
+    'https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32030_UI.webp',
+    'https://wuthering.gg/images/iconmonstergoods/T_IconMonsterGoods160_32030_UI.png',
+  ],
+  'lottie-lost': [
+    'https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31046_UI.webp',
+    'https://wuthering.gg/images/iconmonstergoods/T_IconMonsterGoods160_31046_UI.png',
+  ],
+};
+
 const RARITY_MAP = {
   0: { cost: 1, class: 'Common' },
   1: { cost: 3, class: 'Elite' },
@@ -643,9 +656,12 @@ async function main() {
       ...(variantOf ? { variantOf } : {}),
     };
 
+    const overrideIcons = ICON_OVERRIDES[id];
     return {
       data: echoObj,
-      sourceIcons: [item.Icon, item.IconMiddle, item.IconSmall].filter(Boolean),
+      sourceIcons: overrideIcons
+        ? [...overrideIcons, item.Icon, item.IconMiddle, item.IconSmall].filter(Boolean)
+        : [item.Icon, item.IconMiddle, item.IconSmall].filter(Boolean),
       sourceId: item.Id,
     };
   });

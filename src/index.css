@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-wuwa-bg: #0d0f14;
-  --color-wuwa-surface: #141821;
-  --color-wuwa-card: #1a1f2b;
+  --color-wuwa-bg: #0b0e14;
+  --color-wuwa-surface: #121722;
+  --color-wuwa-card: #171d2b;
   --color-wuwa-border: rgba(255, 255, 255, 0.08);
   --color-wuwa-gold: #d4af6a;
-  --color-wuwa-gold-light: #e5c787;
+  --color-wuwa-gold-light: #ebd39a;
   --color-wuwa-cyan: #38bdf8;
   --color-wuwa-text: #f1f5f9;
   --color-wuwa-muted: #94a3b8;
@@ -26,6 +26,51 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--color-wuwa-bg);
+    background-image:
+      radial-gradient(ellipse 70% 45% at 50% -10%, rgba(212, 175, 106, 0.08), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 85% 95%, rgba(56, 189, 248, 0.045), transparent 60%);
+    background-attachment: fixed;
     color: var(--color-wuwa-text);
   }
+}
+
+/* Lightweight WuWa corner-bracket frame accent */
+.wuwa-portrait-stage {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(212, 175, 106, 0.14) 0%,
+    rgba(56, 189, 248, 0.06) 42%,
+    rgba(11, 14, 20, 0.92) 78%
+  );
+}
+
+@keyframes wuwa-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: wuwa-fade-up 220ms ease-out both;
+}
+
+@keyframes wuwa-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pop {
+  animation: wuwa-pop 280ms ease-out;
 }

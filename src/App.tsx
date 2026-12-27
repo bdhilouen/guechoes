@@ -31,24 +31,34 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-wuwa-bg text-wuwa-text">
-      <header className="border-b border-wuwa-border bg-wuwa-surface/80">
+    <div className="flex min-h-screen flex-col text-wuwa-text">
+      <header className="border-b border-wuwa-border bg-wuwa-surface/75 backdrop-blur-sm">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
           <button
             type="button"
             onClick={() => setActiveMode(null)}
-            className="text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuwa-gold rounded"
+            className="group flex items-center gap-3 rounded text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuwa-gold"
           >
-            <h1 className="text-xl font-semibold tracking-wide text-wuwa-gold-light">
-              {t.appName}
-            </h1>
-            <p className="text-xs text-wuwa-muted">{t.tagline}</p>
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-wuwa-gold/45 bg-wuwa-gold/10 text-sm text-wuwa-gold-light transition-colors group-hover:bg-wuwa-gold/20"
+            >
+              ◈
+            </span>
+            <div>
+              <h1 className="text-lg font-semibold tracking-wider text-wuwa-gold-light sm:text-xl">
+                {t.appName}
+              </h1>
+              <p className="text-[11px] uppercase tracking-[0.14em] text-wuwa-muted">
+                {t.tagline}
+              </p>
+            </div>
           </button>
 
           <div
             role="group"
             aria-label="Language switcher"
-            className="flex rounded-md border border-wuwa-border bg-wuwa-bg p-0.5 text-xs"
+            className="flex rounded-lg border border-wuwa-border bg-wuwa-bg p-0.5 text-xs"
           >
             {(['en', 'id'] as const).map((code) => {
               const active = locale === code;
@@ -58,7 +68,7 @@ export default function App() {
                   type="button"
                   onClick={() => handleToggleLocale(code)}
                   aria-pressed={active}
-                  className={`min-h-[36px] min-w-[44px] rounded px-3 font-medium uppercase transition-colors ${
+                  className={`min-h-[34px] min-w-[42px] rounded-md px-3 font-semibold uppercase tracking-wide transition-colors ${
                     active
                       ? 'bg-wuwa-gold text-wuwa-bg'
                       : 'text-wuwa-muted hover:text-wuwa-text'
@@ -72,7 +82,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
         {activeMode === 'multiple-choice' ? (
           <Suspense
             fallback={
@@ -88,12 +98,13 @@ export default function App() {
             />
           </Suspense>
         ) : (
-          <>
+          <div className="animate-fade-up">
             <section className="mb-8">
-              <span className="inline-block rounded border border-wuwa-gold/40 bg-wuwa-gold/10 px-2.5 py-0.5 text-xs font-medium text-wuwa-gold-light">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-wuwa-gold/40 bg-wuwa-gold/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-wuwa-gold-light">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-wuwa-gold-light" />
                 {t.badgeReady}
               </span>
-              <p className="mt-3 max-w-xl text-sm text-wuwa-muted sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-wuwa-muted sm:text-base">
                 {t.subtitle}
               </p>
             </section>
@@ -110,33 +121,39 @@ export default function App() {
                       key={card.id}
                       type="button"
                       onClick={() => setActiveMode(card.id)}
-                      className="flex flex-col justify-between rounded-lg border border-wuwa-gold/40 bg-wuwa-card p-5 text-left transition-colors hover:border-wuwa-gold hover:bg-wuwa-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuwa-gold"
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-wuwa-gold/40 bg-wuwa-card p-6 text-left shadow-lg shadow-black/25 transition-all duration-150 hover:-translate-y-0.5 hover:border-wuwa-gold hover:bg-[#1a2232] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuwa-gold"
                     >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-wuwa-gold/75 to-transparent"
+                      />
                       <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <h2 className="text-base font-semibold text-wuwa-text">
+                        <div className="flex items-start justify-between gap-2">
+                          <h2 className="flex items-center gap-2.5 text-base font-semibold text-wuwa-text">
                             <span
                               aria-hidden="true"
-                              className="mr-2 text-wuwa-gold"
+                              className="flex h-8 w-8 items-center justify-center rounded-lg border border-wuwa-gold/35 bg-wuwa-gold/10 text-sm text-wuwa-gold"
                             >
                               {card.symbol}
                             </span>
                             {copy.title}
                           </h2>
-                          <span className="text-xs text-wuwa-cyan">{copy.meta}</span>
+                          <span className="rounded-full border border-wuwa-cyan/30 bg-wuwa-cyan/10 px-2.5 py-0.5 text-[11px] font-medium text-wuwa-cyan">
+                            {copy.meta}
+                          </span>
                         </div>
-                        <p className="mt-2 text-sm leading-relaxed text-wuwa-muted">
+                        <p className="mt-3 text-sm leading-relaxed text-wuwa-muted">
                           {copy.description}
                         </p>
                       </div>
-                      <div className="mt-4 flex items-center justify-between text-xs">
-                        <span className="font-semibold text-wuwa-gold-light">
+                      <div className="mt-5 flex items-center justify-between border-t border-wuwa-border pt-3.5 text-xs">
+                        <span className="font-semibold text-wuwa-gold-light transition-transform group-hover:translate-x-0.5">
                           {t.status.play} →
                         </span>
                         {mcStats.bestStreak > 0 && (
                           <span className="text-wuwa-muted">
                             {t.status.bestStreak}:{' '}
-                            <span className="font-semibold text-wuwa-cyan">
+                            <span className="font-bold tabular-nums text-wuwa-cyan">
                               {mcStats.bestStreak}
                             </span>
                           </span>
@@ -150,37 +167,37 @@ export default function App() {
                   <article
                     key={card.id}
                     aria-disabled="true"
-                    className="flex flex-col justify-between rounded-lg border border-wuwa-border bg-wuwa-card/60 p-5 opacity-70"
+                    className="flex flex-col justify-between rounded-2xl border border-wuwa-border bg-wuwa-card/55 p-6 opacity-65"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <h2 className="text-base font-semibold text-wuwa-text">
+                      <div className="flex items-start justify-between gap-2">
+                        <h2 className="flex items-center gap-2.5 text-base font-semibold text-wuwa-text">
                           <span
                             aria-hidden="true"
-                            className="mr-2 text-wuwa-muted"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-wuwa-border bg-wuwa-surface text-sm text-wuwa-muted"
                           >
                             {card.symbol}
                           </span>
                           {copy.title}
                         </h2>
-                        <span className="text-xs text-wuwa-muted">{copy.meta}</span>
+                        <span className="text-[11px] text-wuwa-muted">{copy.meta}</span>
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-wuwa-muted">
+                      <p className="mt-3 text-sm leading-relaxed text-wuwa-muted">
                         {copy.description}
                       </p>
                     </div>
-                    <p className="mt-4 text-xs text-wuwa-muted">
+                    <p className="mt-5 border-t border-wuwa-border/60 pt-3.5 text-xs text-wuwa-muted">
                       {t.status.comingSoon}
                     </p>
                   </article>
                 );
               })}
             </section>
-          </>
+          </div>
         )}
       </main>
 
-      <footer className="border-t border-wuwa-border py-4 text-center text-xs text-wuwa-muted px-4">
+      <footer className="border-t border-wuwa-border px-4 py-4 text-center text-xs text-wuwa-muted">
         {t.footer}
       </footer>
     </div>
