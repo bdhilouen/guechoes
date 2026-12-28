@@ -50,3 +50,5 @@ export interface EchoItem {
 }
 
 export type QuizModeId = 'wordle' | 'multiple-choice' | 'autocomplete' | 'sonata';
+
+export type AppView = QuizModeId | 'encyclopedia';

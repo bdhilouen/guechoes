@@ -1,6 +1,6 @@
 import echoesRaw from '../data/echoes.json';
 import sonataSetsRaw from '../data/sonata-sets.json';
-import type { EchoElement, EchoItem, SonataSet } from '../types/echo';
+import type { EchoClass, EchoElement, EchoItem, SonataSet } from '../types/echo';
 
 export const echoes = echoesRaw as EchoItem[];
 export const sonataSets = sonataSetsRaw as SonataSet[];
@@ -11,6 +11,43 @@ export const sonataById = new Map<string, SonataSet>(sonataSets.map((s) => [s.id
 export const regularEchoes = echoes.filter((e) => !e.isNightmare);
 export const regularBossEchoes = regularEchoes.filter((e) => e.cost === 4);
 export const bossEchoes = echoes.filter((e) => e.cost === 4);
+
+export const ECHO_CLASSES: EchoClass[] = ['Common', 'Elite', 'Overlord', 'Calamity'];
+export const ECHO_ELEMENTS: EchoElement[] = [
+  'Glacio',
+  'Fusion',
+  'Electro',
+  'Aero',
+  'Spectro',
+  'Havoc',
+  'Physical',
+];
+
+export const echoesBySonata = new Map<string, EchoItem[]>();
+for (const s of sonataSets) {
+  echoesBySonata.set(s.id, []);
+}
+for (const echo of echoes) {
+  for (const sonataId of echo.sonataSets) {
+    const list = echoesBySonata.get(sonataId);
+    if (list) list.push(echo);
+  }
+}
+
+export const nightmareVariantsByBaseId = new Map<string, EchoItem[]>();
+for (const echo of echoes) {
+  if (!echo.variantOf) continue;
+  const list = nightmareVariantsByBaseId.get(echo.variantOf);
+  if (list) {
+    list.push(echo);
+  } else {
+    nightmareVariantsByBaseId.set(echo.variantOf, [echo]);
+  }
+}
+
+export const echoRegions = Array.from(new Set(echoes.map((e) => e.region).filter(Boolean))).sort(
+  (a, b) => a.localeCompare(b)
+);
 
 /**
  * Returns all damage elements dealt by an Echo (supports dual-element Echoes
@@ -57,6 +94,10 @@ export function compareVersions(a: string, b: string): -1 | 0 | 1 {
   }
   return 0;
 }
+
+export const echoVersions = Array.from(new Set(echoes.map((e) => e.version).filter(Boolean))).sort(
+  (a, b) => compareVersions(a, b)
+);
 
 /**
  * Returns a new Fisher-Yates shuffled copy of the given array.

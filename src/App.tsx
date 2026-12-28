@@ -15,16 +15,17 @@ import {
   type SonataStats,
   type StreakStats,
 } from './lib/storage';
-import type { Locale, QuizModeId } from './types/echo';
+import type { AppView, Locale } from './types/echo';
 
 const WordleMode = lazy(() => import('./modes/WordleMode'));
 const MultipleChoiceMode = lazy(() => import('./modes/MultipleChoiceMode'));
 const AutocompleteMode = lazy(() => import('./modes/AutocompleteMode'));
 const SonataMode = lazy(() => import('./modes/SonataMode'));
+const EchoEncyclopedia = lazy(() => import('./components/EchoEncyclopedia'));
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() => loadLocale());
-  const [activeMode, setActiveMode] = useState<QuizModeId | null>(null);
+  const [activeMode, setActiveMode] = useState<AppView | null>(null);
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollYRef = useRef(0);
   const scrollAnchorYRef = useRef(0);
@@ -151,32 +152,54 @@ export default function App() {
             {t.appName}
           </button>
 
-          <div
-            role="group"
-            aria-label={t.languageSwitcherLabel}
-            className="lang-switcher"
-          >
-            {(['en', 'id'] as const).map((code) => {
-              const active = locale === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => handleToggleLocale(code)}
-                  aria-pressed={active}
-                  className="lang-btn type-label focus-ring"
-                >
-                  {code.toUpperCase()}
-                </button>
-              );
-            })}
+          <div className="header-actions">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveMode((prev) =>
+                  prev === 'encyclopedia' ? null : 'encyclopedia'
+                )
+              }
+              aria-pressed={activeMode === 'encyclopedia'}
+              className="lang-btn header-nav-btn type-label focus-ring"
+            >
+              {t.nav.encyclopedia}
+            </button>
+
+            <div
+              role="group"
+              aria-label={t.languageSwitcherLabel}
+              className="lang-switcher"
+            >
+              {(['en', 'id'] as const).map((code) => {
+                const active = locale === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => handleToggleLocale(code)}
+                    aria-pressed={active}
+                    className="lang-btn type-label focus-ring"
+                  >
+                    {code.toUpperCase()}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </header>
 
       <main className="site-main">
         <div className="app-container">
-          {activeMode === 'wordle' ? (
+          {activeMode === 'encyclopedia' ? (
+            <Suspense fallback={loadingFallback}>
+              <EchoEncyclopedia
+                locale={locale}
+                onBack={() => setActiveMode(null)}
+              />
+            </Suspense>
+          ) : activeMode === 'wordle' ? (
             <Suspense fallback={loadingFallback}>
               <WordleMode
                 locale={locale}
@@ -343,6 +366,26 @@ export default function App() {
                     {t.home.play}
                   </button>
                 </div>
+              </section>
+
+              <section
+                aria-label={t.nav.encyclopedia}
+                className="home-encyclopedia-section"
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveMode('encyclopedia')}
+                  aria-label={t.home.echoCtaLead}
+                  className="home-echo-cta focus-ring"
+                >
+                  <span className="home-echo-lead">{t.home.echoCtaLead}</span>
+                  <span aria-hidden="true" className="home-echo-repeat-1">
+                    {t.home.echoCtaEcho}
+                  </span>
+                  <span aria-hidden="true" className="home-echo-repeat-2">
+                    {t.home.echoCtaEcho}
+                  </span>
+                </button>
               </section>
             </div>
           )}
