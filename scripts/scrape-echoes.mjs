@@ -8,8 +8,11 @@
  * - Neither encore.moe (/api/id/echo returns raw MonsterInfo_* keys) nor wuthering.gg (/id/echos
  *   keeps EN Echo/Sonata names) currently exposes usable Indonesian Echo/Sonata names.
  *   We therefore set `name.id` to the English name as fallback.
- * - `region` and `version` are not exposed by either list endpoint, so they are intentionally
- *   left as empty strings `""` rather than fabricating unverified patch/region metadata.
+ * - `region`, `version`, and verified element overrides (`ELEMENT_OVERRIDES`, `ECHO_METADATA`,
+ *   `SONATA_VERSIONS`) are maintained explicitly in this script (with fallback to existing JSON
+ *   metadata for newly added entries) so re-running the scrape never loses verified data.
+ * - Pass `--apply-metadata` to apply `ELEMENT_OVERRIDES`, `ECHO_METADATA`, and `SONATA_VERSIONS`
+ *   directly to the existing `src/data/*.json` files offline without fetching upstream APIs.
  * - Cosmetic Phantom skins (`Type === "Phantom Appearance"` or `"Phantom: "` prefix), raw
  *   placeholder keys (`MonsterInfo_*`), and event/Resonator duplicate entries (`6020xxx`–`6030xxx`
  *   or non-playable `PhantomType === 2` rows) are excluded.
@@ -59,6 +62,460 @@ const ICON_OVERRIDES = {
     'https://wuthering.gg/images/iconmonstergoods/T_IconMonsterGoods160_31046_UI.png',
   ],
 };
+
+// Verified element overrides that must survive re-scrapes:
+// - Nightmare: Baby Viridblaze Saurian deals Fusion DMG (upstream scrape misattributed Spectro).
+// - Nightmare: Kelpie deals dual Glacio & Aero DMG (`element` = primary 'Glacio', `elements` = ['Glacio', 'Aero']).
+const ELEMENT_OVERRIDES = {
+  'nightmare-baby-viridblaze-saurian': ['Fusion'],
+  'nightmare-kelpie': ['Glacio', 'Aero'],
+};
+
+// Verified debut patch versions for all 37 Sonata sets (Wuthering Waves Wiki / patch notes).
+const SONATA_VERSIONS = {
+  'freezing-frost': '1.0',
+  'molten-rift': '1.0',
+  'void-thunder': '1.0',
+  'sierra-gale': '1.0',
+  'celestial-light': '1.0',
+  'havoc-eclipse': '1.0',
+  'rejuvenating-glow': '1.0',
+  'moonlit-clouds': '1.0',
+  'lingering-tunes': '1.0',
+  'frosty-resolve': '2.0',
+  'eternal-radiance': '2.0',
+  'midnight-veil': '2.0',
+  'empyrean-anthem': '2.0',
+  'tidebreaking-courage': '2.0',
+  'gusts-of-welkin': '2.2',
+  'windward-pilgrimage': '2.4',
+  'flaming-clawprint': '2.4',
+  'dream-of-the-lost': '2.5',
+  'crown-of-valor': '2.6',
+  'law-of-harmony': '2.6',
+  'flamewings-shadow': '2.7',
+  'thread-of-severed-fate': '2.8',
+  'pact-of-neonlight-leap': '3.0',
+  'halo-of-starry-radiance': '3.0',
+  'rite-of-gilded-revelation': '3.0',
+  'trailblazing-star': '3.1',
+  'chromatic-foam': '3.1',
+  'sound-of-true-name': '3.1',
+  'wishes-of-quiet-snowfall': '3.3',
+  'reel-of-spliced-memories': '3.3',
+  'shadow-of-shattered-dreams': '3.4',
+  'song-of-feathered-trace': '3.5',
+  'heart-of-evils-purge': '3.5',
+  'lamp-of-nether-road': '3.5',
+  'heart-of-sworn-vigil': '3.7',
+  'flash-of-electric-reflection': '3.7',
+  'flower-of-tinged-yearning': '3.7',
+};
+
+// Verified major region & debut patch version for all 187 playable Echoes.
+// Regions: Huanglong (1.0 Jinzhou, 1.1 Mt. Firmament), Black Shores (1.3 Archipelago, 2.8 Chronorift Metropolis),
+// Rinascita (2.0-2.7 Ragunna/Riccioli/Avinoleum/Septimont/Fabricatorium/Sanguis Plateaus),
+// Lahai-Roi (3.0-3.4 Startorch Academy/Roya Frostlands/Dimmr Plains/Etching Plains),
+// Mengzhou (3.5-3.7 Land of Xuanfang/Ren Realm/Simulacrum Nexus of Mengzhou).
+const ECHO_METADATA_GROUPS = [
+  {
+    region: 'Huanglong',
+    version: '1.0',
+    ids: [
+      'aero-predator',
+      'baby-roseshroom',
+      'baby-viridblaze-saurian',
+      'chirpuff',
+      'cruisewing',
+      'diamondclaw',
+      'electro-predator',
+      'excarat',
+      'fission-junrock',
+      'fusion-dreadmane',
+      'fusion-prism',
+      'fusion-warrior',
+      'glacio-predator',
+      'glacio-prism',
+      'gulpuff',
+      'havoc-prism',
+      'havoc-warrior',
+      'hoartoise',
+      'hooscamp',
+      'sabyr-boar',
+      'snip-snap',
+      'spectro-prism',
+      'tick-tack',
+      'traffic-illuminator',
+      'vanguard-junrock',
+      'whiff-whaff',
+      'zig-zag',
+      'autopuppet-scout',
+      'carapace',
+      'chasm-guardian',
+      'cyan-feathered-heron',
+      'flautist',
+      'havoc-dreadmane',
+      'hoochief',
+      'rocksteady-guardian',
+      'roseshroom',
+      'spearback',
+      'stonewall-bracer',
+      'tambourinist',
+      'violet-feathered-heron',
+      'viridblaze-saurian',
+      'bell-borne-geochelone',
+      'crownless',
+      'dreamless',
+      'feilian-beringal',
+      'impermanence-heron',
+      'inferno-rider',
+      'lampylumen-myriad',
+      'mech-abomination',
+      'mourning-aix',
+      'tempest-mephis',
+      'thundering-mephis',
+    ],
+  },
+  {
+    region: 'Huanglong',
+    version: '1.1',
+    ids: [
+      'clang-bang',
+      'dwarf-cassowary',
+      'lava-larva',
+      'glacio-dreadmane',
+      'lightcrusher',
+      'lumiscale-construct',
+      'jue',
+    ],
+  },
+  {
+    region: 'Black Shores',
+    version: '1.3',
+    ids: ['fallacy-of-no-return'],
+  },
+  {
+    region: 'Rinascita',
+    version: '2.0',
+    ids: [
+      'chest-mimic',
+      'chop-chop-headless',
+      'chop-chop-leftless',
+      'chop-chop-rightless',
+      'diggy-duggy',
+      'fae-ignis',
+      'frostscourge-stalker',
+      'galescourge-stalker',
+      'hocus-pocus',
+      'lottie-lost',
+      'nimbus-wraith',
+      'voltscourge-stalker',
+      'abyssal-gladius',
+      'abyssal-mercator',
+      'abyssal-patricius',
+      'chop-chop',
+      'cuddle-wuddle',
+      'diurnus-knight',
+      'nocturnus-knight',
+      'questless-knight',
+      'vitreum-dancer',
+      'dragon-of-dirge',
+      'hecate',
+      'lorelei',
+      'sentry-construct',
+      'nightmare-crownless',
+      'nightmare-feilian-beringal',
+      'nightmare-impermanence-heron',
+      'nightmare-inferno-rider',
+      'nightmare-mourning-aix',
+      'nightmare-tempest-mephis',
+      'nightmare-thundering-mephis',
+    ],
+  },
+  {
+    region: 'Rinascita',
+    version: '2.1',
+    ids: [
+      'aero-prism',
+      'calcified-junrock',
+      'golden-junrock',
+      'hurriclaw',
+      'rage-against-the-statue',
+    ],
+  },
+  {
+    region: 'Rinascita',
+    version: '2.2',
+    ids: [
+      'aero-drake',
+      'electro-drake',
+      'glacio-drake',
+      'la-guardia',
+      'sacerdos',
+      'sagittario',
+      'capitaneus',
+      'nightmare-lampylumen-myriad',
+      'reminiscence-fleurdelys',
+    ],
+  },
+  {
+    region: 'Rinascita',
+    version: '2.4',
+    ids: [
+      'devotees-flesh',
+      'fusion-drake',
+      'havoc-drake',
+      'spectro-drake',
+      'kerasaur',
+      'pilgrims-shell',
+      'lioness-of-glory',
+      'nightmare-kelpie',
+    ],
+  },
+  {
+    region: 'Rinascita',
+    version: '2.5',
+    ids: [
+      'reminiscence-fenrico',
+      'nightmare-hecate',
+      'nightmare-tambourinist',
+      'nightmare-glacio-predator',
+      'nightmare-havoc-warrior',
+    ],
+  },
+  {
+    region: 'Rinascita',
+    version: '2.6',
+    ids: [
+      'the-false-sovereign',
+      'lady-of-the-sea',
+      'corrosaurus',
+      'nightmare-aero-predator',
+      'nightmare-electro-predator',
+      'nightmare-violet-feathered-heron',
+      'nightmare-chirpuff',
+      'nightmare-gulpuff',
+      'nightmare-cyan-feathered-heron',
+    ],
+  },
+  {
+    region: 'Rinascita',
+    version: '2.7',
+    ids: [
+      'reminiscence-threnodian-leviathan',
+      'nightmare-viridblaze-saurian',
+      'nightmare-baby-viridblaze-saurian',
+      'nightmare-baby-roseshroom',
+    ],
+  },
+  {
+    region: 'Black Shores',
+    version: '2.8',
+    ids: [
+      'nightmare-tick-tack',
+      'nightmare-dwarf-cassowary',
+      'nightmare-roseshroom',
+    ],
+  },
+  {
+    region: 'Lahai-Roi',
+    version: '3.0',
+    ids: [
+      'hyvatia',
+      'reactor-husk',
+      'twin-nova-nebulous-cannon',
+      'twin-nova-collapsar-blade',
+      'flora-reindeer',
+      'mining-reindeer',
+      'ironhoof',
+      'sabercat-reaver',
+      'sabercat-prowler',
+      'spacetrek-explorer',
+      'frostbite-coleoid',
+      'windlash-coleoid',
+      'flora-drone',
+      'mining-drone',
+      'geospider-s4',
+      'zip-zap',
+      'tremor-warrior',
+    ],
+  },
+  {
+    region: 'Lahai-Roi',
+    version: '3.1',
+    ids: [
+      'sigillum',
+      'nameless-explorer',
+      'reminiscence-kronaclaw',
+      'kronablight',
+      'glommoth',
+      'iceglint-dancer',
+      'shadow-stepper',
+    ],
+  },
+  {
+    region: 'Lahai-Roi',
+    version: '3.3',
+    ids: [
+      'voidwing-moth',
+      'reminiscence-denia',
+      'reminiscence-threnodian-voidborne-construct',
+    ],
+  },
+  {
+    region: 'Lahai-Roi',
+    version: '3.4',
+    ids: ['reminiscence-nightmare-adam-smasher'],
+  },
+  {
+    region: 'Mengzhou',
+    version: '3.5',
+    ids: [
+      'aureate-picket',
+      'porcelain-picket',
+      'stone-picket',
+      'fog-lionarch-body',
+      'fog-lionarch-head',
+      'fog-lionarch',
+      'forbidden-bastion',
+      'kernel-puppet-anger',
+      'kernel-puppet-fright',
+      'kernel-puppet-grief',
+      'kernel-puppet-joy',
+      'kernel-puppet-reflection',
+      'kernel-puppet-worry',
+      'smiter',
+      'smolder',
+      'myriad-snare-rustfire-chassis',
+      'thousand-puppet-pavilion',
+    ],
+  },
+  {
+    region: 'Mengzhou',
+    version: '3.6',
+    ids: ['calamity-effigy'],
+  },
+  {
+    region: 'Mengzhou',
+    version: '3.7',
+    ids: [
+      'bloomburst-puppet',
+      'jade-nether-serpent',
+      'formrender',
+      'skywatch-lancer',
+      'soulfrayer',
+      'reminiscence-suhsin-the-inevitable',
+    ],
+  },
+];
+
+const ECHO_METADATA = Object.fromEntries(
+  ECHO_METADATA_GROUPS.flatMap(({ region, version, ids }) =>
+    ids.map((id) => [id, { region, version }])
+  )
+);
+
+async function loadExistingMetadata() {
+  const existingEchoMeta = new Map();
+  const existingSonataVersion = new Map();
+  try {
+    const raw = JSON.parse(await fs.readFile(ECHOES_JSON_PATH, 'utf8'));
+    if (Array.isArray(raw)) {
+      for (const e of raw) {
+        if (e?.id) {
+          existingEchoMeta.set(e.id, {
+            region: e.region || '',
+            version: e.version || '',
+          });
+        }
+      }
+    }
+  } catch {
+    // No existing echoes.json yet
+  }
+  try {
+    const raw = JSON.parse(await fs.readFile(SONATA_JSON_PATH, 'utf8'));
+    if (Array.isArray(raw)) {
+      for (const s of raw) {
+        if (s?.id && s.version) {
+          existingSonataVersion.set(s.id, s.version);
+        }
+      }
+    }
+  } catch {
+    // No existing sonata-sets.json yet
+  }
+  return { existingEchoMeta, existingSonataVersion };
+}
+
+function resolveEchoElements(id, scrapedElement) {
+  const override = ELEMENT_OVERRIDES[id];
+  if (Array.isArray(override) && override.length > 0) {
+    for (const el of override) {
+      if (!VALID_ELEMENTS.has(el)) {
+        throw new Error(`Invalid element override "${el}" for Echo "${id}"`);
+      }
+    }
+    return [...override];
+  }
+  return [scrapedElement];
+}
+
+function resolveEchoMeta(id, existingEchoMeta) {
+  const curated = ECHO_METADATA[id];
+  const fallback = existingEchoMeta.get(id);
+  return {
+    region: curated?.region || fallback?.region || '',
+    version: curated?.version || fallback?.version || '',
+  };
+}
+
+function resolveSonataVersion(id, existingSonataVersion) {
+  return SONATA_VERSIONS[id] || existingSonataVersion.get(id) || '';
+}
+
+async function applyMetadataOffline() {
+  const [echoesRaw, sonatasRaw] = await Promise.all([
+    fs.readFile(ECHOES_JSON_PATH, 'utf8'),
+    fs.readFile(SONATA_JSON_PATH, 'utf8'),
+  ]);
+  const existingEchoes = JSON.parse(echoesRaw);
+  const existingSonatas = JSON.parse(sonatasRaw);
+  const { existingEchoMeta, existingSonataVersion } = await loadExistingMetadata();
+
+  const updatedEchoes = existingEchoes.map((e) => {
+    const elements = resolveEchoElements(e.id, e.element);
+    const meta = resolveEchoMeta(e.id, existingEchoMeta);
+    return {
+      id: e.id,
+      name: e.name,
+      cost: e.cost,
+      class: e.class,
+      element: elements[0],
+      elements,
+      sonataSets: e.sonataSets,
+      region: meta.region,
+      version: meta.version,
+      image: e.image,
+      ...(e.isNightmare ? { isNightmare: true } : {}),
+      ...(e.variantOf ? { variantOf: e.variantOf } : {}),
+    };
+  });
+
+  const updatedSonatas = existingSonatas.map((s) => ({
+    ...s,
+    version: resolveSonataVersion(s.id, existingSonataVersion),
+  }));
+
+  await Promise.all([
+    fs.writeFile(ECHOES_JSON_PATH, `${JSON.stringify(updatedEchoes, null, 2)}\n`, 'utf8'),
+    fs.writeFile(SONATA_JSON_PATH, `${JSON.stringify(updatedSonatas, null, 2)}\n`, 'utf8'),
+  ]);
+
+  console.log(
+    `[scrape] Applied offline overrides & metadata to ${updatedEchoes.length} Echoes and ${updatedSonatas.length} Sonata sets.`
+  );
+}
 
 const RARITY_MAP = {
   0: { cost: 1, class: 'Common' },
@@ -430,10 +887,17 @@ function selectPlayableEchoes(rawEchoes, wutheringNameSet, includeNightmare = fa
 }
 
 async function main() {
+  if (process.argv.includes('--apply-metadata')) {
+    await applyMetadataOffline();
+    return;
+  }
+
   const forceImages = process.argv.includes('--force-images');
   const forceDetails = process.argv.includes('--force-details');
   const excludeNightmare = process.argv.includes('--exclude-nightmare');
   const includeNightmare = !excludeNightmare;
+
+  const { existingEchoMeta, existingSonataVersion } = await loadExistingMetadata();
 
   await Promise.all([
     fs.mkdir(WUTHERING_DETAIL_CACHE, { recursive: true }),
@@ -479,7 +943,7 @@ async function main() {
           },
           icon: `/images/sonata/${slug}.webp`,
           accentColor: deriveAccentColor(fg),
-          version: '',
+          version: resolveSonataVersion(slug, existingSonataVersion),
           ...(pieceBonus ? { pieceBonus } : {}),
         };
         sonataById.set(slug, { data: setObj, sourceIcon: fg.Icon, sourceId: fg.Id });
@@ -639,6 +1103,9 @@ async function main() {
       }
     }
 
+    const elements = resolveEchoElements(id, element);
+    const meta = resolveEchoMeta(id, existingEchoMeta);
+
     const echoObj = {
       id,
       name: {
@@ -647,10 +1114,11 @@ async function main() {
       },
       cost: rarityInfo.cost,
       class: rarityInfo.class,
-      element,
+      element: elements[0],
+      elements,
       sonataSets: sonataSetIds,
-      region: '',
-      version: '',
+      region: meta.region,
+      version: meta.version,
       image: `/images/echoes/${id}.webp`,
       ...(isNightmare ? { isNightmare: true } : {}),
       ...(variantOf ? { variantOf } : {}),
@@ -771,11 +1239,15 @@ async function main() {
   const byCost = {};
   const byClass = {};
   const byElement = {};
+  const byRegion = {};
+  const byVersion = {};
   const bySonataCount = {};
   for (const e of finalEchoes) {
     byCost[e.cost] = (byCost[e.cost] || 0) + 1;
     byClass[e.class] = (byClass[e.class] || 0) + 1;
     byElement[e.element] = (byElement[e.element] || 0) + 1;
+    byRegion[e.region || '(empty)'] = (byRegion[e.region || '(empty)'] || 0) + 1;
+    byVersion[e.version || '(empty)'] = (byVersion[e.version || '(empty)'] || 0) + 1;
     bySonataCount[e.sonataSets.length] = (bySonataCount[e.sonataSets.length] || 0) + 1;
   }
 
@@ -800,6 +1272,8 @@ async function main() {
   console.log(`Cost distribution:                    ${JSON.stringify(byCost)}`);
   console.log(`Class distribution:                   ${JSON.stringify(byClass)}`);
   console.log(`Element distribution (from ability):  ${JSON.stringify(byElement)}`);
+  console.log(`Region distribution:                  ${JSON.stringify(byRegion)}`);
+  console.log(`Version distribution:                 ${JSON.stringify(byVersion)}`);
   console.log(`Sonata count per Echo:                ${JSON.stringify(bySonataCount)}`);
   console.log('\n--- Element & Cross-Check Audit ---');
   console.log(`  - Element from wuthering.gg text:   ${detailAudit.sourceWg}`);

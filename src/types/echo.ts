@@ -11,6 +11,13 @@ export type EchoElement =
   | 'Havoc'
   | 'Physical';
 
+export type EchoRegion =
+  | 'Huanglong'
+  | 'Black Shores'
+  | 'Rinascita'
+  | 'Lahai-Roi'
+  | 'Mengzhou';
+
 export type LocalizedText = {
   en: string;
   id: string;
@@ -30,7 +37,10 @@ export interface EchoItem {
   name: LocalizedText;
   cost: 1 | 3 | 4;
   class: EchoClass;
+  /** Primary damage element (always equals `elements[0]`). Kept for backwards compatibility. */
   element: EchoElement;
+  /** All dealt damage elements (e.g. `['Glacio', 'Aero']` for Nightmare: Kelpie). */
+  elements: EchoElement[];
   sonataSets: string[];
   region: string;
   version: string;

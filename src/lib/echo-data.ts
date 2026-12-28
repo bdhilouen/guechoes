@@ -1,6 +1,6 @@
 import echoesRaw from '../data/echoes.json';
 import sonataSetsRaw from '../data/sonata-sets.json';
-import type { EchoItem, SonataSet } from '../types/echo';
+import type { EchoElement, EchoItem, SonataSet } from '../types/echo';
 
 export const echoes = echoesRaw as EchoItem[];
 export const sonataSets = sonataSetsRaw as SonataSet[];
@@ -11,6 +11,52 @@ export const sonataById = new Map<string, SonataSet>(sonataSets.map((s) => [s.id
 export const regularEchoes = echoes.filter((e) => !e.isNightmare);
 export const regularBossEchoes = regularEchoes.filter((e) => e.cost === 4);
 export const bossEchoes = echoes.filter((e) => e.cost === 4);
+
+/**
+ * Returns all damage elements dealt by an Echo (supports dual-element Echoes
+ * such as Nightmare: Kelpie `['Glacio', 'Aero']` while falling back to `[echo.element]`).
+ */
+export function getEchoElements(echo: Pick<EchoItem, 'element' | 'elements'>): EchoElement[] {
+  return Array.isArray(echo.elements) && echo.elements.length > 0 ? echo.elements : [echo.element];
+}
+
+/**
+ * Formats an Echo's element(s) for display (e.g. `"Glacio / Aero"` or `"Fusion"`).
+ */
+export function formatEchoElements(
+  echo: Pick<EchoItem, 'element' | 'elements'>,
+  separator = ' / '
+): string {
+  return getEchoElements(echo).join(separator);
+}
+
+function parseVersionParts(version: string): number[] {
+  if (!version) return [];
+  return version
+    .trim()
+    .split('.')
+    .map((part) => {
+      const n = Number.parseInt(part, 10);
+      return Number.isFinite(n) ? n : 0;
+    });
+}
+
+/**
+ * Compares two Wuthering Waves patch version strings numerically (e.g. `"1.1"`, `"2.0"`, `"2.10"`).
+ * Returns `-1` if `a < b`, `0` if `a === b`, or `1` if `a > b`.
+ */
+export function compareVersions(a: string, b: string): -1 | 0 | 1 {
+  const partsA = parseVersionParts(a);
+  const partsB = parseVersionParts(b);
+  const maxLen = Math.max(partsA.length, partsB.length);
+  for (let i = 0; i < maxLen; i++) {
+    const numA = partsA[i] ?? 0;
+    const numB = partsB[i] ?? 0;
+    if (numA < numB) return -1;
+    if (numA > numB) return 1;
+  }
+  return 0;
+}
 
 /**
  * Returns a new Fisher-Yates shuffled copy of the given array.
