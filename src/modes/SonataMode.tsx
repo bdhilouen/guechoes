@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EchoArtwork } from '../components/EchoArtwork';
 import { dictionaries, getLocalizedText } from '../i18n';
 import {
+  bossEchoes,
   createShuffleBag,
-  regularBossEchoes,
-  regularEchoes,
+  echoes,
   sonataById,
   sonataSets,
 } from '../lib/echo-data';
@@ -29,7 +29,7 @@ interface SonataModeProps {
 }
 
 function getPoolForDifficulty(difficulty: SonataDifficulty): EchoItem[] {
-  return difficulty === 'easy' ? regularBossEchoes : regularEchoes;
+  return difficulty === 'easy' ? bossEchoes : echoes;
 }
 
 export default function SonataMode({
@@ -177,14 +177,24 @@ export default function SonataMode({
     resetRun(difficulty, target?.id);
   }, [difficulty, resetRun, target?.id]);
 
-  // Enter advances to next Echo or restarts after game over (avoiding hijacking header/nav buttons)
+  // Enter advances to next Echo or restarts after game over (armed in next task
+  // so pressing Enter on the Submit button never leaks straight into Next/Restart)
   useEffect(() => {
     if (phase === 'playing') return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat || event.isComposing) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key !== 'Enter') return;
       const activeEl = document.activeElement;
-      if (activeEl instanceof HTMLButtonElement) return;
+      if (
+        (activeEl instanceof HTMLButtonElement && !activeEl.disabled) ||
+        activeEl instanceof HTMLAnchorElement ||
+        activeEl instanceof HTMLInputElement ||
+        activeEl instanceof HTMLTextAreaElement ||
+        activeEl instanceof HTMLSelectElement
+      ) {
+        return;
+      }
 
       if (phase === 'round-clear') {
         event.preventDefault();
@@ -194,8 +204,17 @@ export default function SonataMode({
         handleRestart();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    let armed = false;
+    const armTimer = window.setTimeout(() => {
+      armed = true;
+      window.addEventListener('keydown', onKeyDown);
+    }, 0);
+    return () => {
+      window.clearTimeout(armTimer);
+      if (armed) {
+        window.removeEventListener('keydown', onKeyDown);
+      }
+    };
   }, [handleNext, handleRestart, phase]);
 
   if (!target) return null;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EchoArtwork } from '../components/EchoArtwork';
 import { dictionaries, getLocalizedText } from '../i18n';
-import { createShuffleBag, regularEchoes, sonataById } from '../lib/echo-data';
+import { createShuffleBag, echoes, sonataById } from '../lib/echo-data';
 import { preloadImage } from '../lib/image-preload';
 import { buildMcRound, getDifficultyTier } from '../lib/quiz-mc';
 import { loadMcStats, saveMcStats, type StreakStats } from '../lib/storage';
@@ -23,8 +23,8 @@ export default function MultipleChoiceMode({
   const t = dictionaries[locale];
   const copy = t.mc;
 
-  // Keep Nightmare variants out of the active pool for now (data stays preserved in echoes.json)
-  const pool = regularEchoes;
+  // Include all Echoes (regular + Nightmare variants)
+  const pool = echoes;
 
   const [bag, setBag] = useState<EchoItem[]>(() => createShuffleBag(pool));
   const [bagIndex, setBagIndex] = useState(0);
@@ -125,24 +125,55 @@ export default function MultipleChoiceMode({
     setPhase('playing');
   }, [pool, target?.id]);
 
-  // Keyboard shortcuts: 1-4 to pick an option, Enter to restart after game over
+  // Keyboard shortcuts: 1-4 to pick an option while playing
   useEffect(() => {
+    if (phase !== 'playing') return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat || event.isComposing) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (phase === 'playing') {
-        const idx = ['1', '2', '3', '4'].indexOf(event.key);
-        if (idx !== -1 && options[idx]) {
-          event.preventDefault();
-          handleSelect(options[idx].id);
-        }
-      } else if (phase === 'gameover' && event.key === 'Enter') {
+      const idx = ['1', '2', '3', '4'].indexOf(event.key);
+      if (idx !== -1 && options[idx]) {
         event.preventDefault();
-        handleRestart();
+        handleSelect(options[idx].id);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleRestart, handleSelect, options, phase]);
+  }, [handleSelect, options, phase]);
+
+  // Global Enter shortcut to restart after game over (armed in next task so an
+  // Enter press on a focused answer button never leaks straight into restart)
+  useEffect(() => {
+    if (phase !== 'gameover') return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat || event.isComposing) return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'Enter') return;
+      const activeEl = document.activeElement;
+      if (
+        (activeEl instanceof HTMLButtonElement && !activeEl.disabled) ||
+        activeEl instanceof HTMLAnchorElement ||
+        activeEl instanceof HTMLInputElement ||
+        activeEl instanceof HTMLTextAreaElement ||
+        activeEl instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      event.preventDefault();
+      handleRestart();
+    };
+    let armed = false;
+    const armTimer = window.setTimeout(() => {
+      armed = true;
+      window.addEventListener('keydown', onKeyDown);
+    }, 0);
+    return () => {
+      window.clearTimeout(armTimer);
+      if (armed) {
+        window.removeEventListener('keydown', onKeyDown);
+      }
+    };
+  }, [handleRestart, phase]);
 
   if (!target) return null;
 
