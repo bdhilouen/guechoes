@@ -9,6 +9,7 @@ export const echoById = new Map<string, EchoItem>(echoes.map((e) => [e.id, e]));
 export const sonataById = new Map<string, SonataSet>(sonataSets.map((s) => [s.id, s]));
 
 export const regularEchoes = echoes.filter((e) => !e.isNightmare);
+export const regularBossEchoes = regularEchoes.filter((e) => e.cost === 4);
 export const bossEchoes = echoes.filter((e) => e.cost === 4);
 
 /**

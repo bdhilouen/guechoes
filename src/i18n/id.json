@@ -9,6 +9,7 @@
     "modesLabel": "Mode kuis",
     "play": "Main",
     "bestStreak": "Streak terbaik",
+    "bestScore": "Skor terbaik",
     "upcomingHeading": "Mode berikutnya",
     "soon": "Segera"
   },
@@ -18,10 +19,12 @@
       "description": "Tebak setiap Echo dari empat nama. Satu salah mengakhiri streak."
     },
     "autocomplete": {
-      "title": "Tebak gambar"
+      "title": "Tebak gambar",
+      "description": "Ketik nama Echo dari gambarnya. Typo dimaafkan; satu salah mengakhiri streak."
     },
     "sonata": {
-      "title": "Tebak Sonata set"
+      "title": "Tebak Sonata set",
+      "description": "Pilih Sonata set milik tiap Echo. Mudah khusus boss; Sulit semua Echo."
     },
     "wordle": {
       "title": "Echo Wordle"
@@ -48,6 +51,33 @@
     "newBest": "Rekor baru",
     "cost": "Cost",
     "playAgain": "Main lagi"
+  },
+  "ac": {
+    "inputLabel": "Nama Echo",
+    "placeholder": "Ketik nama Echo...",
+    "suggestionsLabel": "Saran Echo",
+    "noMatches": "Tidak ada Echo yang cocok",
+    "keyboardHint": "Gunakan ↑/↓ dan Enter untuk kirim",
+    "giveUp": "Menyerah"
+  },
+  "sonata": {
+    "difficultyLabel": "Tingkat kesulitan",
+    "difficulties": {
+      "easy": "Mudah",
+      "hard": "Sulit"
+    },
+    "prompt": "Sonata set apa milik Echo ini?",
+    "ruleHint": "Pilih hingga {max}. Salah pilih mengakhiri streak.",
+    "gridLabel": "Daftar Sonata set",
+    "selectedCount": "Dipilih {selected} / {max}",
+    "limitReached": "Maksimal {max} dipilih",
+    "score": "Skor",
+    "points": "poin",
+    "submit": "Kirim",
+    "nextEcho": "Echo berikutnya",
+    "perfect": "Sempurna",
+    "missed": "Terlewat",
+    "keyboardHintNext": "Tekan Enter untuk lanjut"
   },
   "footer": "Proyek fan-made non-komersial. Aset Wuthering Waves milik Kuro Games."
 }

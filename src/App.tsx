@@ -1,17 +1,36 @@
 import { lazy, Suspense, useState } from 'react';
 import { dictionaries } from './i18n';
 import { regularEchoes } from './lib/echo-data';
-import { loadLocale, loadMcStats, saveLocale, type StreakStats } from './lib/storage';
+import {
+  loadAcStats,
+  loadLocale,
+  loadMcStats,
+  loadSonataStats,
+  saveLocale,
+  type SonataDifficulty,
+  type SonataStats,
+  type StreakStats,
+} from './lib/storage';
 import type { Locale, QuizModeId } from './types/echo';
 
 const MultipleChoiceMode = lazy(() => import('./modes/MultipleChoiceMode'));
+const AutocompleteMode = lazy(() => import('./modes/AutocompleteMode'));
+const SonataMode = lazy(() => import('./modes/SonataMode'));
 
-const UPCOMING_MODES = ['autocomplete', 'sonata', 'wordle'] as const;
+const UPCOMING_MODES = ['wordle'] as const;
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() => loadLocale());
   const [activeMode, setActiveMode] = useState<QuizModeId | null>(null);
   const [mcStats, setMcStats] = useState<StreakStats>(() => loadMcStats());
+  const [acStats, setAcStats] = useState<StreakStats>(() => loadAcStats());
+  const [sonataEasyStats, setSonataEasyStats] = useState<SonataStats>(() =>
+    loadSonataStats('easy')
+  );
+  const [sonataHardStats, setSonataHardStats] = useState<SonataStats>(() =>
+    loadSonataStats('hard')
+  );
+
   const t = dictionaries[locale];
 
   const handleToggleLocale = (next: Locale) => {
@@ -19,9 +38,29 @@ export default function App() {
     saveLocale(next);
   };
 
+  const handleSonataStatsChange = (
+    difficulty: SonataDifficulty,
+    nextStats: SonataStats
+  ) => {
+    if (difficulty === 'easy') {
+      setSonataEasyStats(nextStats);
+    } else {
+      setSonataHardStats(nextStats);
+    }
+  };
+
   const introText = t.home.introTemplate.replace(
     '{count}',
     String(regularEchoes.length)
+  );
+
+  const loadingFallback = (
+    <p
+      className="type-label"
+      style={{ paddingBlock: 'var(--space-xl)', color: 'var(--color-muted)' }}
+    >
+      {t.status.loading}
+    </p>
   );
 
   return (
@@ -62,27 +101,34 @@ export default function App() {
       <main className="site-main">
         <div className="app-container">
           {activeMode === 'multiple-choice' ? (
-            <Suspense
-              fallback={
-                <p
-                  className="type-label"
-                  style={{ paddingBlock: 'var(--space-xl)', color: 'var(--color-muted)' }}
-                >
-                  {t.status.loading}
-                </p>
-              }
-            >
+            <Suspense fallback={loadingFallback}>
               <MultipleChoiceMode
                 locale={locale}
                 onBack={() => setActiveMode(null)}
                 onStatsChange={setMcStats}
               />
             </Suspense>
+          ) : activeMode === 'autocomplete' ? (
+            <Suspense fallback={loadingFallback}>
+              <AutocompleteMode
+                locale={locale}
+                onBack={() => setActiveMode(null)}
+                onStatsChange={setAcStats}
+              />
+            </Suspense>
+          ) : activeMode === 'sonata' ? (
+            <Suspense fallback={loadingFallback}>
+              <SonataMode
+                locale={locale}
+                onBack={() => setActiveMode(null)}
+                onStatsChange={handleSonataStatsChange}
+              />
+            </Suspense>
           ) : (
             <div className="home-page">
               <h1 className="home-intro type-display">{introText}</h1>
 
-              <section aria-label={t.home.modesLabel}>
+              <section aria-label={t.home.modesLabel} className="playable-modes-list">
                 <div className="featured-mode-row">
                   <div className="featured-mode-info">
                     <h2 className="type-title" style={{ margin: 0 }}>
@@ -102,6 +148,61 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setActiveMode('multiple-choice')}
+                    className="btn-primary featured-mode-cta type-title focus-ring"
+                  >
+                    {t.home.play}
+                  </button>
+                </div>
+
+                <div className="featured-mode-row">
+                  <div className="featured-mode-info">
+                    <h2 className="type-title" style={{ margin: 0 }}>
+                      {t.modes.autocomplete.title}
+                    </h2>
+                    <p className="featured-mode-desc type-body">
+                      {t.modes.autocomplete.description}
+                    </p>
+                    <p className="featured-mode-streak type-label tabular-nums-strict">
+                      {t.home.bestStreak}{' '}
+                      <span className="featured-mode-streak-value">
+                        {acStats.bestStreak}
+                      </span>
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveMode('autocomplete')}
+                    className="btn-primary featured-mode-cta type-title focus-ring"
+                  >
+                    {t.home.play}
+                  </button>
+                </div>
+
+                <div className="featured-mode-row">
+                  <div className="featured-mode-info">
+                    <h2 className="type-title" style={{ margin: 0 }}>
+                      {t.modes.sonata.title}
+                    </h2>
+                    <p className="featured-mode-desc type-body">
+                      {t.modes.sonata.description}
+                    </p>
+                    <p className="featured-mode-streak type-label tabular-nums-strict">
+                      {t.home.bestScore}{' '}
+                      <span className="featured-mode-streak-value">
+                        {sonataEasyStats.bestScore}
+                      </span>{' '}
+                      ({t.sonata.difficulties.easy}) ·{' '}
+                      <span className="featured-mode-streak-value">
+                        {sonataHardStats.bestScore}
+                      </span>{' '}
+                      ({t.sonata.difficulties.hard})
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveMode('sonata')}
                     className="btn-primary featured-mode-cta type-title focus-ring"
                   >
                     {t.home.play}

@@ -238,8 +238,13 @@
   transition: opacity var(--motion-state-duration) var(--motion-state-easing);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   opacity: 0.9;
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 /* Secondary plain text button/link (Back, Retry) */
@@ -291,6 +296,12 @@
   margin: 0;
   max-width: 640px;
   color: var(--color-on-surface);
+}
+
+.playable-modes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
 .featured-mode-row {
@@ -668,6 +679,292 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-md);
+}
+
+/* Mode 3: Autocomplete combobox */
+.ac-combobox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.ac-input {
+  width: 100%;
+  height: var(--answer-row-height);
+  padding: 0 var(--space-md);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  transition: border-color var(--motion-state-duration) var(--motion-state-easing);
+}
+
+.ac-input::placeholder {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  color: var(--color-muted);
+}
+
+.ac-input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.ac-listbox {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-sm);
+  border-top: 1px solid var(--color-line);
+}
+
+.ac-option {
+  min-height: var(--hit-min);
+  padding: 8px var(--space-md);
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-on-surface);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-state-duration) var(--motion-state-easing),
+    border-color var(--motion-state-duration) var(--motion-state-easing),
+    color var(--motion-state-duration) var(--motion-state-easing);
+}
+
+.ac-option:last-child {
+  border-bottom: 0;
+}
+
+.ac-option.is-active {
+  background-color: var(--color-surface-hover);
+  border-left-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.ac-empty {
+  padding: 12px var(--space-md);
+  color: var(--color-muted);
+}
+
+.ac-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.ac-giveup-btn {
+  flex-shrink: 0;
+}
+
+/* Mode 4: Guess Sonata set */
+.sonata-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.sonata-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sonata-echo-frame {
+  width: min(100%, 30vh);
+  max-width: 240px;
+}
+
+@media (min-width: 900px) {
+  .sonata-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .sonata-left-col {
+    position: sticky;
+    top: var(--space-md);
+  }
+
+  .sonata-echo-frame {
+    width: 100%;
+    max-width: 260px;
+    margin-inline: 0;
+  }
+}
+
+.sonata-echo-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.sonata-echo-name {
+  margin: 0;
+  color: var(--color-on-surface);
+  overflow-wrap: anywhere;
+}
+
+.sonata-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sonata-selection-meta {
+  margin: 0;
+  color: var(--color-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.sonata-limit-notice {
+  color: var(--color-primary);
+}
+
+.sonata-action-btn {
+  width: 100%;
+}
+
+.sonata-result-line {
+  margin: 0;
+  color: var(--color-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sonata-status-missed {
+  color: var(--color-primary);
+}
+
+.sonata-answer-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sonata-result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.sonata-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sonata-grid-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.sonata-rule-hint {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.sonata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+  .sonata-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sonata-tile {
+  width: 100%;
+  min-height: var(--hit-min);
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-state-duration) var(--motion-state-easing),
+    border-color var(--motion-state-duration) var(--motion-state-easing),
+    color var(--motion-state-duration) var(--motion-state-easing);
+}
+
+.sonata-tile:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+}
+
+.sonata-tile:disabled {
+  cursor: default;
+}
+
+.sonata-tile.is-selected {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-primary);
+}
+
+.sonata-tile.is-correct {
+  border-color: var(--color-success);
+  color: var(--color-on-surface);
+}
+
+.sonata-tile.is-missed {
+  border-color: var(--color-primary);
+  color: var(--color-on-surface);
+}
+
+.sonata-tile.is-wrong {
+  border-color: var(--color-error);
+  color: var(--color-on-surface);
+}
+
+.sonata-tile.is-dimmed {
+  color: var(--color-muted);
+}
+
+.sonata-tile-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: opacity var(--motion-state-duration) var(--motion-state-easing);
+}
+
+.sonata-tile.is-dimmed .sonata-tile-icon {
+  opacity: 0.45;
+}
+
+.sonata-tile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sonata-tile-name {
+  overflow-wrap: anywhere;
+}
+
+.sonata-tile-status {
+  line-height: 1.2;
 }
 
 .sr-only {

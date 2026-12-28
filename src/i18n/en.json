@@ -9,6 +9,7 @@
     "modesLabel": "Quiz modes",
     "play": "Play",
     "bestStreak": "Best streak",
+    "bestScore": "Best score",
     "upcomingHeading": "Coming next",
     "soon": "Soon"
   },
@@ -18,10 +19,12 @@
       "description": "Identify each Echo from four names. One miss ends the run."
     },
     "autocomplete": {
-      "title": "Guess by image"
+      "title": "Guess by image",
+      "description": "Type each Echo's name from its artwork. Typos are forgiven; one miss ends the run."
     },
     "sonata": {
-      "title": "Guess Sonata set"
+      "title": "Guess Sonata set",
+      "description": "Pick every Sonata set the Echo belongs to. Easy uses bosses; Hard uses all Echoes."
     },
     "wordle": {
       "title": "Echo Wordle"
@@ -48,6 +51,33 @@
     "newBest": "New best",
     "cost": "Cost",
     "playAgain": "Play again"
+  },
+  "ac": {
+    "inputLabel": "Echo name",
+    "placeholder": "Type an Echo name...",
+    "suggestionsLabel": "Echo suggestions",
+    "noMatches": "No matching Echo",
+    "keyboardHint": "Use ↑/↓ and Enter to submit",
+    "giveUp": "Give up"
+  },
+  "sonata": {
+    "difficultyLabel": "Difficulty",
+    "difficulties": {
+      "easy": "Easy",
+      "hard": "Hard"
+    },
+    "prompt": "Which Sonata sets does this Echo belong to?",
+    "ruleHint": "Pick up to {max}. Any wrong pick ends the run.",
+    "gridLabel": "Sonata sets",
+    "selectedCount": "Selected {selected} / {max}",
+    "limitReached": "Max {max} selected",
+    "score": "Score",
+    "points": "pts",
+    "submit": "Submit",
+    "nextEcho": "Next Echo",
+    "perfect": "Perfect",
+    "missed": "Missed",
+    "keyboardHintNext": "Press Enter for next Echo"
   },
   "footer": "Fan-made non-commercial project. Wuthering Waves assets belong to Kuro Games."
 }
