@@ -180,22 +180,42 @@ export default function AutocompleteMode({
     setPhase('playing');
   }, [pool, target?.id]);
 
-  // Global Enter shortcut to restart after game over
+  // Global Enter shortcut to restart after game over (armed in next task so the
+  // Enter keydown that submitted a wrong guess or activated Give up never leaks into restart)
   useEffect(() => {
     if (phase !== 'gameover') return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat || event.isComposing) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        handleRestart();
+      if (event.key !== 'Enter') return;
+      const activeEl = document.activeElement;
+      if (
+        (activeEl instanceof HTMLButtonElement && !activeEl.disabled) ||
+        activeEl instanceof HTMLAnchorElement ||
+        activeEl instanceof HTMLInputElement ||
+        activeEl instanceof HTMLTextAreaElement ||
+        activeEl instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      event.preventDefault();
+      handleRestart();
+    };
+    let armed = false;
+    const armTimer = window.setTimeout(() => {
+      armed = true;
+      window.addEventListener('keydown', onKeyDown);
+    }, 0);
+    return () => {
+      window.clearTimeout(armTimer);
+      if (armed) {
+        window.removeEventListener('keydown', onKeyDown);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleRestart, phase]);
 
   const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (phase !== 'playing') return;
+    if (phase !== 'playing' || event.nativeEvent.isComposing) return;
 
     if (event.key === 'ArrowDown') {
       if (suggestions.length === 0) return;
@@ -226,6 +246,9 @@ export default function AutocompleteMode({
 
     if (event.key === 'Enter') {
       event.preventDefault();
+      event.stopPropagation();
+      event.nativeEvent.stopImmediatePropagation();
+      if (event.repeat) return;
       if (activeIndex >= 0 && suggestions[activeIndex]) {
         submitGuess(suggestions[activeIndex]);
         return;

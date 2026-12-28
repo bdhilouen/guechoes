@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { dictionaries } from './i18n';
-import { regularEchoes } from './lib/echo-data';
+import { echoes } from './lib/echo-data';
 import {
   loadAcStats,
   loadLocale,
@@ -24,6 +24,8 @@ export default function App() {
   const [activeMode, setActiveMode] = useState<QuizModeId | null>(null);
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollYRef = useRef(0);
+  const scrollAnchorYRef = useRef(0);
+  const scrollDirRef = useRef<1 | -1 | 0>(0);
   const [mcStats, setMcStats] = useState<StreakStats>(() => loadMcStats());
   const [acStats, setAcStats] = useState<StreakStats>(() => loadAcStats());
   const [sonataEasyStats, setSonataEasyStats] = useState<SonataStats>(() =>
@@ -36,26 +38,48 @@ export default function App() {
   const t = dictionaries[locale];
 
   // Auto-hide header when scrolling down on mobile, reveal on scroll up
+  // Uses directional hysteresis (>=24px) so minor layout reflows don't jitter the header
   useEffect(() => {
     setHeaderHidden(false);
-    lastScrollYRef.current = window.scrollY;
+    const initialY = Math.max(0, window.scrollY);
+    lastScrollYRef.current = initialY;
+    scrollAnchorYRef.current = initialY;
+    scrollDirRef.current = 0;
 
     const handleScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
       if (window.innerWidth >= 900) {
         setHeaderHidden(false);
-        lastScrollYRef.current = window.scrollY;
+        lastScrollYRef.current = currentY;
+        scrollAnchorYRef.current = currentY;
+        scrollDirRef.current = 0;
         return;
       }
 
-      const currentY = Math.max(0, window.scrollY);
-      const delta = currentY - lastScrollYRef.current;
-
       if (currentY <= 8) {
         setHeaderHidden(false);
-      } else if (delta > 8 && currentY > 56) {
+        lastScrollYRef.current = currentY;
+        scrollAnchorYRef.current = currentY;
+        scrollDirRef.current = 0;
+        return;
+      }
+
+      const step = currentY - lastScrollYRef.current;
+      if (step === 0) return;
+
+      const dir: 1 | -1 = step > 0 ? 1 : -1;
+      if (dir !== scrollDirRef.current) {
+        scrollDirRef.current = dir;
+        scrollAnchorYRef.current = lastScrollYRef.current;
+      }
+
+      const travel = currentY - scrollAnchorYRef.current;
+      if (travel >= 24 && currentY > 72) {
         setHeaderHidden(true);
-      } else if (delta < -8) {
+        scrollAnchorYRef.current = currentY;
+      } else if (travel <= -24) {
         setHeaderHidden(false);
+        scrollAnchorYRef.current = currentY;
       }
 
       lastScrollYRef.current = currentY;
@@ -83,7 +107,7 @@ export default function App() {
 
   const introText = t.home.introTemplate.replace(
     '{count}',
-    String(regularEchoes.length)
+    String(echoes.length)
   );
 
   const loadingFallback = (
