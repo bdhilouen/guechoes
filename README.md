@@ -8,10 +8,10 @@ UI copy supports English (default) and Indonesian.
 
 All four quiz modes are playable and draw from all **187** Echoes (161 regular + 26 Nightmare variants):
 
-- **Echodle** — Daily attribute-deduction challenge. Guess today's secret Echo using Cost, Class, Element (including dual-element support), Sonata set(s), Region, and Version clues. Deterministic local-date rotation with zero monthly duplicates and a 7-day cross-month cooldown, opt-in Silhouette & Name Clue hints, spoiler-free share grid (EN/ID), daily streak tracking, and local midnight countdown.
+- **Echodle** — Daily Echo deduction challenge. Guess today's secret Echo using Cost, Class, Attribute, Sonata sets, Region, and Version clues. Deterministic local-date rotation with zero monthly duplicates and a 7-day cross-month cooldown, opt-in Silhouette & Name Clue hints, spoiler-free share grid (EN/ID), daily streak tracking, and local midnight countdown.
 - **Multiple choice** — Endless streak over all 187 Echoes with smart distractors, keyboard shortcuts (`1–4`, `Enter`), and local best streak tracking.
 - **Guess by image** — Endless streak over all 187 Echoes with typo-tolerant `Fuse.js` autocomplete, keyboard navigation (`↑`/`↓`, `Enter`, `Escape`), and alias support.
-- **Guess Sonata set** — Endless streak with accumulated score across Easy mode (all 44 Cost-4 bosses, including Nightmare bosses) and Hard mode (all 187 Echoes).
+- **Guess Sonata set** — Endless streak with accumulated score across Easy mode (all 44 Cost-4 bosses) and Hard mode (all 187 Echoes).
 
 ## Stack
 
@@ -67,7 +67,7 @@ Dataset is generated once via `scripts/scrape-echoes.mjs` by reconciling:
 - [encore.moe](https://encore.moe/) API for Echo catalog, Sonata groups, and WebP icons
 - [wuthering.gg](https://wuthering.gg/echos) for playable Echo reconciliation, Echo Ability damage attributes (elements), and live Sonata sets
 
-Currently stored: **187** Echoes (161 regular + 26 Nightmare variants marked with `isNightmare: true`, full `region` and debut `version` metadata, and `elements[]` supporting dual-element Echoes such as `Nightmare: Kelpie` with `Glacio / Aero`) and **37** Sonata sets with debut `version`.
+Currently stored: **187** Echoes (161 regular + 26 Nightmare variants marked with `isNightmare: true`, full `region` and debut `version` metadata, and `attributes[]` supporting dual-attribute Echoes such as `Nightmare: Kelpie` with `Glacio / Aero`) and **37** Sonata sets with debut `version`.
 
 ## Docs
 

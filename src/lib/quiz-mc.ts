@@ -95,7 +95,7 @@ export function traitScore(candidate: EchoItem, target: EchoItem): number {
   let score = 0;
   if (candidate.class === target.class) score += 4;
   if (candidate.cost === target.cost) score += 3;
-  if (candidate.element === target.element) score += 2;
+  if (candidate.attribute === target.attribute) score += 2;
   if (candidate.region && candidate.region === target.region) score += 1;
   if (candidate.sonataSets.some((s) => target.sonataSets.includes(s))) score += 2;
   return score;
@@ -124,7 +124,7 @@ export function getDifficultyTier(streak: number): DifficultyTier {
  *   when siblings exist, e.g. Chop Chop + Chop Chop: Leftless or Heron + Heron).
  * - Caps same-family distractors at MAX 2 (target + 1 or 2 similar, never 4/4 identical names).
  * - Fills the remaining 1–2 slots with trait-matched Echoes from DIFFERENT name families
- *   (same class/cost/element/sonata), keeping choices cohesive rather than random.
+ *   (same class/cost/attribute/sonata), keeping choices cohesive rather than random.
  */
 export function pickDistractors(
   target: EchoItem,
@@ -188,7 +188,7 @@ export function pickDistractors(
   }
 
   // 2) Fill remaining slots strictly from OTHER name families when possible (prevents 4x Chop Chop!)
-  //    Prefer same Class / Cost / Element / Sonata so they still feel intentionally matched.
+  //    Prefer same Class / Cost / Attribute / Sonata so they still feel intentionally matched.
   const remainingOtherFamily = analyzed
     .filter((a) => !pickedIds.has(a.echo.id) && !a.strongFamily)
     .sort((a, b) => b.traitScore - a.traitScore || b.nameScore - a.nameScore);

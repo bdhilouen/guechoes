@@ -1,7 +1,13 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { dictionaries } from './i18n';
 import { echoes } from './lib/echo-data';
 import { getLocalDateStr, shiftDateStr } from './lib/quiz-wordle';
+import {
+  getCurrentRoute,
+  getModePath,
+  navigateTo,
+  type ParsedRoute,
+} from './lib/router';
 import {
   getEffectiveDailyStreak,
   loadAcStats,
@@ -25,7 +31,8 @@ const EchoEncyclopedia = lazy(() => import('./components/EchoEncyclopedia'));
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() => loadLocale());
-  const [activeMode, setActiveMode] = useState<AppView | null>(null);
+  const [route, setRoute] = useState<ParsedRoute>(() => getCurrentRoute());
+  const activeMode: AppView | null = route.view;
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollYRef = useRef(0);
   const scrollAnchorYRef = useRef(0);
@@ -43,6 +50,21 @@ export default function App() {
   );
 
   const t = dictionaries[locale];
+
+  const handleNavigate = useCallback((url: string, replace = false) => {
+    navigateTo(url, replace);
+    setRoute(getCurrentRoute());
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  // Keep React state in sync with browser Back / Forward buttons
+  useEffect(() => {
+    const handlePopState = () => {
+      setRoute(getCurrentRoute());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Auto-hide header when scrolling down on mobile, reveal on scroll up
   // Uses directional hysteresis (>=24px) so minor layout reflows don't jitter the header
@@ -146,7 +168,7 @@ export default function App() {
         <div className="app-container site-header-inner">
           <button
             type="button"
-            onClick={() => setActiveMode(null)}
+            onClick={() => handleNavigate('/')}
             className="wordmark-btn type-title focus-ring"
           >
             {t.appName}
@@ -156,8 +178,8 @@ export default function App() {
             <button
               type="button"
               onClick={() =>
-                setActiveMode((prev) =>
-                  prev === 'encyclopedia' ? null : 'encyclopedia'
+                handleNavigate(
+                  activeMode === 'encyclopedia' ? '/' : '/encyclopedia'
                 )
               }
               aria-pressed={activeMode === 'encyclopedia'}
@@ -192,42 +214,46 @@ export default function App() {
 
       <main className="site-main">
         <div className="app-container">
-          {activeMode === 'encyclopedia' ? (
+          {route.view === 'encyclopedia' ? (
             <Suspense fallback={loadingFallback}>
               <EchoEncyclopedia
                 locale={locale}
-                onBack={() => setActiveMode(null)}
+                routeTab={route.tab}
+                routeEchoId={route.echoId}
+                routeSonataFilter={route.sonataFilter}
+                onNavigate={handleNavigate}
+                onBack={() => handleNavigate('/')}
               />
             </Suspense>
-          ) : activeMode === 'wordle' ? (
+          ) : route.view === 'wordle' ? (
             <Suspense fallback={loadingFallback}>
               <WordleMode
                 locale={locale}
-                onBack={() => setActiveMode(null)}
+                onBack={() => handleNavigate('/')}
                 onStorageChange={setDailyStorage}
               />
             </Suspense>
-          ) : activeMode === 'multiple-choice' ? (
+          ) : route.view === 'multiple-choice' ? (
             <Suspense fallback={loadingFallback}>
               <MultipleChoiceMode
                 locale={locale}
-                onBack={() => setActiveMode(null)}
+                onBack={() => handleNavigate('/')}
                 onStatsChange={setMcStats}
               />
             </Suspense>
-          ) : activeMode === 'autocomplete' ? (
+          ) : route.view === 'autocomplete' ? (
             <Suspense fallback={loadingFallback}>
               <AutocompleteMode
                 locale={locale}
-                onBack={() => setActiveMode(null)}
+                onBack={() => handleNavigate('/')}
                 onStatsChange={setAcStats}
               />
             </Suspense>
-          ) : activeMode === 'sonata' ? (
+          ) : route.view === 'sonata' ? (
             <Suspense fallback={loadingFallback}>
               <SonataMode
                 locale={locale}
-                onBack={() => setActiveMode(null)}
+                onBack={() => handleNavigate('/')}
                 onStatsChange={handleSonataStatsChange}
               />
             </Suspense>
@@ -280,7 +306,7 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={() => setActiveMode('wordle')}
+                    onClick={() => handleNavigate(getModePath('wordle'))}
                     className="btn-primary featured-mode-cta type-title focus-ring"
                   >
                     {isDailyFinishedToday ? t.home.view : t.home.play}
@@ -305,7 +331,7 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={() => setActiveMode('multiple-choice')}
+                    onClick={() => handleNavigate(getModePath('multiple-choice'))}
                     className="btn-primary featured-mode-cta type-title focus-ring"
                   >
                     {t.home.play}
@@ -330,7 +356,7 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={() => setActiveMode('autocomplete')}
+                    onClick={() => handleNavigate(getModePath('autocomplete'))}
                     className="btn-primary featured-mode-cta type-title focus-ring"
                   >
                     {t.home.play}
@@ -360,7 +386,7 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={() => setActiveMode('sonata')}
+                    onClick={() => handleNavigate(getModePath('sonata'))}
                     className="btn-primary featured-mode-cta type-title focus-ring"
                   >
                     {t.home.play}
@@ -374,7 +400,7 @@ export default function App() {
               >
                 <button
                   type="button"
-                  onClick={() => setActiveMode('encyclopedia')}
+                  onClick={() => handleNavigate('/encyclopedia')}
                   aria-label={t.home.echoCtaLead}
                   className="home-echo-cta focus-ring"
                 >

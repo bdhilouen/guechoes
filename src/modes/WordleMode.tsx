@@ -4,7 +4,7 @@ import { dictionaries, getLocalizedText } from '../i18n';
 import {
   echoById,
   echoes,
-  formatEchoElements,
+  formatEchoAttributes,
   sonataById,
 } from '../lib/echo-data';
 import { createEchoSearchIndex } from '../lib/quiz-search';
@@ -879,7 +879,7 @@ export default function WordleMode({
               <p className="type-title wordle-result-echo-name">{targetName}</p>
               <p className="wordle-result-meta type-label">
                 {shared.cost} {target.cost} · {target.class} ·{' '}
-                {formatEchoElements(target)} · {target.region} · {target.version}
+                {formatEchoAttributes(target)} · {target.region} · {target.version}
               </p>
             </div>
 
@@ -934,7 +934,7 @@ export default function WordleMode({
               {copy.columns.class}
             </span>
             <span role="columnheader" className="type-label">
-              {copy.columns.element}
+              {copy.columns.attribute}
             </span>
             <span role="columnheader" className="type-label">
               {copy.columns.sonata}
@@ -950,7 +950,7 @@ export default function WordleMode({
           <div className="wordle-rows" role="rowgroup">
             {guessRows.map(({ guess, guessNum, comparison }) => {
               const guessName = getLocalizedText(guess.name, locale);
-              const elementText = formatEchoElements(guess);
+              const attributeText = formatEchoAttributes(guess);
               const guessSonatas = guess.sonataSets
                 .map((id) => sonataById.get(id))
                 .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -1040,28 +1040,28 @@ export default function WordleMode({
                   <div
                     role="cell"
                     aria-label={formatCellAria(
-                      copy.columns.element,
-                      elementText,
-                      comparison.elements
+                      copy.columns.attribute,
+                      attributeText,
+                      comparison.attributes
                     )}
-                    className={`wordle-cell wordle-cell-element ${getCellStateClass(
-                      comparison.elements
+                    className={`wordle-cell wordle-cell-attribute ${getCellStateClass(
+                      comparison.attributes
                     )}`}
                   >
                     <span className="wordle-cell-label type-label">
-                      {copy.columns.element}
+                      {copy.columns.attribute}
                     </span>
                     <div className="wordle-cell-content">
                       <span className="wordle-cell-text type-label">
-                        {elementText}
+                        {attributeText}
                       </span>
                       <span
                         aria-hidden="true"
                         className={`wordle-cell-symbol ${getSymbolClass(
-                          comparison.elements
+                          comparison.attributes
                         )}`}
                       >
-                        {CELL_SYMBOL[comparison.elements]}
+                        {CELL_SYMBOL[comparison.attributes]}
                       </span>
                     </div>
                   </div>

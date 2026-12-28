@@ -3,28 +3,32 @@ import { EchoArtwork } from './EchoArtwork';
 import { dictionaries, getLocalizedText } from '../i18n';
 import {
   compareVersions,
+  ECHO_ATTRIBUTES,
   ECHO_CLASSES,
-  ECHO_ELEMENTS,
   echoById,
   echoes,
   echoesBySonata,
   echoRegions,
   echoVersions,
-  formatEchoElements,
-  getEchoElements,
+  formatEchoAttributes,
+  getEchoAttributes,
   nightmareVariantsByBaseId,
   sonataById,
   sonataSets,
 } from '../lib/echo-data';
 import { createEchoSearchIndex, normalizeQuery } from '../lib/quiz-search';
-import type { EchoClass, EchoElement, EchoItem, Locale } from '../types/echo';
+import { getEncyclopediaPath, type EncyclopediaTab } from '../lib/router';
+import type { EchoAttribute, EchoClass, EchoItem, Locale } from '../types/echo';
 
 interface EchoEncyclopediaProps {
   locale: Locale;
+  routeTab: EncyclopediaTab;
+  routeEchoId: string | null;
+  routeSonataFilter: string | null;
+  onNavigate: (url: string, replace?: boolean) => void;
   onBack: () => void;
 }
 
-type EncyclopediaTab = 'echoes' | 'sonatas';
 type VariantFilter = 'all' | 'regular' | 'nightmare';
 type SortKey =
   | 'name-asc'
@@ -38,28 +42,39 @@ const COST_OPTIONS: Array<1 | 3 | 4> = [1, 3, 4];
 
 export default function EchoEncyclopedia({
   locale,
+  routeTab,
+  routeEchoId,
+  routeSonataFilter,
+  onNavigate,
   onBack,
 }: EchoEncyclopediaProps) {
   const t = dictionaries[locale];
   const copy = t.encyclopedia;
   const shared = t.mc;
 
-  const [tab, setTab] = useState<EncyclopediaTab>('echoes');
-  const [selectedEchoId, setSelectedEchoId] = useState<string | null>(null);
+  const tab: EncyclopediaTab = routeTab;
+  const selectedEchoId: string | null = routeEchoId;
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [query, setQuery] = useState('');
   const [costFilter, setCostFilter] = useState<'all' | '1' | '3' | '4'>('all');
   const [classFilter, setClassFilter] = useState<'all' | EchoClass>('all');
-  const [elementFilter, setElementFilter] = useState<'all' | EchoElement>('all');
+  const [attributeFilter, setAttributeFilter] = useState<'all' | EchoAttribute>('all');
   const [regionFilter, setRegionFilter] = useState<string>('all');
-  const [sonataFilter, setSonataFilter] = useState<string>('all');
+  const [sonataFilter, setSonataFilter] = useState<string>(
+    routeSonataFilter ?? 'all'
+  );
   const [versionFilter, setVersionFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<VariantFilter>('all');
   const [sortBy, setSortBy] = useState<SortKey>('name-asc');
 
   const [sonataQuery, setSonataQuery] = useState('');
   const savedScrollYRef = useRef(0);
+
+  // Sync Sonata filter when URL query (?sonata=...) changes via navigation or browser Back/Forward
+  useEffect(() => {
+    setSonataFilter(routeSonataFilter ?? 'all');
+  }, [routeSonataFilter]);
 
   const searchIndex = useMemo(
     () => createEchoSearchIndex(echoes, locale),
@@ -80,7 +95,7 @@ export default function EchoEncyclopedia({
     let count = 0;
     if (costFilter !== 'all') count++;
     if (classFilter !== 'all') count++;
-    if (elementFilter !== 'all') count++;
+    if (attributeFilter !== 'all') count++;
     if (regionFilter !== 'all') count++;
     if (sonataFilter !== 'all') count++;
     if (versionFilter !== 'all') count++;
@@ -89,7 +104,7 @@ export default function EchoEncyclopedia({
   }, [
     classFilter,
     costFilter,
-    elementFilter,
+    attributeFilter,
     regionFilter,
     sonataFilter,
     typeFilter,
@@ -108,8 +123,8 @@ export default function EchoEncyclopedia({
       if (costFilter !== 'all' && String(echo.cost) !== costFilter) return false;
       if (classFilter !== 'all' && echo.class !== classFilter) return false;
       if (
-        elementFilter !== 'all' &&
-        !getEchoElements(echo).includes(elementFilter)
+        attributeFilter !== 'all' &&
+        !getEchoAttributes(echo).includes(attributeFilter)
       ) {
         return false;
       }
@@ -149,7 +164,7 @@ export default function EchoEncyclopedia({
   }, [
     classFilter,
     costFilter,
-    elementFilter,
+    attributeFilter,
     locale,
     query,
     regionFilter,
@@ -179,42 +194,47 @@ export default function EchoEncyclopedia({
     setQuery('');
     setCostFilter('all');
     setClassFilter('all');
-    setElementFilter('all');
+    setAttributeFilter('all');
     setRegionFilter('all');
     setSonataFilter('all');
     setVersionFilter('all');
     setTypeFilter('all');
     setSortBy('name-asc');
+    if (routeSonataFilter) {
+      onNavigate('/encyclopedia', true);
+    }
   };
 
-  const openEchoDetail = (echoId: string, preserveScroll = true) => {
-    if (preserveScroll) {
+  const openEchoDetail = (echoId: string, options?: { replace?: boolean }) => {
+    if (!options?.replace) {
       savedScrollYRef.current = window.scrollY;
     }
-    setSelectedEchoId(echoId);
-    window.scrollTo({ top: 0 });
+    onNavigate(getEncyclopediaPath({ echoId }), Boolean(options?.replace));
   };
 
   const closeEchoDetail = useCallback(() => {
-    setSelectedEchoId(null);
+    onNavigate(
+      getEncyclopediaPath({
+        tab: 'echoes',
+        sonataFilter: routeSonataFilter,
+      })
+    );
     const y = savedScrollYRef.current;
     window.requestAnimationFrame(() => {
       window.scrollTo({ top: y });
     });
-  }, []);
+  }, [onNavigate, routeSonataFilter]);
 
   const jumpToSonataFilter = (sonataId: string) => {
     setQuery('');
     setCostFilter('all');
     setClassFilter('all');
-    setElementFilter('all');
+    setAttributeFilter('all');
     setRegionFilter('all');
     setVersionFilter('all');
     setTypeFilter('all');
     setSonataFilter(sonataId);
-    setSelectedEchoId(null);
-    setTab('echoes');
-    window.scrollTo({ top: 0 });
+    onNavigate(getEncyclopediaPath({ tab: 'echoes', sonataFilter: sonataId }));
   };
 
   // Escape closes the detail view back to the grid
@@ -271,7 +291,9 @@ export default function EchoEncyclopedia({
               <button
                 type="button"
                 disabled={!prevEcho}
-                onClick={() => prevEcho && openEchoDetail(prevEcho.id, false)}
+                onClick={() =>
+                  prevEcho && openEchoDetail(prevEcho.id, { replace: true })
+                }
                 className="btn-surface enc-pager-btn type-label focus-ring"
               >
                 <span aria-hidden="true">←</span>
@@ -280,7 +302,9 @@ export default function EchoEncyclopedia({
               <button
                 type="button"
                 disabled={!nextEcho}
-                onClick={() => nextEcho && openEchoDetail(nextEcho.id, false)}
+                onClick={() =>
+                  nextEcho && openEchoDetail(nextEcho.id, { replace: true })
+                }
                 className="btn-surface enc-pager-btn type-label focus-ring"
               >
                 <span>{copy.next}</span>
@@ -328,10 +352,10 @@ export default function EchoEncyclopedia({
                 </div>
                 <div className="enc-spec-row">
                   <dt className="enc-spec-term type-label">
-                    {copy.filterElement}
+                    {copy.filterAttribute}
                   </dt>
                   <dd className="enc-spec-val type-body">
-                    {formatEchoElements(selectedEcho)}
+                    {formatEchoAttributes(selectedEcho)}
                   </dd>
                 </div>
                 <div className="enc-spec-row">
@@ -417,7 +441,7 @@ export default function EchoEncyclopedia({
                   {baseEcho && (
                     <button
                       type="button"
-                      onClick={() => openEchoDetail(baseEcho.id, false)}
+                      onClick={() => openEchoDetail(baseEcho.id)}
                       className="enc-related-row focus-ring"
                     >
                       <img
@@ -432,7 +456,7 @@ export default function EchoEncyclopedia({
                           {getLocalizedText(baseEcho.name, locale)}
                         </span>
                         <span className="enc-detail-sonata-meta type-label">
-                          {copy.baseEcho} · {formatEchoElements(baseEcho)} · v
+                          {copy.baseEcho} · {formatEchoAttributes(baseEcho)} · v
                           {baseEcho.version}
                         </span>
                       </span>
@@ -446,7 +470,7 @@ export default function EchoEncyclopedia({
                     <button
                       key={variant.id}
                       type="button"
-                      onClick={() => openEchoDetail(variant.id, false)}
+                      onClick={() => openEchoDetail(variant.id)}
                       className="enc-related-row focus-ring"
                     >
                       <img
@@ -461,7 +485,7 @@ export default function EchoEncyclopedia({
                           {getLocalizedText(variant.name, locale)}
                         </span>
                         <span className="enc-detail-sonata-meta type-label">
-                          {copy.nightmareVariant} · {formatEchoElements(variant)}{' '}
+                          {copy.nightmareVariant} · {formatEchoAttributes(variant)}{' '}
                           · v{variant.version}
                         </span>
                       </span>
@@ -500,7 +524,7 @@ export default function EchoEncyclopedia({
             type="button"
             role="tab"
             aria-selected={tab === 'echoes'}
-            onClick={() => setTab('echoes')}
+            onClick={() => onNavigate(getEncyclopediaPath({ tab: 'echoes' }))}
             className={`lang-btn enc-tab-btn type-label focus-ring tabular-nums-strict ${tab === 'echoes' ? 'is-active' : ''}`}
           >
             {copy.tabEchoes.replace('{count}', String(echoes.length))}
@@ -509,7 +533,7 @@ export default function EchoEncyclopedia({
             type="button"
             role="tab"
             aria-selected={tab === 'sonatas'}
-            onClick={() => setTab('sonatas')}
+            onClick={() => onNavigate(getEncyclopediaPath({ tab: 'sonatas' }))}
             className={`lang-btn enc-tab-btn type-label focus-ring tabular-nums-strict ${tab === 'sonatas' ? 'is-active' : ''}`}
           >
             {copy.tabSonatas.replace('{count}', String(sonataSets.length))}
@@ -603,19 +627,19 @@ export default function EchoEncyclopedia({
 
               <label className="enc-field">
                 <span className="enc-field-label type-label">
-                  {copy.filterElement}
+                  {copy.filterAttribute}
                 </span>
                 <select
-                  value={elementFilter}
+                  value={attributeFilter}
                   onChange={(e) =>
-                    setElementFilter(e.target.value as 'all' | EchoElement)
+                    setAttributeFilter(e.target.value as 'all' | EchoAttribute)
                   }
                   className="enc-select type-label focus-ring"
                 >
                   <option value="all">{copy.allOption}</option>
-                  {ECHO_ELEMENTS.map((el) => (
-                    <option key={el} value={el}>
-                      {el}
+                  {ECHO_ATTRIBUTES.map((attr) => (
+                    <option key={attr} value={attr}>
+                      {attr}
                     </option>
                   ))}
                 </select>
@@ -645,7 +669,17 @@ export default function EchoEncyclopedia({
                 </span>
                 <select
                   value={sonataFilter}
-                  onChange={(e) => setSonataFilter(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setSonataFilter(next);
+                    onNavigate(
+                      getEncyclopediaPath({
+                        tab: 'echoes',
+                        sonataFilter: next === 'all' ? null : next,
+                      }),
+                      true
+                    );
+                  }}
                   className="enc-select type-label focus-ring"
                 >
                   <option value="all">{copy.allOption}</option>
@@ -756,28 +790,24 @@ export default function EchoEncyclopedia({
                     </div>
                     <div className="enc-card-body">
                       <span className="enc-card-name type-title">{name}</span>
-                      <span className="enc-card-meta type-label tabular-nums-strict">
-                        {copy.filterCost} {echo.cost} · {echo.class}
-                      </span>
-                      <span className="enc-card-meta type-label tabular-nums-strict">
-                        {formatEchoElements(echo)} · v{echo.version}
-                      </span>
-                      <span className="enc-card-region type-label">
-                        {echo.region}
-                      </span>
-                      <div className="enc-card-sonatas">
-                        {sets.map((s) => (
-                          <img
-                            key={s.id}
-                            src={s.icon}
-                            alt={getLocalizedText(s.name, locale)}
-                            title={getLocalizedText(s.name, locale)}
-                            width={20}
-                            height={20}
-                            loading="lazy"
-                            className="enc-card-sonata-icon"
-                          />
-                        ))}
+                      <div className="enc-card-footer">
+                        <span className="enc-card-meta type-label tabular-nums-strict">
+                          {copy.filterCost} {echo.cost} · {echo.class}
+                        </span>
+                        <div className="enc-card-sonatas">
+                          {sets.map((s) => (
+                            <img
+                              key={s.id}
+                              src={s.icon}
+                              alt={getLocalizedText(s.name, locale)}
+                              title={getLocalizedText(s.name, locale)}
+                              width={18}
+                              height={18}
+                              loading="lazy"
+                              className="enc-card-sonata-icon"
+                            />
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </button>

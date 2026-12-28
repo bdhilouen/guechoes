@@ -37,7 +37,7 @@
     "allOption": "All",
     "filterCost": "Cost",
     "filterClass": "Class",
-    "filterElement": "Element",
+    "filterAttribute": "Attribute",
     "filterRegion": "Region",
     "filterSonata": "Sonata set",
     "filterVersion": "Version",
@@ -58,7 +58,7 @@
     "backToList": "Back to list",
     "previous": "Previous",
     "next": "Next",
-    "specHeading": "Attributes",
+    "specHeading": "Details",
     "sonataHeading": "Sonata sets ({count})",
     "sonataHint": "Click a set to see every Echo in it.",
     "relatedHeading": "Related variants",
@@ -73,7 +73,7 @@
   "modes": {
     "wordle": {
       "title": "Echodle",
-      "description": "Deduce today's Echo from its Cost, Class, Element, Sonata, Region, and Version."
+      "description": "Deduce today's Echo from its Cost, Class, Attribute, Sonata, Region, and Version."
     },
     "multipleChoice": {
       "title": "Multiple choice",
@@ -104,7 +104,7 @@
       "echo": "Echo",
       "cost": "Cost",
       "class": "Class",
-      "element": "Element",
+      "attribute": "Attribute",
       "sonata": "Sonata",
       "region": "Region",
       "version": "Version"

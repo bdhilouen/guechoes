@@ -1,5 +1,5 @@
 import { getLocalizedText } from '../i18n';
-import { compareVersions, getEchoElements } from './echo-data';
+import { compareVersions, getEchoAttributes } from './echo-data';
 import type { EchoItem, Locale } from '../types/echo';
 
 export const ECHODLE_EPOCH = '2026-04-20';
@@ -25,7 +25,7 @@ export interface EchoGuessComparison {
   isCorrect: boolean;
   cost: NumericState;
   class: ExactState;
-  elements: SetState;
+  attributes: SetState;
   sonataSets: SetState;
   region: ExactState;
   version: VersionState;
@@ -274,9 +274,9 @@ export function compareEchoGuess(
   const echoClass: ExactState =
     guess.class === target.class ? 'correct' : 'wrong';
 
-  const elements = compareUnorderedSets(
-    getEchoElements(guess),
-    getEchoElements(target)
+  const attributes = compareUnorderedSets(
+    getEchoAttributes(guess),
+    getEchoAttributes(target)
   );
 
   const sonataSets = compareUnorderedSets(guess.sonataSets, target.sonataSets);
@@ -299,7 +299,7 @@ export function compareEchoGuess(
     isCorrect: guess.id === target.id,
     cost,
     class: echoClass,
-    elements,
+    attributes,
     sonataSets,
     region,
     version,
@@ -378,7 +378,7 @@ export function formatShareGrid({
     return [
       SHARE_EMOJI[cmp.cost],
       SHARE_EMOJI[cmp.class],
-      SHARE_EMOJI[cmp.elements],
+      SHARE_EMOJI[cmp.attributes],
       SHARE_EMOJI[cmp.sonataSets],
       SHARE_EMOJI[cmp.region],
       SHARE_EMOJI[cmp.version],

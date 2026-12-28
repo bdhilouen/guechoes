@@ -484,15 +484,15 @@ async function applyMetadataOffline() {
   const { existingEchoMeta, existingSonataVersion } = await loadExistingMetadata();
 
   const updatedEchoes = existingEchoes.map((e) => {
-    const elements = resolveEchoElements(e.id, e.element);
+    const attributes = resolveEchoElements(e.id, e.attribute ?? e.element);
     const meta = resolveEchoMeta(e.id, existingEchoMeta);
     return {
       id: e.id,
       name: e.name,
       cost: e.cost,
       class: e.class,
-      element: elements[0],
-      elements,
+      attribute: attributes[0],
+      attributes,
       sonataSets: e.sonataSets,
       region: meta.region,
       version: meta.version,
@@ -1103,7 +1103,7 @@ async function main() {
       }
     }
 
-    const elements = resolveEchoElements(id, element);
+    const attributes = resolveEchoElements(id, element);
     const meta = resolveEchoMeta(id, existingEchoMeta);
 
     const echoObj = {
@@ -1114,8 +1114,8 @@ async function main() {
       },
       cost: rarityInfo.cost,
       class: rarityInfo.class,
-      element: elements[0],
-      elements,
+      attribute: attributes[0],
+      attributes,
       sonataSets: sonataSetIds,
       region: meta.region,
       version: meta.version,
@@ -1238,14 +1238,14 @@ async function main() {
   // Distributions
   const byCost = {};
   const byClass = {};
-  const byElement = {};
+  const byAttribute = {};
   const byRegion = {};
   const byVersion = {};
   const bySonataCount = {};
   for (const e of finalEchoes) {
     byCost[e.cost] = (byCost[e.cost] || 0) + 1;
     byClass[e.class] = (byClass[e.class] || 0) + 1;
-    byElement[e.element] = (byElement[e.element] || 0) + 1;
+    byAttribute[e.attribute] = (byAttribute[e.attribute] || 0) + 1;
     byRegion[e.region || '(empty)'] = (byRegion[e.region || '(empty)'] || 0) + 1;
     byVersion[e.version || '(empty)'] = (byVersion[e.version || '(empty)'] || 0) + 1;
     bySonataCount[e.sonataSets.length] = (bySonataCount[e.sonataSets.length] || 0) + 1;
@@ -1271,7 +1271,7 @@ async function main() {
   }
   console.log(`Cost distribution:                    ${JSON.stringify(byCost)}`);
   console.log(`Class distribution:                   ${JSON.stringify(byClass)}`);
-  console.log(`Element distribution (from ability):  ${JSON.stringify(byElement)}`);
+  console.log(`Attribute distribution (from ability): ${JSON.stringify(byAttribute)}`);
   console.log(`Region distribution:                  ${JSON.stringify(byRegion)}`);
   console.log(`Version distribution:                 ${JSON.stringify(byVersion)}`);
   console.log(`Sonata count per Echo:                ${JSON.stringify(bySonataCount)}`);

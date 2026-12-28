@@ -1500,7 +1500,7 @@
   order: 3;
 }
 
-.wordle-cell-element {
+.wordle-cell-attribute {
   grid-column: span 3;
   order: 4;
 }
@@ -1644,7 +1644,7 @@
   .wordle-cell-cost,
   .wordle-cell-class,
   .wordle-cell-version,
-  .wordle-cell-element,
+  .wordle-cell-attribute,
   .wordle-cell-region,
   .wordle-cell-sonata {
     grid-column: auto;
@@ -1685,8 +1685,7 @@
 
 /* Home encyclopedia echo-joke link */
 .home-encyclopedia-section {
-  border-top: 1px solid var(--color-line);
-  padding-top: var(--space-lg);
+  padding-top: var(--space-xs);
   padding-bottom: var(--space-sm);
   display: flex;
   justify-content: center;
@@ -1718,7 +1717,8 @@
   font-size: 17px;
   color: var(--color-muted);
   opacity: 0.78;
-  transform: translateY(-7px);
+  transform-origin: left center;
+  transform: translateY(-7px) rotate(6deg);
   transition: color var(--motion-state-duration) var(--motion-state-easing),
     opacity var(--motion-state-duration) var(--motion-state-easing);
 }
@@ -1727,7 +1727,9 @@
   font-size: 14px;
   color: var(--color-muted);
   opacity: 0.48;
-  transform: translateY(7px);
+  margin-left: -4px;
+  transform-origin: left center;
+  transform: translateY(7px) rotate(-5deg);
   transition: color var(--motion-state-duration) var(--motion-state-easing),
     opacity var(--motion-state-duration) var(--motion-state-easing);
 }
@@ -1743,12 +1745,13 @@
 
   .home-echo-repeat-1 {
     font-size: 19px;
-    transform: translateY(-8px);
+    transform: translateY(-9px) rotate(7deg);
   }
 
   .home-echo-repeat-2 {
     font-size: 15px;
-    transform: translateY(8px);
+    margin-left: -5px;
+    transform: translateY(9px) rotate(-6deg);
   }
 }
 
@@ -1954,7 +1957,7 @@
   padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 8px;
   min-width: 0;
   flex: 1 0 auto;
 }
@@ -1964,30 +1967,35 @@
   line-height: 1.15;
   color: var(--color-on-surface);
   overflow-wrap: anywhere;
-  margin-bottom: 2px;
+}
+
+.enc-card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  min-width: 0;
 }
 
 .enc-card-meta {
   color: var(--color-muted);
-  overflow-wrap: anywhere;
-}
-
-.enc-card-region {
-  color: var(--color-muted);
+  white-space: nowrap;
 }
 
 .enc-card-sonatas {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 6px;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-left: auto;
 }
 
 .enc-card-sonata-icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
 }
 

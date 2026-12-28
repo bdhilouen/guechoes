@@ -4,7 +4,7 @@ import { dictionaries, getLocalizedText } from '../i18n';
 import {
   createShuffleBag,
   echoes,
-  formatEchoElements,
+  formatEchoAttributes,
   sonataById,
 } from '../lib/echo-data';
 import { preloadImage } from '../lib/image-preload';
@@ -304,7 +304,7 @@ export default function MultipleChoiceMode({
             <div className="gameover-panel">
               <div className="gameover-meta">
                 <p className="gameover-echo-meta type-label">
-                  {copy.cost} {target.cost} · {target.class} · {formatEchoElements(target)}
+                  {copy.cost} {target.cost} · {target.class} · {formatEchoAttributes(target)}
                   {isNewBest && (
                     <>
                       {' · '}

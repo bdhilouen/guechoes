@@ -1,6 +1,6 @@
 import echoesRaw from '../data/echoes.json';
 import sonataSetsRaw from '../data/sonata-sets.json';
-import type { EchoClass, EchoElement, EchoItem, SonataSet } from '../types/echo';
+import type { EchoAttribute, EchoClass, EchoItem, SonataSet } from '../types/echo';
 
 export const echoes = echoesRaw as EchoItem[];
 export const sonataSets = sonataSetsRaw as SonataSet[];
@@ -13,7 +13,7 @@ export const regularBossEchoes = regularEchoes.filter((e) => e.cost === 4);
 export const bossEchoes = echoes.filter((e) => e.cost === 4);
 
 export const ECHO_CLASSES: EchoClass[] = ['Common', 'Elite', 'Overlord', 'Calamity'];
-export const ECHO_ELEMENTS: EchoElement[] = [
+export const ECHO_ATTRIBUTES: EchoAttribute[] = [
   'Glacio',
   'Fusion',
   'Electro',
@@ -50,21 +50,25 @@ export const echoRegions = Array.from(new Set(echoes.map((e) => e.region).filter
 );
 
 /**
- * Returns all damage elements dealt by an Echo (supports dual-element Echoes
- * such as Nightmare: Kelpie `['Glacio', 'Aero']` while falling back to `[echo.element]`).
+ * Returns all damage attributes dealt by an Echo (supports dual-attribute Echoes
+ * such as Nightmare: Kelpie `['Glacio', 'Aero']` while falling back to `[echo.attribute]`).
  */
-export function getEchoElements(echo: Pick<EchoItem, 'element' | 'elements'>): EchoElement[] {
-  return Array.isArray(echo.elements) && echo.elements.length > 0 ? echo.elements : [echo.element];
+export function getEchoAttributes(
+  echo: Pick<EchoItem, 'attribute' | 'attributes'>
+): EchoAttribute[] {
+  return Array.isArray(echo.attributes) && echo.attributes.length > 0
+    ? echo.attributes
+    : [echo.attribute];
 }
 
 /**
- * Formats an Echo's element(s) for display (e.g. `"Glacio / Aero"` or `"Fusion"`).
+ * Formats an Echo's attribute(s) for display (e.g. `"Glacio / Aero"` or `"Fusion"`).
  */
-export function formatEchoElements(
-  echo: Pick<EchoItem, 'element' | 'elements'>,
+export function formatEchoAttributes(
+  echo: Pick<EchoItem, 'attribute' | 'attributes'>,
   separator = ' / '
 ): string {
-  return getEchoElements(echo).join(separator);
+  return getEchoAttributes(echo).join(separator);
 }
 
 function parseVersionParts(version: string): number[] {

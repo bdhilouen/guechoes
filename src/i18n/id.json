@@ -37,7 +37,7 @@
     "allOption": "Semua",
     "filterCost": "Cost",
     "filterClass": "Class",
-    "filterElement": "Elemen",
+    "filterAttribute": "Attribute",
     "filterRegion": "Region",
     "filterSonata": "Sonata set",
     "filterVersion": "Versi",
@@ -58,7 +58,7 @@
     "backToList": "Kembali ke daftar",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
-    "specHeading": "Atribut",
+    "specHeading": "Detail",
     "sonataHeading": "Sonata set ({count})",
     "sonataHint": "Klik set untuk melihat semua Echo di dalamnya.",
     "relatedHeading": "Varian terkait",
@@ -73,7 +73,7 @@
   "modes": {
     "wordle": {
       "title": "Echodle",
-      "description": "Tebak Echo hari ini dari Cost, Class, Elemen, Sonata, Region, dan Versi."
+      "description": "Tebak Echo hari ini dari Cost, Class, Attribute, Sonata, Region, dan Versi."
     },
     "multipleChoice": {
       "title": "Pilihan ganda",
@@ -104,7 +104,7 @@
       "echo": "Echo",
       "cost": "Cost",
       "class": "Class",
-      "element": "Elemen",
+      "attribute": "Attribute",
       "sonata": "Sonata",
       "region": "Region",
       "version": "Versi"
