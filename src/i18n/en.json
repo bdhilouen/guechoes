@@ -8,12 +8,19 @@
     "introTemplate": "{count} Echoes. How long can you keep a streak?",
     "modesLabel": "Quiz modes",
     "play": "Play",
+    "view": "View",
     "bestStreak": "Best streak",
     "bestScore": "Best score",
-    "upcomingHeading": "Coming next",
-    "soon": "Soon"
+    "dailyStreak": "Daily streak",
+    "best": "Best",
+    "todaySolved": "Today: Solved in {count}",
+    "todayGaveUp": "Today: Gave up"
   },
   "modes": {
+    "wordle": {
+      "title": "Echodle",
+      "description": "Deduce today's Echo from its Cost, Class, Element, Sonata, Region, and Version."
+    },
     "multipleChoice": {
       "title": "Multiple choice",
       "description": "Identify each Echo from four names. One miss ends the run."
@@ -25,9 +32,69 @@
     "sonata": {
       "title": "Guess Sonata set",
       "description": "Pick every Sonata set the Echo belongs to. Easy uses bosses; Hard uses all Echoes."
+    }
+  },
+  "wordle": {
+    "heading": "Guess today's Echo",
+    "dayLabel": "Echodle #{day}",
+    "yesterday": "Yesterday: {name}",
+    "played": "Played",
+    "legend": {
+      "match": "Match",
+      "partial": "Partial",
+      "wrong": "Wrong",
+      "higher": "Higher",
+      "lower": "Lower"
     },
-    "wordle": {
-      "title": "Echo Wordle"
+    "columns": {
+      "echo": "Echo",
+      "cost": "Cost",
+      "class": "Class",
+      "element": "Element",
+      "sonata": "Sonata",
+      "region": "Region",
+      "version": "Version"
+    },
+    "cellAria": {
+      "correct": "{label} {value}, exact match",
+      "partial": "{label} {value}, partial match",
+      "wrong": "{label} {value}, wrong",
+      "higher": "{label} {value}, target is higher",
+      "lower": "{label} {value}, target is lower"
+    },
+    "inputPlaceholder": "Search an Echo to guess...",
+    "alreadyGuessed": "Already guessed",
+    "keyboardHint": "Use ↑/↓ and Enter to guess",
+    "hints": {
+      "silhouetteLocked": "Silhouette in {remaining}",
+      "showSilhouette": "Show silhouette",
+      "hideSilhouette": "Hide silhouette",
+      "silhouetteAlt": "Echo silhouette hint",
+      "nameClueLocked": "Name clue in {remaining}",
+      "showNameClue": "Show name clue",
+      "hideNameClue": "Hide name clue",
+      "initials": "Initials: {initials}",
+      "wordSingle": "1 word",
+      "wordPlural": "{count} words",
+      "variantNightmare": "Nightmare variant",
+      "variantRegular": "Regular"
+    },
+    "giveUpConfirm": "Confirm give up?",
+    "result": {
+      "solvedSingle": "Solved in 1 guess",
+      "solvedPlural": "Solved in {count} guesses",
+      "gaveUpTitle": "Better luck tomorrow",
+      "copyResult": "Copy result",
+      "copied": "Copied",
+      "copyFailed": "Copy failed",
+      "nextEchoIn": "Next Echo in {time}",
+      "newEchoAvailable": "New Echo available",
+      "loadNewEcho": "Load today's Echo"
+    },
+    "announce": {
+      "guessed": "Guess #{num}: {name}",
+      "won": "Solved! Today's Echo is {name}.",
+      "gaveUp": "Gave up. Today's Echo was {name}."
     }
   },
   "mc": {

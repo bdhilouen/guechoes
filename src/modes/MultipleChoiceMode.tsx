@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EchoArtwork } from '../components/EchoArtwork';
 import { dictionaries, getLocalizedText } from '../i18n';
-import { createShuffleBag, echoes, sonataById } from '../lib/echo-data';
+import {
+  createShuffleBag,
+  echoes,
+  formatEchoElements,
+  sonataById,
+} from '../lib/echo-data';
 import { preloadImage } from '../lib/image-preload';
 import { buildMcRound, getDifficultyTier } from '../lib/quiz-mc';
 import { loadMcStats, saveMcStats, type StreakStats } from '../lib/storage';
@@ -299,7 +304,7 @@ export default function MultipleChoiceMode({
             <div className="gameover-panel">
               <div className="gameover-meta">
                 <p className="gameover-echo-meta type-label">
-                  {copy.cost} {target.cost} · {target.class} · {target.element}
+                  {copy.cost} {target.cost} · {target.class} · {formatEchoElements(target)}
                   {isNewBest && (
                     <>
                       {' · '}

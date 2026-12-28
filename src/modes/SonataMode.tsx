@@ -5,6 +5,7 @@ import {
   bossEchoes,
   createShuffleBag,
   echoes,
+  formatEchoElements,
   sonataById,
   sonataSets,
 } from '../lib/echo-data';
@@ -392,7 +393,7 @@ export default function SonataMode({
               <div className="gameover-meta">
                 {phase === 'gameover' && (
                   <p className="gameover-echo-meta type-label">
-                    {shared.cost} {target.cost} · {target.class} · {target.element}
+                    {shared.cost} {target.cost} · {target.class} · {formatEchoElements(target)}
                   </p>
                 )}
 

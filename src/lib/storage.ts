@@ -1,12 +1,38 @@
 import type { Locale } from '../types/echo';
 
 const LOCALE_KEY = 'guechoes:locale';
+const DAILY_STORAGE_KEY = 'guechoes:daily:v1';
 const MC_STATS_KEY = 'guechoes:stats:mc:v1';
 const AC_STATS_KEY = 'guechoes:stats:ac:v1';
 const SONATA_EASY_STATS_KEY = 'guechoes:stats:sonata:easy:v1';
 const SONATA_HARD_STATS_KEY = 'guechoes:stats:sonata:hard:v1';
 
 export type SonataDifficulty = 'easy' | 'hard';
+export type DailyStatus = 'playing' | 'won' | 'gave-up';
+
+export interface DailyRevealedHints {
+  silhouette: boolean;
+  nameClue: boolean;
+}
+
+export interface DailyRunState {
+  date: string;
+  targetId: string;
+  guesses: string[];
+  status: DailyStatus;
+  revealedHints: DailyRevealedHints;
+}
+
+export interface DailyStorageV1 {
+  version: 1;
+  currentStreak: number;
+  bestStreak: number;
+  gamesPlayed: number;
+  gamesWon: number;
+  lastCompletedDate: string | null;
+  lastWonDate: string | null;
+  run: DailyRunState | null;
+}
 
 export interface StreakStats {
   bestStreak: number;
@@ -35,6 +61,160 @@ const DEFAULT_SONATA_STATS: SonataStats = {
   lastScore: 0,
   gamesPlayed: 0,
 };
+
+const DEFAULT_DAILY_STORAGE: DailyStorageV1 = {
+  version: 1,
+  currentStreak: 0,
+  bestStreak: 0,
+  gamesPlayed: 0,
+  gamesWon: 0,
+  lastCompletedDate: null,
+  lastWonDate: null,
+  run: null,
+};
+
+function isValidDailyStatus(value: unknown): value is DailyStatus {
+  return value === 'playing' || value === 'won' || value === 'gave-up';
+}
+
+function parseDailyRun(raw: unknown): DailyRunState | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const candidate = raw as Partial<DailyRunState>;
+  if (
+    typeof candidate.date !== 'string' ||
+    typeof candidate.targetId !== 'string' ||
+    !Array.isArray(candidate.guesses) ||
+    !isValidDailyStatus(candidate.status)
+  ) {
+    return null;
+  }
+
+  const guesses = candidate.guesses.filter(
+    (id): id is string => typeof id === 'string' && id.length > 0
+  );
+  const hintsRaw = candidate.revealedHints as Partial<DailyRevealedHints> | undefined;
+
+  return {
+    date: candidate.date,
+    targetId: candidate.targetId,
+    guesses,
+    status: candidate.status,
+    revealedHints: {
+      silhouette: Boolean(hintsRaw?.silhouette),
+      nameClue: Boolean(hintsRaw?.nameClue),
+    },
+  };
+}
+
+export function loadDailyStorage(): DailyStorageV1 {
+  try {
+    const raw = window.localStorage.getItem(DAILY_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_DAILY_STORAGE };
+    const parsed = JSON.parse(raw) as Partial<DailyStorageV1>;
+    return {
+      version: 1,
+      currentStreak:
+        typeof parsed.currentStreak === 'number' && parsed.currentStreak >= 0
+          ? parsed.currentStreak
+          : 0,
+      bestStreak:
+        typeof parsed.bestStreak === 'number' && parsed.bestStreak >= 0
+          ? parsed.bestStreak
+          : 0,
+      gamesPlayed:
+        typeof parsed.gamesPlayed === 'number' && parsed.gamesPlayed >= 0
+          ? parsed.gamesPlayed
+          : 0,
+      gamesWon:
+        typeof parsed.gamesWon === 'number' && parsed.gamesWon >= 0
+          ? parsed.gamesWon
+          : 0,
+      lastCompletedDate:
+        typeof parsed.lastCompletedDate === 'string'
+          ? parsed.lastCompletedDate
+          : null,
+      lastWonDate:
+        typeof parsed.lastWonDate === 'string' ? parsed.lastWonDate : null,
+      run: parseDailyRun(parsed.run),
+    };
+  } catch {
+    return { ...DEFAULT_DAILY_STORAGE };
+  }
+}
+
+export function saveDailyStorage(storage: DailyStorageV1): void {
+  try {
+    window.localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(storage));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+/**
+ * Returns the live displayed daily streak: 0 if the player missed yesterday and hasn't won today.
+ */
+export function getEffectiveDailyStreak(
+  storage: DailyStorageV1,
+  todayStr: string,
+  yesterdayStr: string
+): number {
+  if (
+    storage.lastWonDate === todayStr ||
+    storage.lastWonDate === yesterdayStr
+  ) {
+    return storage.currentStreak;
+  }
+  return 0;
+}
+
+export function recordDailyWin(
+  storage: DailyStorageV1,
+  run: DailyRunState,
+  yesterdayStr: string
+): DailyStorageV1 {
+  const completedRun: DailyRunState = {
+    ...run,
+    status: 'won',
+  };
+  if (storage.lastCompletedDate === run.date) {
+    return { ...storage, run: completedRun };
+  }
+
+  const nextStreak =
+    storage.lastWonDate === yesterdayStr ? storage.currentStreak + 1 : 1;
+
+  return {
+    ...storage,
+    currentStreak: nextStreak,
+    bestStreak: Math.max(storage.bestStreak, nextStreak),
+    gamesPlayed: storage.gamesPlayed + 1,
+    gamesWon: storage.gamesWon + 1,
+    lastCompletedDate: run.date,
+    lastWonDate: run.date,
+    run: completedRun,
+  };
+}
+
+export function recordDailyGiveUp(
+  storage: DailyStorageV1,
+  run: DailyRunState
+): DailyStorageV1 {
+  const completedRun: DailyRunState = {
+    ...run,
+    status: 'gave-up',
+  };
+  if (storage.lastCompletedDate === run.date) {
+    return { ...storage, run: completedRun };
+  }
+
+  return {
+    ...storage,
+    currentStreak: 0,
+    gamesPlayed: storage.gamesPlayed + 1,
+    lastCompletedDate: run.date,
+    run: completedRun,
+  };
+}
 
 export function loadLocale(): Locale {
   try {

@@ -1,23 +1,26 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { dictionaries } from './i18n';
 import { echoes } from './lib/echo-data';
+import { getLocalDateStr, shiftDateStr } from './lib/quiz-wordle';
 import {
+  getEffectiveDailyStreak,
   loadAcStats,
+  loadDailyStorage,
   loadLocale,
   loadMcStats,
   loadSonataStats,
   saveLocale,
+  type DailyStorageV1,
   type SonataDifficulty,
   type SonataStats,
   type StreakStats,
 } from './lib/storage';
 import type { Locale, QuizModeId } from './types/echo';
 
+const WordleMode = lazy(() => import('./modes/WordleMode'));
 const MultipleChoiceMode = lazy(() => import('./modes/MultipleChoiceMode'));
 const AutocompleteMode = lazy(() => import('./modes/AutocompleteMode'));
 const SonataMode = lazy(() => import('./modes/SonataMode'));
-
-const UPCOMING_MODES = ['wordle'] as const;
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() => loadLocale());
@@ -26,6 +29,9 @@ export default function App() {
   const lastScrollYRef = useRef(0);
   const scrollAnchorYRef = useRef(0);
   const scrollDirRef = useRef<1 | -1 | 0>(0);
+  const [dailyStorage, setDailyStorage] = useState<DailyStorageV1>(() =>
+    loadDailyStorage()
+  );
   const [mcStats, setMcStats] = useState<StreakStats>(() => loadMcStats());
   const [acStats, setAcStats] = useState<StreakStats>(() => loadAcStats());
   const [sonataEasyStats, setSonataEasyStats] = useState<SonataStats>(() =>
@@ -105,6 +111,20 @@ export default function App() {
     }
   };
 
+  const todayStr = getLocalDateStr();
+  const yesterdayStr = shiftDateStr(todayStr, -1);
+  const dailyStreak = getEffectiveDailyStreak(
+    dailyStorage,
+    todayStr,
+    yesterdayStr
+  );
+  const todayRun =
+    dailyStorage.run && dailyStorage.run.date === todayStr
+      ? dailyStorage.run
+      : null;
+  const isDailyFinishedToday =
+    todayRun?.status === 'won' || todayRun?.status === 'gave-up';
+
   const introText = t.home.introTemplate.replace(
     '{count}',
     String(echoes.length)
@@ -156,7 +176,15 @@ export default function App() {
 
       <main className="site-main">
         <div className="app-container">
-          {activeMode === 'multiple-choice' ? (
+          {activeMode === 'wordle' ? (
+            <Suspense fallback={loadingFallback}>
+              <WordleMode
+                locale={locale}
+                onBack={() => setActiveMode(null)}
+                onStorageChange={setDailyStorage}
+              />
+            </Suspense>
+          ) : activeMode === 'multiple-choice' ? (
             <Suspense fallback={loadingFallback}>
               <MultipleChoiceMode
                 locale={locale}
@@ -185,6 +213,57 @@ export default function App() {
               <h1 className="home-intro type-display">{introText}</h1>
 
               <section aria-label={t.home.modesLabel} className="playable-modes-list">
+                <div className="featured-mode-row">
+                  <div className="featured-mode-info">
+                    <h2 className="type-title" style={{ margin: 0 }}>
+                      {t.modes.wordle.title}
+                    </h2>
+                    <p className="featured-mode-desc type-body">
+                      {t.modes.wordle.description}
+                    </p>
+                    <p className="featured-mode-streak type-label tabular-nums-strict">
+                      {todayRun?.status === 'won' ? (
+                        <>
+                          {t.home.todaySolved.replace(
+                            '{count}',
+                            String(todayRun.guesses.length)
+                          )}{' '}
+                          · {t.mc.streak}{' '}
+                          <span className="featured-mode-streak-value">
+                            {dailyStreak}
+                          </span>
+                        </>
+                      ) : todayRun?.status === 'gave-up' ? (
+                        <>
+                          {t.home.todayGaveUp} · {t.home.best}{' '}
+                          <span className="featured-mode-streak-value">
+                            {dailyStorage.bestStreak}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          {t.home.dailyStreak}{' '}
+                          <span className="featured-mode-streak-value">
+                            {dailyStreak}
+                          </span>{' '}
+                          · {t.home.best}{' '}
+                          <span className="featured-mode-streak-value">
+                            {dailyStorage.bestStreak}
+                          </span>
+                        </>
+                      )}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveMode('wordle')}
+                    className="btn-primary featured-mode-cta type-title focus-ring"
+                  >
+                    {isDailyFinishedToday ? t.home.view : t.home.play}
+                  </button>
+                </div>
+
                 <div className="featured-mode-row">
                   <div className="featured-mode-info">
                     <h2 className="type-title" style={{ margin: 0 }}>
@@ -264,24 +343,6 @@ export default function App() {
                     {t.home.play}
                   </button>
                 </div>
-              </section>
-
-              <section aria-label={t.home.upcomingHeading} className="upcoming-section">
-                <h2 className="upcoming-heading type-label">
-                  {t.home.upcomingHeading}
-                </h2>
-                <ul className="upcoming-list">
-                  {UPCOMING_MODES.map((key) => (
-                    <li key={key} className="upcoming-item">
-                      <span className="upcoming-name type-body">
-                        {t.modes[key].title}
-                      </span>
-                      <span className="upcoming-status type-label">
-                        {t.home.soon}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
               </section>
             </div>
           )}

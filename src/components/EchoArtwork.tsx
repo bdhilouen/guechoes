@@ -7,6 +7,8 @@ export interface EchoArtworkProps {
   errorLabel: string;
   retryLabel: string;
   className?: string;
+  imgClassName?: string;
+  draggable?: boolean;
 }
 
 export function EchoArtwork({
@@ -16,6 +18,8 @@ export function EchoArtwork({
   errorLabel,
   retryLabel,
   className = '',
+  imgClassName = '',
+  draggable,
 }: EchoArtworkProps) {
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
   const [retryCount, setRetryCount] = useState(0);
@@ -66,9 +70,10 @@ export function EchoArtwork({
           alt={alt}
           width={440}
           height={440}
+          draggable={draggable}
           onLoad={() => setStatus('loaded')}
           onError={() => setStatus('error')}
-          className={`echo-image-img ${status === 'loaded' ? 'is-loaded' : ''}`}
+          className={`echo-image-img ${status === 'loaded' ? 'is-loaded' : ''} ${imgClassName}`.trim()}
         />
       )}
     </div>

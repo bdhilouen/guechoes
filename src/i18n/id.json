@@ -8,12 +8,19 @@
     "introTemplate": "{count} Echo. Seberapa panjang streak kamu?",
     "modesLabel": "Mode kuis",
     "play": "Main",
+    "view": "Lihat",
     "bestStreak": "Streak terbaik",
     "bestScore": "Skor terbaik",
-    "upcomingHeading": "Mode berikutnya",
-    "soon": "Segera"
+    "dailyStreak": "Streak harian",
+    "best": "Terbaik",
+    "todaySolved": "Hari ini: Berhasil dalam {count}",
+    "todayGaveUp": "Hari ini: Menyerah"
   },
   "modes": {
+    "wordle": {
+      "title": "Echodle",
+      "description": "Tebak Echo hari ini dari Cost, Class, Elemen, Sonata, Region, dan Versi."
+    },
     "multipleChoice": {
       "title": "Pilihan ganda",
       "description": "Tebak setiap Echo dari empat nama. Satu salah mengakhiri streak."
@@ -25,9 +32,69 @@
     "sonata": {
       "title": "Tebak Sonata set",
       "description": "Pilih Sonata set milik tiap Echo. Mudah khusus boss; Sulit semua Echo."
+    }
+  },
+  "wordle": {
+    "heading": "Tebak Echo hari ini",
+    "dayLabel": "Echodle #{day}",
+    "yesterday": "Kemarin: {name}",
+    "played": "Dimainkan",
+    "legend": {
+      "match": "Cocok",
+      "partial": "Sebagian",
+      "wrong": "Salah",
+      "higher": "Lebih tinggi",
+      "lower": "Lebih rendah"
     },
-    "wordle": {
-      "title": "Echo Wordle"
+    "columns": {
+      "echo": "Echo",
+      "cost": "Cost",
+      "class": "Class",
+      "element": "Elemen",
+      "sonata": "Sonata",
+      "region": "Region",
+      "version": "Versi"
+    },
+    "cellAria": {
+      "correct": "{label} {value}, cocok",
+      "partial": "{label} {value}, cocok sebagian",
+      "wrong": "{label} {value}, salah",
+      "higher": "{label} {value}, target lebih tinggi",
+      "lower": "{label} {value}, target lebih rendah"
+    },
+    "inputPlaceholder": "Cari nama Echo untuk ditebak...",
+    "alreadyGuessed": "Sudah ditebak",
+    "keyboardHint": "Gunakan ↑/↓ dan Enter untuk menebak",
+    "hints": {
+      "silhouetteLocked": "Siluet dalam {remaining}",
+      "showSilhouette": "Lihat siluet",
+      "hideSilhouette": "Sembunyikan siluet",
+      "silhouetteAlt": "Petunjuk siluet Echo",
+      "nameClueLocked": "Petunjuk nama dalam {remaining}",
+      "showNameClue": "Lihat petunjuk nama",
+      "hideNameClue": "Sembunyikan petunjuk nama",
+      "initials": "Inisial: {initials}",
+      "wordSingle": "1 kata",
+      "wordPlural": "{count} kata",
+      "variantNightmare": "Varian Nightmare",
+      "variantRegular": "Reguler"
+    },
+    "giveUpConfirm": "Yakin menyerah?",
+    "result": {
+      "solvedSingle": "Berhasil dalam 1 tebakan",
+      "solvedPlural": "Berhasil dalam {count} tebakan",
+      "gaveUpTitle": "Coba lagi besok",
+      "copyResult": "Salin hasil",
+      "copied": "Disalin",
+      "copyFailed": "Gagal menyalin",
+      "nextEchoIn": "Echo berikutnya dalam {time}",
+      "newEchoAvailable": "Echo baru tersedia",
+      "loadNewEcho": "Muat Echo hari ini"
+    },
+    "announce": {
+      "guessed": "Tebakan #{num}: {name}",
+      "won": "Berhasil! Echo hari ini adalah {name}.",
+      "gaveUp": "Menyerah. Echo hari ini adalah {name}."
     }
   },
   "mc": {
