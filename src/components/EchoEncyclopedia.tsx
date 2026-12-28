@@ -336,7 +336,7 @@ export default function EchoEncyclopedia({
             </div>
 
             <div className="enc-spec-section">
-              <h2 className="enc-section-heading type-label">
+              <h2 className="enc-section-heading type-title">
                 {copy.specHeading}
               </h2>
               <dl className="enc-spec-list">
@@ -377,7 +377,7 @@ export default function EchoEncyclopedia({
 
             <div className="enc-spec-section">
               <div className="enc-sonata-section-head">
-                <h2 className="enc-section-heading type-label">
+                <h2 className="enc-section-heading type-title">
                   {copy.sonataHeading.replace(
                     '{count}',
                     String(detailSonatas.length)
@@ -434,7 +434,7 @@ export default function EchoEncyclopedia({
 
             {(baseEcho || nightmareVariants.length > 0) && (
               <div className="enc-spec-section">
-                <h2 className="enc-section-heading type-label">
+                <h2 className="enc-section-heading type-title">
                   {copy.relatedHeading}
                 </h2>
                 <div className="enc-related-list">
@@ -881,15 +881,6 @@ export default function EchoEncyclopedia({
                         {getLocalizedText(s.name, locale)}
                       </span>
                       <span className="enc-detail-sonata-meta type-label tabular-nums-strict">
-                        {s.pieceBonus
-                          ? copy.pieceBonus.replace(
-                              '{count}',
-                              String(s.pieceBonus)
-                            )
-                          : ''}
-                        {s.pieceBonus && s.version ? ' · ' : ''}
-                        {s.version ? `v${s.version}` : ''}
-                        {' · '}
                         {countText}
                       </span>
                     </span>

@@ -2138,7 +2138,9 @@
 
 .enc-section-heading {
   margin: 0;
-  color: var(--color-muted);
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--color-on-surface);
 }
 
 .enc-sonata-section-head {

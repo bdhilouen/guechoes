@@ -13,6 +13,29 @@ All four quiz modes are playable and draw from all **187** Echoes (161 regular +
 - **Guess by image** — Endless streak over all 187 Echoes with typo-tolerant `Fuse.js` autocomplete, keyboard navigation (`↑`/`↓`, `Enter`, `Escape`), and alias support.
 - **Guess Sonata set** — Endless streak with accumulated score across Easy mode (all 44 Cost-4 bosses) and Hard mode (all 187 Echoes).
 
+## Encyclopedia
+
+A built-in reference archive for all **187** Echoes and **37** Sonata sets:
+
+- **Echoes list (`/encyclopedia`)** — Fuzzy search (`Fuse.js`), collapsible filters (`Cost`, `Class`, `Attribute`, `Region`, `Sonata set`, `Version`, `Type`, `Sort`), and compact cards showing name, `Cost · Class`, and Sonata icons.
+- **Echo detail (`/encyclopedia/:id`)** — Full artwork, complete attributes (`Cost`, `Class`, `Attribute`, `Region`, `Version`), clickable Sonata sets (`1-pc`/`3-pc`/`5-pc`, debut version, Echo count), bidirectional base/Nightmare variant links, and `Previous` / `Next` navigation.
+- **Sonata sets (`/encyclopedia/sonata`)** — Browse and search all 37 sets with Echo counts; clicking any set filters the Echoes list via `/encyclopedia?sonata=<id>`.
+
+## Routes
+
+History API routing (no router library) with `public/_redirects` for Cloudflare Pages SPA fallback:
+
+| Path | View |
+| --- | --- |
+| `/` | Home |
+| `/echodle` | Echodle (daily) |
+| `/multiple-choice` | Multiple choice |
+| `/guess-by-image` | Guess by image |
+| `/guess-sonata` | Guess Sonata set |
+| `/encyclopedia` | Echo encyclopedia (`?sonata=<id>` filter supported) |
+| `/encyclopedia/sonata` | Sonata sets index |
+| `/encyclopedia/:echoId` | Echo detail page |
+
 ## Stack
 
 - **Frontend:** React 19, TypeScript, Vite
@@ -27,16 +50,18 @@ All four quiz modes are playable and draw from all **187** Echoes (161 regular +
 guechoes/
 ├── DESIGN.md              # Visual references, layout rules, and copy guide
 ├── docs/                  # Product spec, quiz design notes, and handoff doc
-├── public/images/
-│   ├── echoes/            # 187 Echo icons (WebP with transparent alpha)
-│   └── sonata/            # 37 Sonata set icons (WebP)
+├── public/
+│   ├── _redirects         # Cloudflare Pages SPA fallback
+│   └── images/
+│       ├── echoes/        # 187 Echo icons (WebP with transparent alpha)
+│       └── sonata/        # 37 Sonata set icons (WebP)
 ├── scripts/
 │   └── scrape-echoes.mjs  # Data scraper, metadata applier & WebP downloader
 └── src/
-    ├── components/        # Shared UI components (EchoArtwork)
+    ├── components/        # EchoArtwork & EchoEncyclopedia
     ├── data/              # echoes.json & sonata-sets.json
     ├── i18n/              # EN / ID UI dictionaries
-    ├── lib/               # Data indexes, quiz logic, daily seeder, preload, storage
+    ├── lib/               # Data indexes, router, quiz logic, daily seeder, preload, storage
     ├── modes/             # Quiz mode components (lazy-loaded)
     └── types/             # Shared TypeScript types
 ```
@@ -65,7 +90,7 @@ pnpm dev
 Dataset is generated once via `scripts/scrape-echoes.mjs` by reconciling:
 
 - [encore.moe](https://encore.moe/) API for Echo catalog, Sonata groups, and WebP icons
-- [wuthering.gg](https://wuthering.gg/echos) for playable Echo reconciliation, Echo Ability damage attributes (elements), and live Sonata sets
+- [wuthering.gg](https://wuthering.gg/echos) for playable Echo reconciliation, Echo Ability damage Attributes, and live Sonata sets
 
 Currently stored: **187** Echoes (161 regular + 26 Nightmare variants marked with `isNightmare: true`, full `region` and debut `version` metadata, and `attributes[]` supporting dual-attribute Echoes such as `Nightmare: Kelpie` with `Glacio / Aero`) and **37** Sonata sets with debut `version`.
 
@@ -74,7 +99,6 @@ Currently stored: **187** Echoes (161 regular + 26 Nightmare variants marked wit
 - [DESIGN.md](DESIGN.md) — UI references, typography, layout, and tone
 - [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) — Full product specification and roadmap
 - [docs/QUIZ_DESIGN.md](docs/QUIZ_DESIGN.md) — Mechanics and balancing notes for all four modes
-- [docs/HANDOFF.md](docs/HANDOFF.md) — Current implementation status, architecture, and maintenance notes
 
 ## Disclaimer
 
