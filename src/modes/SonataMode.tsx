@@ -270,81 +270,107 @@ export default function SonataMode({
       <div className="quiz-stats-mobile">{statsLine}</div>
 
       <div className="sonata-layout">
-        {/* Left column (sticky on desktop): Echo image, Echo name, stats, actions */}
+        {/* Left column (sticky on desktop): on mobile uses display:contents so the Echo bar sticks across the entire grid */}
         <div className="sonata-left-col">
-          <EchoArtwork
-            key={`${difficulty}-${target.id}`}
-            src={target.image}
-            alt={echoName}
-            loadingLabel={shared.loadingImage}
-            errorLabel={shared.imageError}
-            retryLabel={shared.retry}
-            className="sonata-echo-frame"
-          />
+          <div className="sonata-sticky-head">
+            <EchoArtwork
+              key={`${difficulty}-${target.id}`}
+              src={target.image}
+              alt={echoName}
+              loadingLabel={shared.loadingImage}
+              errorLabel={shared.imageError}
+              retryLabel={shared.retry}
+              className="sonata-echo-frame"
+            />
 
-          <div className="sonata-echo-info">
-            <h2 className="sonata-echo-name type-title">{echoName}</h2>
-            <div className="quiz-stats-desktop">{statsLine}</div>
-          </div>
+            <div className="sonata-sticky-meta">
+              <div className="sonata-echo-info">
+                <h2 className="sonata-echo-name type-title">{echoName}</h2>
+                <div className="quiz-stats-desktop">{statsLine}</div>
+              </div>
 
-          <div aria-live="polite" className="sr-only">
-            {limitNotice && limitMessage}
-            {phase === 'round-clear' &&
-              `${lastResult?.isPerfect ? copy.perfect : shared.correct} +${lastResult?.roundScore ?? 0}`}
-            {phase === 'gameover' && shared.wrong}
-          </div>
+              <div aria-live="polite" className="sr-only">
+                {limitNotice && limitMessage}
+                {phase === 'round-clear' &&
+                  `${lastResult?.isPerfect ? copy.perfect : shared.correct} +${lastResult?.roundScore ?? 0}`}
+                {phase === 'gameover' && shared.wrong}
+              </div>
 
-          {phase === 'playing' && (
-            <div className="sonata-controls">
-              <p className="sonata-selection-meta type-label tabular-nums-strict">
-                <span>{selectedLabel}</span>
-                {limitNotice && (
-                  <span className="sonata-limit-notice">{limitMessage}</span>
-                )}
-              </p>
+              {phase === 'playing' && (
+                <div className="sonata-controls">
+                  <p className="sonata-selection-meta type-label tabular-nums-strict">
+                    <span>{selectedLabel}</span>
+                    {limitNotice && (
+                      <span className="sonata-limit-notice">{limitMessage}</span>
+                    )}
+                  </p>
 
-              <button
-                type="button"
-                disabled={selectedIds.length === 0}
-                onClick={handleSubmit}
-                className="btn-primary sonata-action-btn type-title focus-ring"
-              >
-                {copy.submit}
-              </button>
+                  <button
+                    type="button"
+                    disabled={selectedIds.length === 0}
+                    onClick={handleSubmit}
+                    className="btn-primary sonata-action-btn type-title focus-ring"
+                  >
+                    {copy.submit}
+                  </button>
+                </div>
+              )}
+
+              {showResult && lastResult && (
+                <div className="sonata-sticky-result">
+                  <p className="sonata-result-line type-label tabular-nums-strict">
+                    {phase === 'round-clear' ? (
+                      <span className="answer-status-correct">
+                        {lastResult.isPerfect ? copy.perfect : shared.correct}
+                      </span>
+                    ) : (
+                      <span className="answer-status-wrong">{shared.wrong}</span>
+                    )}
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      +{lastResult.roundScore} {copy.points}
+                    </span>
+                    {lastResult.missed > 0 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="sonata-status-missed">
+                          {lastResult.missed} {copy.missed.toLowerCase()}
+                        </span>
+                      </>
+                    )}
+                    {isNewBest && phase === 'gameover' && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="gameover-new-best">{shared.newBest}</span>
+                      </>
+                    )}
+                  </p>
+
+                  {phase === 'round-clear' ? (
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      className="btn-primary sonata-action-btn type-title focus-ring"
+                    >
+                      {copy.nextEcho}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleRestart}
+                      className="btn-primary sonata-action-btn type-title focus-ring"
+                    >
+                      {shared.playAgain}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
-          )}
+          </div>
 
           {showResult && lastResult && (
-            <div className="gameover-panel">
+            <div className="gameover-panel sonata-detail-panel">
               <div className="gameover-meta">
-                <p className="sonata-result-line type-label tabular-nums-strict">
-                  {phase === 'round-clear' ? (
-                    <span className="answer-status-correct">
-                      {lastResult.isPerfect ? copy.perfect : shared.correct}
-                    </span>
-                  ) : (
-                    <span className="answer-status-wrong">{shared.wrong}</span>
-                  )}
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    +{lastResult.roundScore} {copy.points}
-                  </span>
-                  {lastResult.missed > 0 && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="sonata-status-missed">
-                        {lastResult.missed} {copy.missed.toLowerCase()}
-                      </span>
-                    </>
-                  )}
-                  {isNewBest && phase === 'gameover' && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="gameover-new-best">{shared.newBest}</span>
-                    </>
-                  )}
-                </p>
-
                 {phase === 'gameover' && (
                   <p className="gameover-echo-meta type-label">
                     {shared.cost} {target.cost} · {target.class} · {target.element}
@@ -379,34 +405,12 @@ export default function SonataMode({
                 </div>
               </div>
 
-              <div className="sonata-result-actions">
-                {phase === 'round-clear' ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      className="btn-primary sonata-action-btn type-title focus-ring"
-                    >
-                      {copy.nextEcho}
-                    </button>
-                    <p className="keyboard-hint type-label keyboard-only-block">
-                      {copy.keyboardHintNext}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleRestart}
-                      className="btn-primary sonata-action-btn type-title focus-ring"
-                    >
-                      {shared.playAgain}
-                    </button>
-                    <p className="keyboard-hint type-label keyboard-only-block">
-                      {shared.keyboardHintRetry}
-                    </p>
-                  </>
-                )}
+              <div className="sonata-result-actions keyboard-only-block">
+                <p className="keyboard-hint type-label">
+                  {phase === 'round-clear'
+                    ? copy.keyboardHintNext
+                    : shared.keyboardHintRetry}
+                </p>
               </div>
             </div>
           )}
@@ -415,7 +419,7 @@ export default function SonataMode({
         {/* Right column: prompt + 37 Sonata grid */}
         <div className="sonata-right-col">
           <div className="sonata-grid-header">
-            <h3 className="quiz-heading type-title">{copy.prompt}</h3>
+            <h3 className="quiz-heading sonata-prompt type-title">{copy.prompt}</h3>
             <p className="sonata-rule-hint type-label">
               {copy.ruleHint.replace('{max}', String(maxSelect))}
             </p>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { dictionaries } from './i18n';
 import { regularEchoes } from './lib/echo-data';
 import {
@@ -22,6 +22,8 @@ const UPCOMING_MODES = ['wordle'] as const;
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() => loadLocale());
   const [activeMode, setActiveMode] = useState<QuizModeId | null>(null);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
   const [mcStats, setMcStats] = useState<StreakStats>(() => loadMcStats());
   const [acStats, setAcStats] = useState<StreakStats>(() => loadAcStats());
   const [sonataEasyStats, setSonataEasyStats] = useState<SonataStats>(() =>
@@ -32,6 +34,36 @@ export default function App() {
   );
 
   const t = dictionaries[locale];
+
+  // Auto-hide header when scrolling down on mobile, reveal on scroll up
+  useEffect(() => {
+    setHeaderHidden(false);
+    lastScrollYRef.current = window.scrollY;
+
+    const handleScroll = () => {
+      if (window.innerWidth >= 900) {
+        setHeaderHidden(false);
+        lastScrollYRef.current = window.scrollY;
+        return;
+      }
+
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollYRef.current;
+
+      if (currentY <= 8) {
+        setHeaderHidden(false);
+      } else if (delta > 8 && currentY > 56) {
+        setHeaderHidden(true);
+      } else if (delta < -8) {
+        setHeaderHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activeMode]);
 
   const handleToggleLocale = (next: Locale) => {
     setLocale(next);
@@ -64,7 +96,7 @@ export default function App() {
   );
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${headerHidden ? 'is-header-hidden' : ''}`}>
       <header className="site-header">
         <div className="app-container site-header-inner">
           <button
