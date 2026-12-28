@@ -23,7 +23,7 @@ A built-in reference archive for all **187** Echoes and **37** Sonata sets:
 
 ## Routes
 
-History API routing (no router library) with `public/_redirects` for Cloudflare Pages SPA fallback:
+History API routing (no router library) with `wrangler.jsonc` (`single-page-application`) for Cloudflare SPA fallback:
 
 | Path | View |
 | --- | --- |
@@ -51,7 +51,7 @@ guechoes/
 ├── DESIGN.md              # Visual references, layout rules, and copy guide
 ├── docs/                  # Product spec, quiz design notes, and handoff doc
 ├── public/
-│   ├── _redirects         # Cloudflare Pages SPA fallback
+│   ├── favicon.svg        # Site favicon
 │   └── images/
 │       ├── echoes/        # 187 Echo icons (WebP with transparent alpha)
 │       └── sonata/        # 37 Sonata set icons (WebP)
