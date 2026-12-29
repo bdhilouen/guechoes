@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { EchoArtwork } from '../components/EchoArtwork';
+import { SearchIcon } from '../components/SearchIcon';
 import { dictionaries, getLocalizedText } from '../i18n';
 import {
   createShuffleBag,
@@ -344,32 +345,35 @@ export default function AutocompleteMode({
               <label htmlFor={`${listboxId}-input`} className="sr-only">
                 {copy.inputLabel}
               </label>
-              <input
-                ref={inputRef}
-                id={`${listboxId}-input`}
-                type="text"
-                role="combobox"
-                autoComplete="off"
-                autoCorrect="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                aria-expanded={showDropdown}
-                aria-controls={listboxId}
-                aria-autocomplete="list"
-                aria-activedescendant={activeDescendantId}
-                value={query}
-                placeholder={copy.placeholder}
-                onFocus={() => {
-                  if (query.trim().length > 0) setIsOpen(true);
-                }}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setIsOpen(true);
-                  setActiveIndex(-1);
-                }}
-                onKeyDown={handleInputKeyDown}
-                className="ac-input type-title focus-ring"
-              />
+              <div className="ac-search-field">
+                <SearchIcon className="ac-search-icon" />
+                <input
+                  ref={inputRef}
+                  id={`${listboxId}-input`}
+                  type="text"
+                  role="combobox"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  aria-expanded={showDropdown}
+                  aria-controls={listboxId}
+                  aria-autocomplete="list"
+                  aria-activedescendant={activeDescendantId}
+                  value={query}
+                  placeholder={copy.placeholder}
+                  onFocus={() => {
+                    if (query.trim().length > 0) setIsOpen(true);
+                  }}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setIsOpen(true);
+                    setActiveIndex(-1);
+                  }}
+                  onKeyDown={handleInputKeyDown}
+                  className="ac-input"
+                />
+              </div>
 
               {showDropdown && (
                 <ul

@@ -15,7 +15,7 @@
     "best": "Terbaik",
     "todaySolved": "Hari ini: Berhasil dalam {count}",
     "todayGaveUp": "Hari ini: Menyerah",
-    "echoCtaLead": "Selengkapnya tentang Echo",
+    "echoCtaLead": "Selengkapnya tentang echo",
     "echoCtaEcho": "echo"
   },
   "nav": {
@@ -93,13 +93,8 @@
     "dayLabel": "Echodle #{day}",
     "yesterday": "Kemarin: {name}",
     "played": "Dimainkan",
-    "legend": {
-      "match": "Cocok",
-      "partial": "Sebagian",
-      "wrong": "Salah",
-      "higher": "Lebih tinggi",
-      "lower": "Lebih rendah"
-    },
+    "colorblindMode": "Mode buta warna",
+    "emptyPrompt": "Mulai dengan mengetik nama Echo di atas",
     "columns": {
       "echo": "Echo",
       "cost": "Cost",

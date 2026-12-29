@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { AttributeIcon } from '../components/AttributeIcon';
 import { EchoArtwork } from '../components/EchoArtwork';
+import { SearchIcon } from '../components/SearchIcon';
 import { dictionaries, getLocalizedText } from '../i18n';
 import {
   echoById,
   echoes,
   formatEchoAttributes,
+  getEchoAttributes,
   sonataById,
 } from '../lib/echo-data';
 import { createEchoSearchIndex } from '../lib/quiz-search';
@@ -26,9 +29,11 @@ import {
 } from '../lib/quiz-wordle';
 import {
   getEffectiveDailyStreak,
+  loadColorblindMode,
   loadDailyStorage,
   recordDailyGiveUp,
   recordDailyWin,
+  saveColorblindMode,
   saveDailyStorage,
   type DailyRunState,
   type DailyStorageV1,
@@ -181,6 +186,9 @@ export default function WordleMode({
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>(
     'idle'
+  );
+  const [colorblindMode, setColorblindMode] = useState<boolean>(() =>
+    loadColorblindMode()
   );
   const [announcement, setAnnouncement] = useState('');
 
@@ -376,6 +384,17 @@ export default function WordleMode({
       setSilhouetteOpen((prev) => !prev);
     }
   };
+
+  const handleToggleColorblind = () => {
+    setColorblindMode((prev) => {
+      const next = !prev;
+      saveColorblindMode(next);
+      return next;
+    });
+  };
+
+  const shouldShowSymbol = (state: CellState) =>
+    colorblindMode || state === 'higher' || state === 'lower';
 
   const handleToggleNameClue = () => {
     if (run.status !== 'playing') return;
@@ -581,15 +600,6 @@ export default function WordleMode({
         ).replace('{count}', String(guessEchoes.length))
       : copy.result.gaveUpTitle;
 
-  const wordCountText =
-    nameClue.wordCount === 1
-      ? copy.hints.wordSingle
-      : copy.hints.wordPlural.replace('{count}', String(nameClue.wordCount));
-
-  const variantText = nameClue.isNightmare
-    ? copy.hints.variantNightmare
-    : copy.hints.variantRegular;
-
   return (
     <section aria-label={t.modes.wordle.title} className="wordle-page">
       <div className="quiz-top-nav">
@@ -622,47 +632,29 @@ export default function WordleMode({
       <div className="wordle-header">
         <div className="wordle-title-row">
           <h2 className="quiz-heading type-title">{copy.heading}</h2>
-          <p className="wordle-yesterday type-label">
-            {copy.yesterday.replace('{name}', yesterdayName)}
-          </p>
+          <div className="wordle-title-meta">
+            <p className="wordle-yesterday type-label">
+              {copy.yesterday.replace('{name}', yesterdayName)}
+            </p>
+            <span aria-hidden="true" className="wordle-meta-sep">
+              ·
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={colorblindMode}
+              onClick={handleToggleColorblind}
+              className={`wordle-cb-toggle type-label focus-ring ${
+                colorblindMode ? 'is-active' : ''
+              }`}
+            >
+              <span aria-hidden="true" className="wordle-cb-track">
+                <span className="wordle-cb-thumb" />
+              </span>
+              <span>{copy.colorblindMode}</span>
+            </button>
+          </div>
         </div>
-
-        <p className="wordle-legend type-label">
-          <span className="wordle-legend-item">
-            <span aria-hidden="true" className="wordle-sym-correct">
-              ✓
-            </span>{' '}
-            {copy.legend.match}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span className="wordle-legend-item">
-            <span aria-hidden="true" className="wordle-sym-partial">
-              ~
-            </span>{' '}
-            {copy.legend.partial}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span className="wordle-legend-item">
-            <span aria-hidden="true" className="wordle-sym-wrong">
-              ✗
-            </span>{' '}
-            {copy.legend.wrong}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span className="wordle-legend-item">
-            <span aria-hidden="true" className="wordle-sym-wrong">
-              ↑
-            </span>{' '}
-            {copy.legend.higher}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span className="wordle-legend-item">
-            <span aria-hidden="true" className="wordle-sym-wrong">
-              ↓
-            </span>{' '}
-            {copy.legend.lower}
-          </span>
-        </p>
       </div>
 
       <div aria-live="polite" className="sr-only">
@@ -688,33 +680,36 @@ export default function WordleMode({
             <label htmlFor={`${listboxId}-input`} className="sr-only">
               {acCopy.inputLabel}
             </label>
-            <input
-              ref={inputRef}
-              id={`${listboxId}-input`}
-              type="text"
-              role="combobox"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              aria-expanded={showDropdown}
-              aria-controls={listboxId}
-              aria-autocomplete="list"
-              aria-activedescendant={activeDescendantId}
-              value={query}
-              placeholder={copy.inputPlaceholder}
-              onFocus={() => {
-                if (query.trim().length > 0) setIsOpen(true);
-              }}
-              onChange={(event) => {
-                clearGiveUpConfirm();
-                setQuery(event.target.value);
-                setIsOpen(true);
-                setActiveIndex(-1);
-              }}
-              onKeyDown={handleInputKeyDown}
-              className="ac-input type-title focus-ring"
-            />
+            <div className="ac-search-field">
+              <SearchIcon className="ac-search-icon" />
+              <input
+                ref={inputRef}
+                id={`${listboxId}-input`}
+                type="text"
+                role="combobox"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                aria-expanded={showDropdown}
+                aria-controls={listboxId}
+                aria-autocomplete="list"
+                aria-activedescendant={activeDescendantId}
+                value={query}
+                placeholder={copy.inputPlaceholder}
+                onFocus={() => {
+                  if (query.trim().length > 0) setIsOpen(true);
+                }}
+                onChange={(event) => {
+                  clearGiveUpConfirm();
+                  setQuery(event.target.value);
+                  setIsOpen(true);
+                  setActiveIndex(-1);
+                }}
+                onKeyDown={handleInputKeyDown}
+                className="ac-input"
+              />
+            </div>
 
             {showDropdown && (
               <ul
@@ -848,12 +843,8 @@ export default function WordleMode({
               )}
 
               {nameClueOpen && (
-                <p className="wordle-name-clue type-body">
-                  {copy.hints.initials.replace(
-                    '{initials}',
-                    nameClue.initials.join(', ')
-                  )}{' '}
-                  · {wordCountText} · {variantText}
+                <p className="wordle-name-clue wordle-name-clue-mask">
+                  {nameClue.masked}
                 </p>
               )}
             </div>
@@ -921,8 +912,16 @@ export default function WordleMode({
         </div>
       )}
 
-      {guessRows.length > 0 && (
-        <div className="wordle-board" role="table" aria-label={t.modes.wordle.title}>
+      {guessRows.length === 0 ? (
+        <div className="wordle-empty-state">
+          <p className="wordle-empty-text type-label">{copy.emptyPrompt}</p>
+        </div>
+      ) : (
+        <div
+          className={`wordle-board ${colorblindMode ? 'is-colorblind' : ''}`}
+          role="table"
+          aria-label={t.modes.wordle.title}
+        >
           <div className="wordle-header-row" role="row">
             <span role="columnheader" className="type-label">
               {copy.columns.echo}
@@ -950,6 +949,7 @@ export default function WordleMode({
           <div className="wordle-rows" role="rowgroup">
             {guessRows.map(({ guess, guessNum, comparison }) => {
               const guessName = getLocalizedText(guess.name, locale);
+              const guessAttributes = getEchoAttributes(guess);
               const attributeText = formatEchoAttributes(guess);
               const guessSonatas = guess.sonataSets
                 .map((id) => sonataById.get(id))
@@ -994,16 +994,20 @@ export default function WordleMode({
                       {copy.columns.cost}
                     </span>
                     <div className="wordle-cell-content">
-                      <span className="wordle-cell-num tabular-nums-strict">
-                        {guess.cost}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={`wordle-cell-symbol ${getSymbolClass(
-                          comparison.cost
-                        )}`}
-                      >
-                        {CELL_SYMBOL[comparison.cost]}
+                      <span className="wordle-value-anchor">
+                        <span className="wordle-cell-num tabular-nums-strict">
+                          {guess.cost}
+                        </span>
+                        {shouldShowSymbol(comparison.cost) && (
+                          <span
+                            aria-hidden="true"
+                            className={`wordle-cell-symbol ${getSymbolClass(
+                              comparison.cost
+                            )}`}
+                          >
+                            {CELL_SYMBOL[comparison.cost]}
+                          </span>
+                        )}
                       </span>
                     </div>
                   </div>
@@ -1026,14 +1030,16 @@ export default function WordleMode({
                       <span className="wordle-cell-text type-label">
                         {guess.class}
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className={`wordle-cell-symbol ${getSymbolClass(
-                          comparison.class
-                        )}`}
-                      >
-                        {CELL_SYMBOL[comparison.class]}
-                      </span>
+                      {shouldShowSymbol(comparison.class) && (
+                        <span
+                          aria-hidden="true"
+                          className={`wordle-cell-symbol ${getSymbolClass(
+                            comparison.class
+                          )}`}
+                        >
+                          {CELL_SYMBOL[comparison.class]}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -1052,17 +1058,27 @@ export default function WordleMode({
                       {copy.columns.attribute}
                     </span>
                     <div className="wordle-cell-content">
-                      <span className="wordle-cell-text type-label">
-                        {attributeText}
+                      <span className="wordle-attr-list">
+                        {guessAttributes.map((attr) => (
+                          <span key={attr} className="wordle-attr-item type-label">
+                            <AttributeIcon
+                              attribute={attr}
+                              className="wordle-attr-icon"
+                            />
+                            <span className="wordle-attr-name">{attr}</span>
+                          </span>
+                        ))}
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className={`wordle-cell-symbol ${getSymbolClass(
-                          comparison.attributes
-                        )}`}
-                      >
-                        {CELL_SYMBOL[comparison.attributes]}
-                      </span>
+                      {shouldShowSymbol(comparison.attributes) && (
+                        <span
+                          aria-hidden="true"
+                          className={`wordle-cell-symbol ${getSymbolClass(
+                            comparison.attributes
+                          )}`}
+                        >
+                          {CELL_SYMBOL[comparison.attributes]}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -1081,14 +1097,16 @@ export default function WordleMode({
                       <span className="wordle-cell-label type-label">
                         {copy.columns.sonata}
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className={`wordle-cell-symbol ${getSymbolClass(
-                          comparison.sonataSets
-                        )}`}
-                      >
-                        {CELL_SYMBOL[comparison.sonataSets]}
-                      </span>
+                      {shouldShowSymbol(comparison.sonataSets) && (
+                        <span
+                          aria-hidden="true"
+                          className={`wordle-cell-symbol ${getSymbolClass(
+                            comparison.sonataSets
+                          )}`}
+                        >
+                          {CELL_SYMBOL[comparison.sonataSets]}
+                        </span>
+                      )}
                     </div>
                     <div className="wordle-sonata-list">
                       {guessSonatas.map((s) => (
@@ -1127,14 +1145,16 @@ export default function WordleMode({
                       <span className="wordle-cell-text type-label">
                         {guess.region}
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className={`wordle-cell-symbol ${getSymbolClass(
-                          comparison.region
-                        )}`}
-                      >
-                        {CELL_SYMBOL[comparison.region]}
-                      </span>
+                      {shouldShowSymbol(comparison.region) && (
+                        <span
+                          aria-hidden="true"
+                          className={`wordle-cell-symbol ${getSymbolClass(
+                            comparison.region
+                          )}`}
+                        >
+                          {CELL_SYMBOL[comparison.region]}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -1153,16 +1173,20 @@ export default function WordleMode({
                       {copy.columns.version}
                     </span>
                     <div className="wordle-cell-content">
-                      <span className="wordle-cell-num tabular-nums-strict">
-                        {guess.version}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={`wordle-cell-symbol ${getSymbolClass(
-                          comparison.version
-                        )}`}
-                      >
-                        {CELL_SYMBOL[comparison.version]}
+                      <span className="wordle-value-anchor">
+                        <span className="wordle-cell-num tabular-nums-strict">
+                          {guess.version}
+                        </span>
+                        {shouldShowSymbol(comparison.version) && (
+                          <span
+                            aria-hidden="true"
+                            className={`wordle-cell-symbol ${getSymbolClass(
+                              comparison.version
+                            )}`}
+                          >
+                            {CELL_SYMBOL[comparison.version]}
+                          </span>
+                        )}
                       </span>
                     </div>
                   </div>

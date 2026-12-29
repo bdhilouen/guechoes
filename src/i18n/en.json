@@ -15,7 +15,7 @@
     "best": "Best",
     "todaySolved": "Today: Solved in {count}",
     "todayGaveUp": "Today: Gave up",
-    "echoCtaLead": "More about Echoes",
+    "echoCtaLead": "More about echoes",
     "echoCtaEcho": "echoes"
   },
   "nav": {
@@ -93,13 +93,8 @@
     "dayLabel": "Echodle #{day}",
     "yesterday": "Yesterday: {name}",
     "played": "Played",
-    "legend": {
-      "match": "Match",
-      "partial": "Partial",
-      "wrong": "Wrong",
-      "higher": "Higher",
-      "lower": "Lower"
-    },
+    "colorblindMode": "Colorblind mode",
+    "emptyPrompt": "Start by typing an Echo name above",
     "columns": {
       "echo": "Echo",
       "cost": "Cost",

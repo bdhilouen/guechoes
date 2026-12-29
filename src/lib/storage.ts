@@ -1,6 +1,7 @@
 import type { Locale } from '../types/echo';
 
 const LOCALE_KEY = 'guechoes:locale';
+const COLORBLIND_KEY = 'guechoes:colorblind';
 const DAILY_STORAGE_KEY = 'guechoes:daily:v1';
 const MC_STATS_KEY = 'guechoes:stats:mc:v1';
 const AC_STATS_KEY = 'guechoes:stats:ac:v1';
@@ -230,6 +231,22 @@ export function saveLocale(locale: Locale): void {
     window.localStorage.setItem(LOCALE_KEY, locale);
   } catch {
     // Ignore storage errors (e.g., private browsing quota)
+  }
+}
+
+export function loadColorblindMode(): boolean {
+  try {
+    return window.localStorage.getItem(COLORBLIND_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function saveColorblindMode(enabled: boolean): void {
+  try {
+    window.localStorage.setItem(COLORBLIND_KEY, enabled ? '1' : '0');
+  } catch {
+    // Ignore storage errors
   }
 }
 

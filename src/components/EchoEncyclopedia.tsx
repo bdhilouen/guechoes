@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EchoArtwork } from './EchoArtwork';
+import { SearchIcon } from './SearchIcon';
 import { dictionaries, getLocalizedText } from '../i18n';
 import {
   compareVersions,
@@ -550,14 +551,17 @@ export default function EchoEncyclopedia({
               <label htmlFor="enc-echo-search" className="sr-only">
                 {copy.searchLabel}
               </label>
-              <input
-                id="enc-echo-search"
-                type="search"
-                value={query}
-                placeholder={copy.searchPlaceholder}
-                onChange={(event) => setQuery(event.target.value)}
-                className="enc-search-input type-body focus-ring"
-              />
+              <div className="enc-search-field">
+                <SearchIcon className="ac-search-icon" />
+                <input
+                  id="enc-echo-search"
+                  type="search"
+                  value={query}
+                  placeholder={copy.searchPlaceholder}
+                  onChange={(event) => setQuery(event.target.value)}
+                  className="enc-search-input type-body"
+                />
+              </div>
               {query.trim().length > 0 && (
                 <button
                   type="button"
@@ -825,14 +829,17 @@ export default function EchoEncyclopedia({
               <label htmlFor="enc-sonata-search" className="sr-only">
                 {copy.sonataSearchLabel}
               </label>
-              <input
-                id="enc-sonata-search"
-                type="search"
-                value={sonataQuery}
-                placeholder={copy.sonataSearchPlaceholder}
-                onChange={(event) => setSonataQuery(event.target.value)}
-                className="enc-search-input type-body focus-ring"
-              />
+              <div className="enc-search-field">
+                <SearchIcon className="ac-search-icon" />
+                <input
+                  id="enc-sonata-search"
+                  type="search"
+                  value={sonataQuery}
+                  placeholder={copy.sonataSearchPlaceholder}
+                  onChange={(event) => setSonataQuery(event.target.value)}
+                  className="enc-search-input type-body"
+                />
+              </div>
               {sonataQuery.trim().length > 0 && (
                 <button
                   type="button"

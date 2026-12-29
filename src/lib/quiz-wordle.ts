@@ -33,6 +33,7 @@ export interface EchoGuessComparison {
 
 export interface EchoNameClue {
   initials: string[];
+  masked: string;
   wordCount: number;
   isNightmare: boolean;
 }
@@ -313,16 +314,31 @@ export function buildNameClue(echo: EchoItem, locale: Locale): EchoNameClue {
   const name = getLocalizedText(echo.name, locale).trim();
   const tokens = name.split(/\s+/);
   const initials: string[] = [];
+  const maskedTokens: string[] = [];
 
   for (const token of tokens) {
-    const match = /[A-Za-z0-9]/.exec(token);
-    if (match) {
-      initials.push(match[0].toUpperCase());
+    let seenFirst = false;
+    let masked = '';
+    for (const ch of token) {
+      if (/[A-Za-z0-9]/.test(ch)) {
+        if (!seenFirst) {
+          seenFirst = true;
+          const upper = ch.toUpperCase();
+          initials.push(upper);
+          masked += upper;
+        } else {
+          masked += '_';
+        }
+      } else {
+        masked += ch;
+      }
     }
+    maskedTokens.push(masked);
   }
 
   return {
     initials,
+    masked: maskedTokens.join(' '),
     wordCount: initials.length,
     isNightmare: Boolean(echo.isNightmare),
   };

@@ -34,6 +34,8 @@ export default function App() {
   const [route, setRoute] = useState<ParsedRoute>(() => getCurrentRoute());
   const activeMode: AppView | null = route.view;
   const [headerHidden, setHeaderHidden] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
   const lastScrollYRef = useRef(0);
   const scrollAnchorYRef = useRef(0);
   const scrollDirRef = useRef<1 | -1 | 0>(0);
@@ -118,9 +120,34 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [activeMode]);
 
+  // Close language dropdown on outside click or Escape
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        langMenuRef.current &&
+        !langMenuRef.current.contains(event.target as Node)
+      ) {
+        setLangMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLangMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [langMenuOpen]);
+
   const handleToggleLocale = (next: Locale) => {
     setLocale(next);
     saveLocale(next);
+    setLangMenuOpen(false);
   };
 
   const handleSonataStatsChange = (
@@ -175,38 +202,68 @@ export default function App() {
           </button>
 
           <div className="header-actions">
-            <button
-              type="button"
-              onClick={() =>
-                handleNavigate(
-                  activeMode === 'encyclopedia' ? '/' : '/encyclopedia'
-                )
-              }
-              aria-pressed={activeMode === 'encyclopedia'}
-              className="lang-btn header-nav-btn type-label focus-ring"
-            >
-              {t.nav.encyclopedia}
-            </button>
+            <div ref={langMenuRef} className="lang-dropdown">
+              <button
+                type="button"
+                aria-label={t.languageSwitcherLabel}
+                aria-haspopup="menu"
+                aria-expanded={langMenuOpen}
+                onClick={() => setLangMenuOpen((prev) => !prev)}
+                className="lang-btn lang-dropdown-trigger type-label focus-ring"
+              >
+                <span>{locale.toUpperCase()}</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                  className={`lang-dropdown-chevron ${
+                    langMenuOpen ? 'is-open' : ''
+                  }`}
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
 
-            <div
-              role="group"
-              aria-label={t.languageSwitcherLabel}
-              className="lang-switcher"
-            >
-              {(['en', 'id'] as const).map((code) => {
-                const active = locale === code;
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => handleToggleLocale(code)}
-                    aria-pressed={active}
-                    className="lang-btn type-label focus-ring"
-                  >
-                    {code.toUpperCase()}
-                  </button>
-                );
-              })}
+              {langMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label={t.languageSwitcherLabel}
+                  className="lang-dropdown-menu"
+                >
+                  {(
+                    [
+                      { code: 'en', label: 'English' },
+                      { code: 'id', label: 'Indonesia' },
+                    ] as const
+                  ).map(({ code, label }) => {
+                    const active = locale === code;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={active}
+                        onClick={() => handleToggleLocale(code)}
+                        className={`lang-dropdown-item type-label focus-ring ${
+                          active ? 'is-active' : ''
+                        }`}
+                      >
+                        <span>{label}</span>
+                        <span className="lang-dropdown-code">
+                          {code.toUpperCase()}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
