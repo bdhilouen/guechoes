@@ -30,7 +30,7 @@ interface EchoEncyclopediaProps {
   onBack: () => void;
 }
 
-type VariantFilter = 'all' | 'regular' | 'nightmare';
+type VariantFilter = 'all' | 'regular' | 'nightmare' | 'phantom';
 type SortKey =
   | 'name-asc'
   | 'name-desc'
@@ -70,12 +70,18 @@ export default function EchoEncyclopedia({
   const [sortBy, setSortBy] = useState<SortKey>('name-asc');
 
   const [sonataQuery, setSonataQuery] = useState('');
+  const [activePhantomId, setActivePhantomId] = useState<string | null>(null);
   const savedScrollYRef = useRef(0);
 
   // Sync Sonata filter when URL query (?sonata=...) changes via navigation or browser Back/Forward
   useEffect(() => {
     setSonataFilter(routeSonataFilter ?? 'all');
   }, [routeSonataFilter]);
+
+  // Reset active Phantom preview whenever switching to a different Echo
+  useEffect(() => {
+    setActivePhantomId(null);
+  }, [selectedEchoId]);
 
   const searchIndex = useMemo(
     () => createEchoSearchIndex(echoes, locale),
@@ -116,9 +122,27 @@ export default function EchoEncyclopedia({
 
   const filteredEchoes = useMemo(() => {
     const trimmed = query.trim();
-    const baseList = trimmed
-      ? searchIndex.search(trimmed, echoes.length)
-      : echoes;
+    let baseList: EchoItem[];
+    if (!trimmed) {
+      baseList = echoes;
+    } else {
+      const norm = normalizeQuery(trimmed);
+      if (norm === 'phantom') {
+        baseList = echoes.filter((e) => Boolean(e.phantoms?.length));
+      } else if (norm.startsWith('phantom ')) {
+        const rest = trimmed.replace(/^phantom:?\s*/i, '').trim();
+        const phantomPool = echoes.filter((e) => Boolean(e.phantoms?.length));
+        if (!rest) {
+          baseList = phantomPool;
+        } else {
+          const hits = searchIndex.search(rest, echoes.length);
+          const phantomIds = new Set(phantomPool.map((e) => e.id));
+          baseList = hits.filter((e) => phantomIds.has(e.id));
+        }
+      } else {
+        baseList = searchIndex.search(trimmed, echoes.length);
+      }
+    }
 
     const result = baseList.filter((echo) => {
       if (costFilter !== 'all' && String(echo.cost) !== costFilter) return false;
@@ -136,6 +160,7 @@ export default function EchoEncyclopedia({
       if (versionFilter !== 'all' && echo.version !== versionFilter) return false;
       if (typeFilter === 'regular' && echo.isNightmare) return false;
       if (typeFilter === 'nightmare' && !echo.isNightmare) return false;
+      if (typeFilter === 'phantom' && !echo.phantoms?.length) return false;
       return true;
     });
 
@@ -264,6 +289,20 @@ export default function EchoEncyclopedia({
       ? echoById.get(selectedEcho.variantOf) ?? null
       : null;
     const nightmareVariants = nightmareVariantsByBaseId.get(selectedEcho.id) ?? [];
+    const phantomVariants = selectedEcho.phantoms ?? [];
+    const activePhantom = activePhantomId
+      ? (phantomVariants.find((p) => p.id === activePhantomId) ?? null)
+      : null;
+    const displayedImage = activePhantom ? activePhantom.image : selectedEcho.image;
+    const displayedTitle = activePhantom
+      ? getLocalizedText(activePhantom.name, locale)
+      : detailName;
+    const skillDescription = selectedEcho.skill
+      ? getLocalizedText(selectedEcho.skill.description, locale)
+      : '';
+    const skillParagraphs = skillDescription
+      ? skillDescription.split(/\n+/).filter(Boolean)
+      : [];
 
     const currentIdx = filteredEchoes.findIndex((e) => e.id === selectedEcho.id);
     const prevEcho =
@@ -316,23 +355,57 @@ export default function EchoEncyclopedia({
         </div>
 
         <div className="enc-detail-layout">
-          <EchoArtwork
-            key={selectedEcho.id}
-            src={selectedEcho.image}
-            alt={detailName}
-            loadingLabel={shared.loadingImage}
-            errorLabel={shared.imageError}
-            retryLabel={shared.retry}
-            className="enc-detail-frame"
-          />
+          <div className="enc-detail-media">
+            <EchoArtwork
+              key={`${selectedEcho.id}-${activePhantom?.id ?? 'regular'}`}
+              src={displayedImage}
+              alt={displayedTitle}
+              loadingLabel={shared.loadingImage}
+              errorLabel={shared.imageError}
+              retryLabel={shared.retry}
+              className="enc-detail-frame"
+            />
+
+            {phantomVariants.length > 0 && (
+              <div
+                role="group"
+                aria-label={copy.appearanceLabel}
+                className="lang-switcher enc-appearance-toggle"
+              >
+                <button
+                  type="button"
+                  aria-pressed={!activePhantom}
+                  onClick={() => setActivePhantomId(null)}
+                  className="lang-btn type-label focus-ring"
+                >
+                  {copy.appearanceRegular}
+                </button>
+                {phantomVariants.map((phantom, idx) => (
+                  <button
+                    key={phantom.id}
+                    type="button"
+                    aria-pressed={activePhantom?.id === phantom.id}
+                    onClick={() => setActivePhantomId(phantom.id)}
+                    className="lang-btn type-label focus-ring"
+                  >
+                    {phantomVariants.length > 1
+                      ? `${copy.appearancePhantom} ${idx + 1}`
+                      : copy.appearancePhantom}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           <div className="enc-detail-body">
             <div className="enc-detail-header">
-              <h1 className="enc-detail-title type-display">{detailName}</h1>
+              <h1 className="enc-detail-title type-display">{displayedTitle}</h1>
               <p className="enc-detail-type type-label">
-                {selectedEcho.isNightmare
-                  ? copy.nightmareLabel
-                  : copy.regularLabel}
+                {activePhantom
+                  ? copy.phantomVariant
+                  : selectedEcho.isNightmare
+                    ? copy.nightmareLabel
+                    : copy.regularLabel}
               </p>
             </div>
 
@@ -375,6 +448,40 @@ export default function EchoEncyclopedia({
                 </div>
               </dl>
             </div>
+
+            {selectedEcho.skill && skillParagraphs.length > 0 && (
+              <div className="enc-spec-section">
+                <h2 className="enc-section-heading type-title">
+                  {copy.skillHeading}
+                </h2>
+                <div className="enc-skill-card">
+                  {selectedEcho.skill.icon && (
+                    <img
+                      src={selectedEcho.skill.icon}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="enc-skill-icon"
+                    />
+                  )}
+                  <div className="enc-skill-body">
+                    {skillParagraphs.map((paragraph, idx) => (
+                      <p key={idx} className="enc-skill-desc type-body">
+                        {paragraph}
+                      </p>
+                    ))}
+                    {selectedEcho.skill.cooldown > 0 && (
+                      <p className="enc-skill-cd type-label tabular-nums-strict">
+                        {copy.cooldownLabel.replace(
+                          '{seconds}',
+                          String(selectedEcho.skill.cooldown)
+                        )}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="enc-spec-section">
               <div className="enc-sonata-section-head">
@@ -433,7 +540,9 @@ export default function EchoEncyclopedia({
               </div>
             </div>
 
-            {(baseEcho || nightmareVariants.length > 0) && (
+            {(baseEcho ||
+              nightmareVariants.length > 0 ||
+              phantomVariants.length > 0) && (
               <div className="enc-spec-section">
                 <h2 className="enc-section-heading type-title">
                   {copy.relatedHeading}
@@ -495,6 +604,45 @@ export default function EchoEncyclopedia({
                       </span>
                     </button>
                   ))}
+
+                  {phantomVariants.map((phantom) => {
+                    const isViewing = activePhantom?.id === phantom.id;
+                    return (
+                      <button
+                        key={phantom.id}
+                        type="button"
+                        aria-pressed={isViewing}
+                        onClick={() => {
+                          setActivePhantomId(isViewing ? null : phantom.id);
+                          if (!isViewing && window.innerWidth < 900) {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }
+                        }}
+                        className={`enc-related-row focus-ring ${isViewing ? 'is-active' : ''}`}
+                      >
+                        <img
+                          src={phantom.image}
+                          alt=""
+                          width={40}
+                          height={40}
+                          className="enc-related-thumb"
+                        />
+                        <span className="enc-detail-sonata-info">
+                          <span className="enc-detail-sonata-name type-title">
+                            {getLocalizedText(phantom.name, locale)}
+                          </span>
+                          <span className="enc-detail-sonata-meta type-label">
+                            {copy.phantomVariant}
+                          </span>
+                        </span>
+                        <span
+                          className={`enc-row-arrow type-label ${isViewing ? 'is-active' : ''}`}
+                        >
+                          {isViewing ? copy.viewingAppearance : '⇄'}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -727,6 +875,7 @@ export default function EchoEncyclopedia({
                   <option value="all">{copy.allOption}</option>
                   <option value="regular">{copy.typeRegular}</option>
                   <option value="nightmare">{copy.typeNightmare}</option>
+                  <option value="phantom">{copy.typePhantom}</option>
                 </select>
               </label>
 
@@ -766,6 +915,65 @@ export default function EchoEncyclopedia({
               )}
             </div>
           </div>
+
+          {(() => {
+            const activeSonata =
+              sonataFilter !== 'all' ? (sonataById.get(sonataFilter) ?? null) : null;
+            if (!activeSonata) return null;
+            const totalInSet = echoesBySonata.get(activeSonata.id)?.length ?? 0;
+            const totalInSetText =
+              totalInSet === 1
+                ? copy.echoCountSingle
+                : copy.echoCountPlural.replace('{count}', String(totalInSet));
+            return (
+              <div className="enc-sonata-detail-card">
+                <div className="enc-sonata-detail-head">
+                  <img
+                    src={activeSonata.icon}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="enc-sonata-detail-icon"
+                  />
+                  <div className="enc-detail-sonata-info">
+                    <h2 className="enc-sonata-detail-name type-title">
+                      {getLocalizedText(activeSonata.name, locale)}
+                    </h2>
+                    <p className="enc-detail-sonata-meta type-label tabular-nums-strict">
+                      {activeSonata.pieceBonus
+                        ? copy.pieceBonus.replace(
+                            '{count}',
+                            String(activeSonata.pieceBonus)
+                          )
+                        : ''}
+                      {activeSonata.pieceBonus && activeSonata.version ? ' · ' : ''}
+                      {activeSonata.version ? `v${activeSonata.version}` : ''}
+                      {' · '}
+                      {totalInSetText}
+                    </p>
+                  </div>
+                </div>
+
+                {activeSonata.effects && activeSonata.effects.length > 0 && (
+                  <dl className="enc-sonata-effects">
+                    {activeSonata.effects.map((effect) => (
+                      <div key={effect.pieces} className="enc-sonata-effect-row">
+                        <dt className="enc-sonata-piece-badge type-label tabular-nums-strict">
+                          {copy.sonataPieceLabel.replace(
+                            '{pieces}',
+                            String(effect.pieces)
+                          )}
+                        </dt>
+                        <dd className="enc-sonata-effect-desc type-body">
+                          {getLocalizedText(effect.description, locale)}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            );
+          })()}
 
           {filteredEchoes.length > 0 ? (
             <div className="enc-echo-grid">

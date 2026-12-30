@@ -2607,3 +2607,132 @@
   color: var(--color-muted);
   flex-shrink: 0;
 }
+
+.enc-row-arrow.is-active {
+  color: var(--color-primary);
+}
+
+.enc-detail-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 900px) {
+  .enc-detail-media {
+    align-items: stretch;
+  }
+}
+
+.enc-appearance-toggle {
+  justify-content: center;
+  align-self: center;
+}
+
+.enc-related-row.is-active {
+  outline: 1px solid var(--color-primary);
+  outline-offset: -1px;
+  background-color: var(--color-surface-hover);
+}
+
+.enc-skill-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.enc-skill-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.enc-skill-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.enc-skill-desc {
+  margin: 0;
+  color: var(--color-on-surface);
+  line-height: 1.55;
+}
+
+.enc-skill-cd {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+}
+
+.enc-sonata-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.enc-sonata-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.enc-sonata-detail-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.enc-sonata-detail-name {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--color-on-surface);
+}
+
+.enc-sonata-effects {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+}
+
+.enc-sonata-effect-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (min-width: 640px) {
+  .enc-sonata-effect-row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+  }
+}
+
+.enc-sonata-piece-badge {
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.enc-sonata-effect-desc {
+  margin: 0;
+  color: var(--color-on-surface);
+  line-height: 1.5;
+}

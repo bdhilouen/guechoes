@@ -23,6 +23,11 @@ export type LocalizedText = {
   id: string;
 };
 
+export interface SonataEffect {
+  pieces: number;
+  description: LocalizedText;
+}
+
 export interface SonataSet {
   id: string;
   name: LocalizedText;
@@ -30,6 +35,19 @@ export interface SonataSet {
   accentColor: string;
   version: string;
   pieceBonus?: 1 | 3 | 5;
+  effects?: SonataEffect[];
+}
+
+export interface EchoSkill {
+  description: LocalizedText;
+  cooldown: number;
+  icon: string;
+}
+
+export interface EchoPhantomVariant {
+  id: string;
+  name: LocalizedText;
+  image: string;
 }
 
 export interface EchoItem {
@@ -47,6 +65,8 @@ export interface EchoItem {
   image: string;
   isNightmare?: boolean;
   variantOf?: string;
+  skill?: EchoSkill;
+  phantoms?: EchoPhantomVariant[];
 }
 
 export type QuizModeId = 'echodle' | 'multiple-choice' | 'autocomplete' | 'sonata';
