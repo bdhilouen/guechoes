@@ -26,7 +26,7 @@ import {
   HINT_SILHOUETTE_THRESHOLD,
   shiftDateStr,
   type CellState,
-} from '../lib/quiz-wordle';
+} from '../lib/quiz-echodle';
 import {
   getEffectiveDailyStreak,
   loadColorblindMode,
@@ -40,7 +40,7 @@ import {
 } from '../lib/storage';
 import type { EchoItem, Locale } from '../types/echo';
 
-interface WordleModeProps {
+interface EchodleModeProps {
   locale: Locale;
   onBack: () => void;
   onStorageChange: (storage: DailyStorageV1) => void;
@@ -74,13 +74,13 @@ function getCellStateClass(state: CellState): string {
 function getSymbolClass(state: CellState): string {
   switch (state) {
     case 'correct':
-      return 'wordle-sym-correct';
+      return 'echodle-sym-correct';
     case 'partial':
-      return 'wordle-sym-partial';
+      return 'echodle-sym-partial';
     case 'wrong':
     case 'higher':
     case 'lower':
-      return 'wordle-sym-wrong';
+      return 'echodle-sym-wrong';
   }
 }
 
@@ -148,13 +148,13 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   }
 }
 
-export default function WordleMode({
+export default function EchodleMode({
   locale,
   onBack,
   onStorageChange,
-}: WordleModeProps) {
+}: EchodleModeProps) {
   const t = dictionaries[locale];
-  const copy = t.wordle;
+  const copy = t.echodle;
   const shared = t.mc;
   const acCopy = t.ac;
 
@@ -601,7 +601,7 @@ export default function WordleMode({
       : copy.result.gaveUpTitle;
 
   return (
-    <section aria-label={t.modes.wordle.title} className="wordle-page">
+    <section aria-label={t.modes.echodle.title} className="echodle-page">
       <div className="quiz-top-nav">
         <button
           type="button"
@@ -629,14 +629,14 @@ export default function WordleMode({
         </p>
       </div>
 
-      <div className="wordle-header">
-        <div className="wordle-title-row">
+      <div className="echodle-header">
+        <div className="echodle-title-row">
           <h2 className="quiz-heading type-title">{copy.heading}</h2>
-          <div className="wordle-title-meta">
-            <p className="wordle-yesterday type-label">
+          <div className="echodle-title-meta">
+            <p className="echodle-yesterday type-label">
               {copy.yesterday.replace('{name}', yesterdayName)}
             </p>
-            <span aria-hidden="true" className="wordle-meta-sep">
+            <span aria-hidden="true" className="echodle-meta-sep">
               ·
             </span>
             <button
@@ -644,12 +644,12 @@ export default function WordleMode({
               role="switch"
               aria-checked={colorblindMode}
               onClick={handleToggleColorblind}
-              className={`wordle-cb-toggle type-label focus-ring ${
+              className={`echodle-cb-toggle type-label focus-ring ${
                 colorblindMode ? 'is-active' : ''
               }`}
             >
-              <span aria-hidden="true" className="wordle-cb-track">
-                <span className="wordle-cb-thumb" />
+              <span aria-hidden="true" className="echodle-cb-track">
+                <span className="echodle-cb-thumb" />
               </span>
               <span>{copy.colorblindMode}</span>
             </button>
@@ -662,12 +662,12 @@ export default function WordleMode({
       </div>
 
       {hasNewDay && (
-        <div className="wordle-rollover-bar">
+        <div className="echodle-rollover-bar">
           <span className="type-body">{copy.result.newEchoAvailable}</span>
           <button
             type="button"
             onClick={handleLoadNewDay}
-            className="btn-primary type-title focus-ring wordle-rollover-btn"
+            className="btn-primary type-title focus-ring echodle-rollover-btn"
           >
             {copy.result.loadNewEcho}
           </button>
@@ -675,8 +675,8 @@ export default function WordleMode({
       )}
 
       {run.status === 'playing' ? (
-        <div className="wordle-controls">
-          <div ref={comboboxRef} className="wordle-combobox">
+        <div className="echodle-controls">
+          <div ref={comboboxRef} className="echodle-combobox">
             <label htmlFor={`${listboxId}-input`} className="sr-only">
               {acCopy.inputLabel}
             </label>
@@ -716,10 +716,10 @@ export default function WordleMode({
                 id={listboxId}
                 role="listbox"
                 aria-label={acCopy.suggestionsLabel}
-                className="ac-listbox wordle-listbox"
+                className="ac-listbox echodle-listbox"
               >
                 {alreadyGuessedExact ? (
-                  <li className="ac-empty type-label wordle-already-guessed">
+                  <li className="ac-empty type-label echodle-already-guessed">
                     {copy.alreadyGuessed}
                   </li>
                 ) : suggestions.length > 0 ? (
@@ -736,7 +736,7 @@ export default function WordleMode({
                           event.preventDefault();
                           submitGuess(item);
                         }}
-                        className={`ac-option wordle-option type-title ${
+                        className={`ac-option echodle-option type-title ${
                           isActive ? 'is-active' : ''
                         }`}
                       >
@@ -746,7 +746,7 @@ export default function WordleMode({
                           width={32}
                           height={32}
                           loading="lazy"
-                          className="wordle-option-thumb"
+                          className="echodle-option-thumb"
                         />
                         <span className="answer-name">
                           {getLocalizedText(item.name, locale)}
@@ -755,7 +755,7 @@ export default function WordleMode({
                     );
                   })
                 ) : onlyAlreadyGuessedMatches ? (
-                  <li className="ac-empty type-label wordle-already-guessed">
+                  <li className="ac-empty type-label echodle-already-guessed">
                     {copy.alreadyGuessed}
                   </li>
                 ) : (
@@ -765,10 +765,10 @@ export default function WordleMode({
             )}
           </div>
 
-          <div className="wordle-hint-bar">
-            <div className="wordle-hint-actions">
+          <div className="echodle-hint-bar">
+            <div className="echodle-hint-actions">
               {silhouetteRemaining > 0 ? (
-                <span className="wordle-hint-locked type-label tabular-nums-strict">
+                <span className="echodle-hint-locked type-label tabular-nums-strict">
                   {copy.hints.silhouetteLocked.replace(
                     '{remaining}',
                     String(silhouetteRemaining)
@@ -779,7 +779,7 @@ export default function WordleMode({
                   type="button"
                   aria-expanded={silhouetteOpen}
                   onClick={handleToggleSilhouette}
-                  className="btn-surface type-label focus-ring wordle-hint-btn"
+                  className="btn-surface type-label focus-ring echodle-hint-btn"
                 >
                   {silhouetteOpen
                     ? copy.hints.hideSilhouette
@@ -788,7 +788,7 @@ export default function WordleMode({
               )}
 
               {nameClueRemaining > 0 ? (
-                <span className="wordle-hint-locked type-label tabular-nums-strict">
+                <span className="echodle-hint-locked type-label tabular-nums-strict">
                   {copy.hints.nameClueLocked.replace(
                     '{remaining}',
                     String(nameClueRemaining)
@@ -799,7 +799,7 @@ export default function WordleMode({
                   type="button"
                   aria-expanded={nameClueOpen}
                   onClick={handleToggleNameClue}
-                  className="btn-surface type-label focus-ring wordle-hint-btn"
+                  className="btn-surface type-label focus-ring echodle-hint-btn"
                 >
                   {nameClueOpen
                     ? copy.hints.hideNameClue
@@ -808,7 +808,7 @@ export default function WordleMode({
               )}
             </div>
 
-            <div className="wordle-hint-right">
+            <div className="echodle-hint-right">
               <span className="keyboard-hint type-label keyboard-only">
                 {copy.keyboardHint}
               </span>
@@ -817,7 +817,7 @@ export default function WordleMode({
                   type="button"
                   onClick={handleGiveUpClick}
                   className={`btn-text-link type-label focus-ring ${
-                    confirmGiveUp ? 'wordle-giveup-confirm' : ''
+                    confirmGiveUp ? 'echodle-giveup-confirm' : ''
                   }`}
                 >
                   {confirmGiveUp ? copy.giveUpConfirm : acCopy.giveUp}
@@ -827,7 +827,7 @@ export default function WordleMode({
           </div>
 
           {(silhouetteOpen || nameClueOpen) && (
-            <div className="wordle-hint-reveal">
+            <div className="echodle-hint-reveal">
               {silhouetteOpen && (
                 <EchoArtwork
                   key={`hint-${target.id}`}
@@ -837,13 +837,13 @@ export default function WordleMode({
                   errorLabel={shared.imageError}
                   retryLabel={shared.retry}
                   draggable={false}
-                  className="wordle-silhouette-frame"
-                  imgClassName="wordle-silhouette-img"
+                  className="echodle-silhouette-frame"
+                  imgClassName="echodle-silhouette-img"
                 />
               )}
 
               {nameClueOpen && (
-                <p className="wordle-name-clue wordle-name-clue-mask">
+                <p className="echodle-name-clue echodle-name-clue-mask">
                   {nameClue.masked}
                 </p>
               )}
@@ -851,7 +851,7 @@ export default function WordleMode({
           )}
         </div>
       ) : (
-        <div className="wordle-result-panel">
+        <div className="echodle-result-panel">
           <EchoArtwork
             key={`result-${target.id}`}
             src={target.image}
@@ -859,22 +859,22 @@ export default function WordleMode({
             loadingLabel={shared.loadingImage}
             errorLabel={shared.imageError}
             retryLabel={shared.retry}
-            className="wordle-result-frame"
+            className="echodle-result-frame"
           />
 
-          <div className="wordle-result-body">
-            <div className="wordle-result-heading-group">
-              <h3 className="type-title wordle-result-outcome">
+          <div className="echodle-result-body">
+            <div className="echodle-result-heading-group">
+              <h3 className="type-title echodle-result-outcome">
                 {resultOutcomeTitle}
               </h3>
-              <p className="type-title wordle-result-echo-name">{targetName}</p>
-              <p className="wordle-result-meta type-label">
+              <p className="type-title echodle-result-echo-name">{targetName}</p>
+              <p className="echodle-result-meta type-label">
                 {shared.cost} {target.cost} · {target.class} ·{' '}
                 {formatEchoAttributes(target)} · {target.region} · {target.version}
               </p>
             </div>
 
-            <p className="wordle-result-stats type-label tabular-nums-strict">
+            <p className="echodle-result-stats type-label tabular-nums-strict">
               <span className="quiz-stat-streak">
                 {shared.streak}{' '}
                 <span className="quiz-stat-num">{displayedStreak}</span>
@@ -891,7 +891,7 @@ export default function WordleMode({
               </span>
             </p>
 
-            <div className="wordle-result-actions">
+            <div className="echodle-result-actions">
               <button
                 type="button"
                 onClick={handleCopyResult}
@@ -904,7 +904,7 @@ export default function WordleMode({
                     : copy.result.copyResult}
               </button>
 
-              <p className="wordle-countdown type-label tabular-nums-strict">
+              <p className="echodle-countdown type-label tabular-nums-strict">
                 {copy.result.nextEchoIn.replace('{time}', countdownText)}
               </p>
             </div>
@@ -913,16 +913,16 @@ export default function WordleMode({
       )}
 
       {guessRows.length === 0 ? (
-        <div className="wordle-empty-state">
-          <p className="wordle-empty-text type-label">{copy.emptyPrompt}</p>
+        <div className="echodle-empty-state">
+          <p className="echodle-empty-text type-label">{copy.emptyPrompt}</p>
         </div>
       ) : (
         <div
-          className={`wordle-board ${colorblindMode ? 'is-colorblind' : ''}`}
+          className={`echodle-board ${colorblindMode ? 'is-colorblind' : ''}`}
           role="table"
-          aria-label={t.modes.wordle.title}
+          aria-label={t.modes.echodle.title}
         >
-          <div className="wordle-header-row" role="row">
+          <div className="echodle-header-row" role="row">
             <span role="columnheader" className="type-label">
               {copy.columns.echo}
             </span>
@@ -946,7 +946,7 @@ export default function WordleMode({
             </span>
           </div>
 
-          <div className="wordle-rows" role="rowgroup">
+          <div className="echodle-rows" role="rowgroup">
             {guessRows.map(({ guess, guessNum, comparison }) => {
               const guessName = getLocalizedText(guess.name, locale);
               const guessAttributes = getEchoAttributes(guess);
@@ -962,19 +962,19 @@ export default function WordleMode({
                 <div
                   key={guess.id}
                   role="row"
-                  className="wordle-row"
+                  className="echodle-row"
                 >
-                  <div role="cell" className="wordle-cell-echo">
+                  <div role="cell" className="echodle-cell-echo">
                     <img
                       src={guess.image}
                       alt=""
                       width={40}
                       height={40}
                       loading="lazy"
-                      className="wordle-echo-thumb"
+                      className="echodle-echo-thumb"
                     />
-                    <span className="wordle-echo-name">{guessName}</span>
-                    <span className="wordle-guess-num type-label tabular-nums-strict">
+                    <span className="echodle-echo-name">{guessName}</span>
+                    <span className="echodle-guess-num type-label tabular-nums-strict">
                       #{guessNum}
                     </span>
                   </div>
@@ -986,22 +986,22 @@ export default function WordleMode({
                       String(guess.cost),
                       comparison.cost
                     )}
-                    className={`wordle-cell wordle-cell-cost ${getCellStateClass(
+                    className={`echodle-cell echodle-cell-cost ${getCellStateClass(
                       comparison.cost
                     )}`}
                   >
-                    <span className="wordle-cell-label type-label">
+                    <span className="echodle-cell-label type-label">
                       {copy.columns.cost}
                     </span>
-                    <div className="wordle-cell-content">
-                      <span className="wordle-value-anchor">
-                        <span className="wordle-cell-num tabular-nums-strict">
+                    <div className="echodle-cell-content">
+                      <span className="echodle-value-anchor">
+                        <span className="echodle-cell-num tabular-nums-strict">
                           {guess.cost}
                         </span>
                         {shouldShowSymbol(comparison.cost) && (
                           <span
                             aria-hidden="true"
-                            className={`wordle-cell-symbol ${getSymbolClass(
+                            className={`echodle-cell-symbol ${getSymbolClass(
                               comparison.cost
                             )}`}
                           >
@@ -1019,21 +1019,21 @@ export default function WordleMode({
                       guess.class,
                       comparison.class
                     )}
-                    className={`wordle-cell wordle-cell-class ${getCellStateClass(
+                    className={`echodle-cell echodle-cell-class ${getCellStateClass(
                       comparison.class
                     )}`}
                   >
-                    <span className="wordle-cell-label type-label">
+                    <span className="echodle-cell-label type-label">
                       {copy.columns.class}
                     </span>
-                    <div className="wordle-cell-content">
-                      <span className="wordle-cell-text type-label">
+                    <div className="echodle-cell-content">
+                      <span className="echodle-cell-text type-label">
                         {guess.class}
                       </span>
                       {shouldShowSymbol(comparison.class) && (
                         <span
                           aria-hidden="true"
-                          className={`wordle-cell-symbol ${getSymbolClass(
+                          className={`echodle-cell-symbol ${getSymbolClass(
                             comparison.class
                           )}`}
                         >
@@ -1050,29 +1050,29 @@ export default function WordleMode({
                       attributeText,
                       comparison.attributes
                     )}
-                    className={`wordle-cell wordle-cell-attribute ${getCellStateClass(
+                    className={`echodle-cell echodle-cell-attribute ${getCellStateClass(
                       comparison.attributes
                     )}`}
                   >
-                    <span className="wordle-cell-label type-label">
+                    <span className="echodle-cell-label type-label">
                       {copy.columns.attribute}
                     </span>
-                    <div className="wordle-cell-content">
-                      <span className="wordle-attr-list">
+                    <div className="echodle-cell-content">
+                      <span className="echodle-attr-list">
                         {guessAttributes.map((attr) => (
-                          <span key={attr} className="wordle-attr-item type-label">
+                          <span key={attr} className="echodle-attr-item type-label">
                             <AttributeIcon
                               attribute={attr}
-                              className="wordle-attr-icon"
+                              className="echodle-attr-icon"
                             />
-                            <span className="wordle-attr-name">{attr}</span>
+                            <span className="echodle-attr-name">{attr}</span>
                           </span>
                         ))}
                       </span>
                       {shouldShowSymbol(comparison.attributes) && (
                         <span
                           aria-hidden="true"
-                          className={`wordle-cell-symbol ${getSymbolClass(
+                          className={`echodle-cell-symbol ${getSymbolClass(
                             comparison.attributes
                           )}`}
                         >
@@ -1089,18 +1089,18 @@ export default function WordleMode({
                       sonataNamesText,
                       comparison.sonataSets
                     )}
-                    className={`wordle-cell wordle-cell-sonata ${getCellStateClass(
+                    className={`echodle-cell echodle-cell-sonata ${getCellStateClass(
                       comparison.sonataSets
                     )}`}
                   >
-                    <div className="wordle-sonata-top">
-                      <span className="wordle-cell-label type-label">
+                    <div className="echodle-sonata-top">
+                      <span className="echodle-cell-label type-label">
                         {copy.columns.sonata}
                       </span>
                       {shouldShowSymbol(comparison.sonataSets) && (
                         <span
                           aria-hidden="true"
-                          className={`wordle-cell-symbol ${getSymbolClass(
+                          className={`echodle-cell-symbol ${getSymbolClass(
                             comparison.sonataSets
                           )}`}
                         >
@@ -1108,18 +1108,18 @@ export default function WordleMode({
                         </span>
                       )}
                     </div>
-                    <div className="wordle-sonata-list">
+                    <div className="echodle-sonata-list">
                       {guessSonatas.map((s) => (
-                        <span key={s.id} className="wordle-sonata-item type-label">
+                        <span key={s.id} className="echodle-sonata-item type-label">
                           <img
                             src={s.icon}
                             alt=""
                             width={20}
                             height={20}
                             loading="lazy"
-                            className="wordle-sonata-icon"
+                            className="echodle-sonata-icon"
                           />
-                          <span className="wordle-sonata-name">
+                          <span className="echodle-sonata-name">
                             {getLocalizedText(s.name, locale)}
                           </span>
                         </span>
@@ -1134,21 +1134,21 @@ export default function WordleMode({
                       guess.region,
                       comparison.region
                     )}
-                    className={`wordle-cell wordle-cell-region ${getCellStateClass(
+                    className={`echodle-cell echodle-cell-region ${getCellStateClass(
                       comparison.region
                     )}`}
                   >
-                    <span className="wordle-cell-label type-label">
+                    <span className="echodle-cell-label type-label">
                       {copy.columns.region}
                     </span>
-                    <div className="wordle-cell-content">
-                      <span className="wordle-cell-text type-label">
+                    <div className="echodle-cell-content">
+                      <span className="echodle-cell-text type-label">
                         {guess.region}
                       </span>
                       {shouldShowSymbol(comparison.region) && (
                         <span
                           aria-hidden="true"
-                          className={`wordle-cell-symbol ${getSymbolClass(
+                          className={`echodle-cell-symbol ${getSymbolClass(
                             comparison.region
                           )}`}
                         >
@@ -1165,22 +1165,22 @@ export default function WordleMode({
                       guess.version,
                       comparison.version
                     )}
-                    className={`wordle-cell wordle-cell-version ${getCellStateClass(
+                    className={`echodle-cell echodle-cell-version ${getCellStateClass(
                       comparison.version
                     )}`}
                   >
-                    <span className="wordle-cell-label type-label">
+                    <span className="echodle-cell-label type-label">
                       {copy.columns.version}
                     </span>
-                    <div className="wordle-cell-content">
-                      <span className="wordle-value-anchor">
-                        <span className="wordle-cell-num tabular-nums-strict">
+                    <div className="echodle-cell-content">
+                      <span className="echodle-value-anchor">
+                        <span className="echodle-cell-num tabular-nums-strict">
                           {guess.version}
                         </span>
                         {shouldShowSymbol(comparison.version) && (
                           <span
                             aria-hidden="true"
-                            className={`wordle-cell-symbol ${getSymbolClass(
+                            className={`echodle-cell-symbol ${getSymbolClass(
                               comparison.version
                             )}`}
                           >

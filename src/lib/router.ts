@@ -13,7 +13,7 @@ export type ParsedRoute =
     };
 
 export const MODE_PATHS: Record<QuizModeId, string> = {
-  wordle: '/echodle',
+  echodle: '/echodle',
   'multiple-choice': '/multiple-choice',
   autocomplete: '/guess-by-image',
   sonata: '/guess-sonata',

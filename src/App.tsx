@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { dictionaries } from './i18n';
 import { echoes } from './lib/echo-data';
-import { getLocalDateStr, shiftDateStr } from './lib/quiz-wordle';
+import { getLocalDateStr, shiftDateStr } from './lib/quiz-echodle';
 import {
   getCurrentRoute,
   getModePath,
@@ -23,7 +23,7 @@ import {
 } from './lib/storage';
 import type { AppView, Locale } from './types/echo';
 
-const WordleMode = lazy(() => import('./modes/WordleMode'));
+const EchodleMode = lazy(() => import('./modes/EchodleMode'));
 const MultipleChoiceMode = lazy(() => import('./modes/MultipleChoiceMode'));
 const AutocompleteMode = lazy(() => import('./modes/AutocompleteMode'));
 const SonataMode = lazy(() => import('./modes/SonataMode'));
@@ -282,9 +282,9 @@ export default function App() {
                 onBack={() => handleNavigate('/')}
               />
             </Suspense>
-          ) : route.view === 'wordle' ? (
+          ) : route.view === 'echodle' ? (
             <Suspense fallback={loadingFallback}>
-              <WordleMode
+              <EchodleMode
                 locale={locale}
                 onBack={() => handleNavigate('/')}
                 onStorageChange={setDailyStorage}
@@ -322,10 +322,10 @@ export default function App() {
                 <div className="featured-mode-row">
                   <div className="featured-mode-info">
                     <h2 className="type-title" style={{ margin: 0 }}>
-                      {t.modes.wordle.title}
+                      {t.modes.echodle.title}
                     </h2>
                     <p className="featured-mode-desc type-body">
-                      {t.modes.wordle.description}
+                      {t.modes.echodle.description}
                     </p>
                     <p className="featured-mode-streak type-label tabular-nums-strict">
                       {todayRun?.status === 'won' ? (
@@ -363,7 +363,7 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={() => handleNavigate(getModePath('wordle'))}
+                    onClick={() => handleNavigate(getModePath('echodle'))}
                     className="btn-primary featured-mode-cta type-title focus-ring"
                   >
                     {isDailyFinishedToday ? t.home.view : t.home.play}

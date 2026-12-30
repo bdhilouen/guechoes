@@ -71,7 +71,7 @@
     "echoCountPlural": "{count} Echo"
   },
   "modes": {
-    "wordle": {
+    "echodle": {
       "title": "Echodle",
       "description": "Tebak Echo hari ini dari Cost, Class, Attribute, Sonata, Region, dan Versi."
     },
@@ -88,7 +88,7 @@
       "description": "Pilih Sonata set milik tiap Echo. Mudah khusus boss; Sulit semua Echo."
     }
   },
-  "wordle": {
+  "echodle": {
     "heading": "Tebak Echo hari ini",
     "dayLabel": "Echodle #{day}",
     "yesterday": "Kemarin: {name}",

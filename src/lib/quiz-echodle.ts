@@ -7,7 +7,7 @@ export const DEFAULT_SHARE_URL = 'https://guechoes.pages.dev';
 
 export const HINT_SILHOUETTE_THRESHOLD = 4;
 export const HINT_NAME_CLUE_THRESHOLD = 7;
-export const GIVE_UP_THRESHOLD = 3;
+export const GIVE_UP_THRESHOLD = 5;
 
 export type ExactState = 'correct' | 'wrong';
 export type SetState = 'correct' | 'partial' | 'wrong';

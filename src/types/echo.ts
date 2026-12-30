@@ -49,6 +49,6 @@ export interface EchoItem {
   variantOf?: string;
 }
 
-export type QuizModeId = 'wordle' | 'multiple-choice' | 'autocomplete' | 'sonata';
+export type QuizModeId = 'echodle' | 'multiple-choice' | 'autocomplete' | 'sonata';
 
 export type AppView = QuizModeId | 'encyclopedia';

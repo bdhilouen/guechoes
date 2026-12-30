@@ -71,7 +71,7 @@
     "echoCountPlural": "{count} Echoes"
   },
   "modes": {
-    "wordle": {
+    "echodle": {
       "title": "Echodle",
       "description": "Deduce today's Echo from its Cost, Class, Attribute, Sonata, Region, and Version."
     },
@@ -88,7 +88,7 @@
       "description": "Pick every Sonata set the Echo belongs to. Easy uses bosses; Hard uses all Echoes."
     }
   },
-  "wordle": {
+  "echodle": {
     "heading": "Guess today's Echo",
     "dayLabel": "Echodle #{day}",
     "yesterday": "Yesterday: {name}",
