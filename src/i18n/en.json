@@ -183,7 +183,7 @@
       "hard": "Hard"
     },
     "prompt": "Which Sonata sets does this Echo belong to?",
-    "ruleHint": "Pick up to {max}. Any wrong pick ends the run.",
+    "ruleHint": "Pick up to {max}. Getting none right ends the run.",
     "gridLabel": "Sonata sets",
     "selectedCount": "Selected {selected} / {max}",
     "limitReached": "Max {max} selected",

@@ -23,7 +23,7 @@ export function getMaxSonataSelection(echo: EchoItem): number {
  * Balanced rule:
  * - +1 per correctly matched Sonata set
  * - Perfect bonus: +1 for single-set Echoes, +2 for multi-set Echoes
- * - Streak continues when at least 1 set is correct and 0 wrong sets are picked
+ * - Streak continues when at least 1 picked set is correct (breaks only at 0 hits)
  */
 export function evaluateSonataGuess(
   targetSets: string[],
@@ -45,8 +45,7 @@ export function evaluateSonataGuess(
   const perfectBonus = isPerfect ? (target.size > 1 ? 2 : 1) : 0;
   const roundScore = hits + perfectBonus;
 
-  const continues =
-    mode === 'strict' ? isPerfect : hits >= 1 && wrong === 0;
+  const continues = mode === 'strict' ? isPerfect : hits >= 1;
 
   return { hits, wrong, missed, isPerfect, roundScore, continues };
 }

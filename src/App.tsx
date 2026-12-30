@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { dictionaries } from './i18n';
-import { echoes } from './lib/echo-data';
 import { getLocalDateStr, shiftDateStr } from './lib/quiz-echodle';
 import {
   getCurrentRoute,
@@ -29,10 +28,38 @@ const AutocompleteMode = lazy(() => import('./modes/AutocompleteMode'));
 const SonataMode = lazy(() => import('./modes/SonataMode'));
 const EchoEncyclopedia = lazy(() => import('./components/EchoEncyclopedia'));
 
+const SPLASH_TEXTS = [
+  "Double crit why won't you come",
+  'Flat DEF again?!',
+  'Skill issue? or Echo issue?',
+  'Ran out of tuner yet?',
+  'Need more of those modifier!',
+  'Do people really buy those transducer?',
+  'Abby would eat this!',
+  'Substat gacha is the real endgame',
+  'Also visit encore.moe',
+  'See something more at wuthering.gg',
+  'Not sponsored by Black Shores',
+  'Touch grass? No, farm more echoes',
+  'Zero tuners harmed in this quiz',
+  'No waveplates required here!',
+  '100% pure Echo knowledge (or luck)',
+] as const;
+
+function pickRandomSplash(exclude?: string): string {
+  if (SPLASH_TEXTS.length <= 1) return SPLASH_TEXTS[0];
+  const pool = exclude
+    ? SPLASH_TEXTS.filter((text) => text !== exclude)
+    : SPLASH_TEXTS;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() => loadLocale());
   const [route, setRoute] = useState<ParsedRoute>(() => getCurrentRoute());
   const activeMode: AppView | null = route.view;
+  const [splashText, setSplashText] = useState<string>(() => pickRandomSplash());
+  const prevActiveModeRef = useRef<AppView | null>(activeMode);
   const [headerHidden, setHeaderHidden] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
@@ -175,10 +202,13 @@ export default function App() {
   const isDailyFinishedToday =
     todayRun?.status === 'won' || todayRun?.status === 'gave-up';
 
-  const introText = t.home.introTemplate.replace(
-    '{count}',
-    String(echoes.length)
-  );
+  // Refresh splash text whenever returning to the main menu
+  useEffect(() => {
+    if (prevActiveModeRef.current !== null && activeMode === null) {
+      setSplashText((prev) => pickRandomSplash(prev));
+    }
+    prevActiveModeRef.current = activeMode;
+  }, [activeMode]);
 
   const loadingFallback = (
     <p
@@ -316,7 +346,7 @@ export default function App() {
             </Suspense>
           ) : (
             <div className="home-page">
-              <h1 className="home-intro type-display">{introText}</h1>
+              <h1 className="home-intro type-display">{splashText}</h1>
 
               <section aria-label={t.home.modesLabel} className="playable-modes-list">
                 <div className="featured-mode-row">

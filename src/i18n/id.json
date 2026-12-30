@@ -183,7 +183,7 @@
       "hard": "Sulit"
     },
     "prompt": "Sonata set apa milik Echo ini?",
-    "ruleHint": "Pilih hingga {max}. Salah pilih mengakhiri streak.",
+    "ruleHint": "Pilih hingga {max}. Streak putus jika tidak ada yang benar.",
     "gridLabel": "Daftar Sonata set",
     "selectedCount": "Dipilih {selected} / {max}",
     "limitReached": "Maksimal {max} dipilih",
